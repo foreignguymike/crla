@@ -25,6 +25,7 @@ public class Constants {
     public static final Color NEGATIVE = Color.valueOf("C18AF5");
     public static final Color RESONANCE = Color.valueOf("F2CF76");
     public static final Color INACTIVE = Color.valueOf("9CAAB9");
+    public static final Color DANGER = Color.valueOf("E66B70");
 
     public static final Color UI1 = Color.valueOf("0C121C");
     public static final Color UI2 = Color.valueOf("131E2B");

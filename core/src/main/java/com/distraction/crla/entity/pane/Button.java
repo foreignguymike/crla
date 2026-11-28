@@ -46,6 +46,7 @@ public class Button extends Entity {
             context.getPixel(),
             x, y, w, h
         );
+        updateColors();
     }
 
     protected void updateColors() {
@@ -69,17 +70,17 @@ public class Button extends Entity {
     }
 
     public boolean onMousePressed(boolean pressed) {
-        boolean isPressed = false;
+        boolean handled = false;
         if (hovered) {
             if (!this.previousPressed && pressed) {
-                isPressed = true;
+                handled = true;
                 callback.callback(true);
             }
         }
         previousPressed = pressed;
         this.pressed = pressed && hovered;
         updateColors();
-        return isPressed;
+        return handled;
     }
 
     public boolean onMouseRightPressed(boolean pressed) {

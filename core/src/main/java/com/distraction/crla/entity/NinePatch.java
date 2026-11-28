@@ -14,6 +14,8 @@ public class NinePatch extends Entity {
     private Color borderColor;
     private Color fillColor;
 
+    public boolean renderBorder = true;
+
     public float scale = 1f;
 
     public NinePatch(TextureRegion corner, TextureRegion side, TextureRegion fill, float x, float y, int w, int h) {
@@ -53,16 +55,18 @@ public class NinePatch extends Entity {
         sb.setColor(fillColor);
         Utils.drawCentered(sb, fill, x, y, w + corner.getRegionWidth() * 1.414f, h + corner.getRegionHeight() * 1.414f);
 
-        sb.setColor(borderColor);
-        Utils.drawCenteredRotated(sb, corner, x - right, y + up, 0); // tl
-        Utils.drawCenteredRotated(sb, corner, x - right, y - up, 90); // bl
-        Utils.drawCenteredRotated(sb, corner, x + right, y - up, 180); // br
-        Utils.drawCenteredRotated(sb, corner, x + right, y + up, -90); // tr
+        if (renderBorder) {
+            sb.setColor(borderColor);
+            Utils.drawCenteredRotated(sb, corner, x - right, y + up, 0); // tl
+            Utils.drawCenteredRotated(sb, corner, x - right, y - up, 90); // bl
+            Utils.drawCenteredRotated(sb, corner, x + right, y - up, 180); // br
+            Utils.drawCenteredRotated(sb, corner, x + right, y + up, -90); // tr
 
-        Utils.drawCenteredRotated(sb, side, x, y + up, w, side.getRegionHeight(), 0); // up
-        Utils.drawCenteredRotated(sb, side, x, y - up, w, side.getRegionHeight(), 180); // down
-        Utils.drawCenteredRotated(sb, side, x - right, y, h, side.getRegionHeight(), 90);   // left
-        Utils.drawCenteredRotated(sb, side, x + right, y, h, side.getRegionHeight(), -90);  // right
+            Utils.drawCenteredRotated(sb, side, x, y + up, w, side.getRegionHeight(), 0); // up
+            Utils.drawCenteredRotated(sb, side, x, y - up, w, side.getRegionHeight(), 180); // down
+            Utils.drawCenteredRotated(sb, side, x - right, y, h, side.getRegionHeight(), 90);   // left
+            Utils.drawCenteredRotated(sb, side, x + right, y, h, side.getRegionHeight(), -90);  // right
+        }
     }
 
     public void render(SpriteBatch sb, float x, float y) {
@@ -74,15 +78,17 @@ public class NinePatch extends Entity {
         sb.setColor(fillColor);
         Utils.drawCentered(sb, fill, x, y, w + corner.getRegionWidth() * 1.414f, h + corner.getRegionHeight() * 1.414f);
 
-        sb.setColor(borderColor);
-        Utils.drawCenteredRotated(sb, corner, x - right, y + up, 0); // tl
-        Utils.drawCenteredRotated(sb, corner, x - right, y - up, 90); // bl
-        Utils.drawCenteredRotated(sb, corner, x + right, y - up, 180); // br
-        Utils.drawCenteredRotated(sb, corner, x + right, y + up, -90); // tr
+        if (renderBorder) {
+            sb.setColor(borderColor);
+            Utils.drawCenteredRotated(sb, corner, x - right, y + up, 0); // tl
+            Utils.drawCenteredRotated(sb, corner, x - right, y - up, 90); // bl
+            Utils.drawCenteredRotated(sb, corner, x + right, y - up, 180); // br
+            Utils.drawCenteredRotated(sb, corner, x + right, y + up, -90); // tr
 
-        Utils.drawCenteredRotated(sb, side, x, y + up, w, side.getRegionHeight(), 0); // up
-        Utils.drawCenteredRotated(sb, side, x, y - up, w, side.getRegionHeight(), 180); // down
-        Utils.drawCenteredRotated(sb, side, x - right, y, h, side.getRegionHeight(), 90);   // left
-        Utils.drawCenteredRotated(sb, side, x + right, y, h, side.getRegionHeight(), -90);  // right
+            Utils.drawCenteredRotated(sb, side, x, y + up, w, side.getRegionHeight(), 0); // up
+            Utils.drawCenteredRotated(sb, side, x, y - up, w, side.getRegionHeight(), 180); // down
+            Utils.drawCenteredRotated(sb, side, x - right, y, h, side.getRegionHeight(), 90);   // left
+            Utils.drawCenteredRotated(sb, side, x + right, y, h, side.getRegionHeight(), -90);  // right
+        }
     }
 }

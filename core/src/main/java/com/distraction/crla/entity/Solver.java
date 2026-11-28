@@ -6,9 +6,6 @@ import java.util.List;
 
 public class Solver {
 
-    private final float rootx;
-    private final float rooty;
-
     final List<Arm> arms;
     final int armCount;
     final int jointCount;
@@ -32,16 +29,13 @@ public class Solver {
 
     int cycleCount;
 
-    public Solver(List<Arm> arms, List<Node> nodes, float rootx, float rooty) {
+    public Solver(List<Arm> arms, List<Node> nodes) {
         this.arms = arms;
         armCount = arms.size();
         jointCount = armCount + 1;
 
         this.nodes = nodes;
         if (nodes.size() > Long.SIZE) throw new IllegalArgumentException("64 nodes max (" + nodes.size() + ")");
-
-        this.rootx = rootx;
-        this.rooty = rooty;
 
         int samples = LMA.MAX_SAMPLES + 1;
         jx = new float[samples * jointCount];
@@ -108,7 +102,7 @@ public class Solver {
         jx[jointOffset + armCount] = x;
         jy[jointOffset + armCount] = y;
 
-        calculateCollisions(sample, rootx + x, rooty + y);
+        calculateCollisions(sample, x, y);
     }
 
     private void calculateCollisions(int sample, float cx, float cy) {
@@ -137,14 +131,5 @@ public class Solver {
         if (instruction == Instruction.CW90) return -90;
         if (instruction == Instruction.CCW90) return 90;
         return 0;
-    }
-
-    public void log(float t) {
-        int i = MathUtils.clamp(
-            (int) (t * LMA.SAMPLES_PER_CYCLE),
-            0,
-            LMA.MAX_SAMPLES
-        );
-        System.out.println("status:: charge: " + charges[i] + ", res: " + resonances[i] + ", overlap: " + (overlaps[i] != 0));
     }
 }

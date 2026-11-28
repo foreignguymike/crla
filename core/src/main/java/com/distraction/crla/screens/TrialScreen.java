@@ -11,14 +11,14 @@ import com.badlogic.gdx.scenes.scene2d.utils.ScissorStack;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entity.Arm;
-import com.distraction.crla.entity.ArmType;
 import com.distraction.crla.entity.Instruction;
 import com.distraction.crla.entity.LMA;
 import com.distraction.crla.entity.Node;
-import com.distraction.crla.entity.NodeType;
+import com.distraction.crla.entity.pane.ControlPane;
 import com.distraction.crla.entity.pane.InstructionPane;
 import com.distraction.crla.entity.pane.LMAPane;
 import com.distraction.crla.entity.pane.Pane;
+import com.distraction.crla.entry.TrialData;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +40,7 @@ public class TrialScreen extends Screen {
     private final Vector2 pm = new Vector2();
     private final Rectangle panBounds = new Rectangle();
 
-    public TrialScreen(Context context) {
+    public TrialScreen(Context context, TrialData data) {
         super(context);
 
         ignoreInput = true;
@@ -49,14 +49,17 @@ public class TrialScreen extends Screen {
         out = new Transition(context, Transition.Type.FLASH_OUT, 0.5f);
 
         List<Arm> arms = new ArrayList<>();
-        arms.add(new Arm(context, ArmType.ARM200, Constants.ARM_BLUE));
-        arms.add(new Arm(context, ArmType.ARM300, Constants.ARM_GREEN));
-        arms.add(new Arm(context, ArmType.ARM200, Constants.ARM_YELLOW));
+        for (int i = 0; i < data.arms.length; i++) {
+            TrialData.ArmData arm = data.arms[i];
+            arms.add(new Arm(context, arm.type, Constants.ARM_COLORS[i], arm.deg));
+        }
         nodes = new ArrayList<>();
-        nodes.add(new Node(context, NodeType.POSITIVE, 1300, 850));
-        nodes.add(new Node(context, NodeType.RES1, 1000, 1000));
-        nodes.add(new Node(context, NodeType.POSITIVE, 500, 650));
-        lma = new LMA(context, arms, nodes, 1920 / 2f, 1080 / 2f);
+        for (int i = 0; i < data.nodes.length; i++) {
+            TrialData.NodeData node = data.nodes[i];
+            nodes.add(new Node(context, node.type, node.x, node.y));
+        }
+
+        lma = new LMA(context, arms, nodes);
 
         Instruction[][] queue = new Instruction[arms.size()][LMA.MAX_CYCLES];
         for (int arm = 0; arm < arms.size(); arm++) {
@@ -64,26 +67,26 @@ public class TrialScreen extends Screen {
                 queue[arm][cycle] = Instruction.IDLE;
             }
         }
-        queue[2][0] = Instruction.CW90;
-        queue[1][0] = Instruction.CW90;
         lma.calculate(queue);
-        lma.togglePlay();
 
-        panes = new ArrayList<>();
         LMAPane lmaPane = new LMAPane(context, 20, 370, 1400, 600);
+        InstructionPane instructionPane = new InstructionPane(context, lma, queue, 20, 20, 1400, 320, arms.size());
+        ControlPane controlPane = new ControlPane(
+            context,
+            (left) -> lma.togglePlay(),
+            1450, 20, 450, 220
+        );
+        panes = new ArrayList<>();
         panes.add(new Pane(context, -10, Constants.HEIGHT - 80, 2000, 100));
         panes.add(lmaPane);
-//        panes.add(new Pane(context, 20, 270, 1400, 70));
-        panes.add(new InstructionPane(context, queue, 20, 20, 1400, 320, arms.size()));
+//        panes.add(new Pane(context, 20, 270, 1400, 70)); // seek pane?
+        panes.add(instructionPane);
         panes.add(new Pane(context, 1450, 270, 450, 700));
-        panes.add(new Pane(context, 1450, 20, 450, 220));
+        panes.add(controlPane);
 
         fieldBounds.set(lmaPane.x - 6, lmaPane.y - 6, lmaPane.w + 12, lmaPane.h + 12);
-
-        float cx = lmaPane.x + lmaPane.w / 2f;
-        float cy = lmaPane.y + lmaPane.h / 2f;
+        calculatePanBounds(lma.getReach());
         resetCamera();
-        calculatePanBounds(cx, cy, lma.getReach());
         zoomCamera(fieldBounds.x + fieldBounds.width / 2f, fieldBounds.y + fieldBounds.height / 2f, 3f);
 
         // for scroll
@@ -102,16 +105,16 @@ public class TrialScreen extends Screen {
         );
     }
 
-    private void calculatePanBounds(float rootX, float rootY, float reach) {
-        float minX = rootX - reach;
-        float minY = rootY - reach;
-        float maxX = rootX + reach;
-        float maxY = rootY + reach;
+    private void calculatePanBounds(float reach) {
+        float minX = -reach;
+        float minY = -reach;
+        float maxX = reach;
+        float maxY = reach;
         for (Node node : nodes) {
-            minX = Math.min(minX, node.x - node.w);
-            minY = Math.min(minY, node.y - node.w);
-            maxX = Math.max(maxX, node.x + node.w);
-            maxY = Math.max(maxY, node.y + node.w);
+            minX = Math.min(minX, node.x - node.w / 2f);
+            minY = Math.min(minY, node.y - node.w / 2f);
+            maxX = Math.max(maxX, node.x + node.w / 2f);
+            maxY = Math.max(maxY, node.y + node.w / 2f);
         }
         panBounds.set(
             minX - CAM_PADDING,
@@ -119,11 +122,12 @@ public class TrialScreen extends Screen {
             maxX - minX + CAM_PADDING * 2,
             maxY - minY + CAM_PADDING * 2
         );
+        System.out.println(reach + ", " + panBounds);
     }
 
     private void clampCamera() {
-        float ox = (fieldBounds.x + fieldBounds.width / 2f - Constants.WIDTH / 2f) * cam.zoom;
-        float oy = (fieldBounds.y + fieldBounds.height / 2f - Constants.HEIGHT / 2f) * cam.zoom;
+        float ox = getCameraOffsetX();
+        float oy = getCameraOffsetY();
         cam.position.x = MathUtils.clamp(
             cam.position.x,
             panBounds.x - ox,
@@ -162,8 +166,8 @@ public class TrialScreen extends Screen {
             1f, 2f
         );
         if (oldZoom == newZoom) return;
-        float dx = mx - Constants.WIDTH / 2f;
-        float dy = my - Constants.HEIGHT / 2f;
+        float dx = mx - cam.viewportWidth / 2f;
+        float dy = my - cam.viewportHeight / 2f;
         cam.position.x += dx * (oldZoom - newZoom);
         cam.position.y += dy * (oldZoom - newZoom);
         cam.zoom = newZoom;
@@ -171,13 +175,19 @@ public class TrialScreen extends Screen {
         cam.update();
     }
 
+    private float getCameraOffsetX() {
+        return (fieldBounds.x + fieldBounds.width / 2f - cam.viewportWidth / 2f) * cam.zoom;
+    }
+
+    private float getCameraOffsetY() {
+        return (fieldBounds.y + fieldBounds.height / 2f - cam.viewportHeight / 2f) * cam.zoom;
+    }
+
     private void resetCamera() {
         cam.zoom = 1f;
-        float cx = fieldBounds.x + fieldBounds.width / 2f;
-        float cy = fieldBounds.y + fieldBounds.height / 2f;
         cam.position.set(
-            Constants.WIDTH - cx,
-            Constants.HEIGHT - cy,
+            -getCameraOffsetX(),
+            -getCameraOffsetY(),
             0
         );
         cam.update();

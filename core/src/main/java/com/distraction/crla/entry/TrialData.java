@@ -1,5 +1,6 @@
 package com.distraction.crla.entry;
 
+import com.distraction.crla.entity.ArmType;
 import com.distraction.crla.entity.Instruction;
 import com.distraction.crla.entity.NodeType;
 
@@ -16,7 +17,7 @@ public class TrialData {
     public NodeData[] nodes;
 
     public static class ArmData {
-        public int length;
+        public ArmType type;
         public int deg;
     }
 

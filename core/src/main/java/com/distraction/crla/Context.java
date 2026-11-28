@@ -17,6 +17,7 @@ import com.distraction.crla.screens.ScreenManager;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 public class Context {
 
@@ -36,7 +37,6 @@ public class Context {
     private final BitmapFont uiFont;
     private final BitmapFont headerFont;
 
-    private final Json json = new Json();
     private final LogEntry[] entries;
     private final TrialData[] trialData;
     private final ProgressionManager manager;
@@ -56,6 +56,7 @@ public class Context {
             t.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         }
 
+        Json json = new Json();
         entries = json.fromJson(LogEntry[].class, Gdx.files.internal(ENTRIES));
         trialData = json.fromJson(TrialData[].class, Gdx.files.internal(TRIALS));
 
@@ -98,6 +99,22 @@ public class Context {
             }
         }
         data.spaceXadvance += spacing * data.scaleX;
+    }
+
+    public TrialData getTrialData(LogEntry entry) {
+        for (int i = 0; i < trialData.length; i++) {
+            TrialData data = trialData[i];
+            if (Objects.equals(entry.id, data.id)) return data;
+        }
+        throw new IllegalArgumentException("Trial not found: " + entry.id);
+    }
+
+    public LogEntry[] getEntries() {
+        return entries;
+    }
+
+    public ProgressionManager getManager() {
+        return manager;
     }
 
     public void dispose() {

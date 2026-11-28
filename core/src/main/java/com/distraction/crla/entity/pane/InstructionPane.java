@@ -34,7 +34,7 @@ public class InstructionPane extends Pane {
     private final String[] armNames;
     private final String[] cycleCounts;
 
-    public InstructionPane(Context context, Instruction[][] queue, float x, float y, int w, int h, int armCount) {
+    public InstructionPane(Context context, LMA lma, Instruction[][] queue, float x, float y, int w, int h, int armCount) {
         super(context, x, y, w, h);
         this.queue = queue;
         headerFont = context.getHeaderFont();
@@ -68,6 +68,7 @@ public class InstructionPane extends Pane {
                         if (left) buttons[r][c].cycleInstruction();
                         else buttons[r][c].removeInstruction();
                         queue[r][c] = buttons[r][c].instruction;
+                        lma.onQueueChanged(queue, c);
                     },
                     x + 240 + col * CELL_WIDTH,
                     ys[0] - 5 - row * ARM_GAP,

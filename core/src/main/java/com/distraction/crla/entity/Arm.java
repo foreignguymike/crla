@@ -16,7 +16,7 @@ public class Arm extends Entity {
 
     int deg;
 
-    public Arm(Context context, ArmType type, Color color) {
+    public Arm(Context context, ArmType type, Color color, int deg) {
         armBar = context.getImage("armbar");
         armBarMask = context.getImage("armbarmask");
         armJoint = context.getImage("armjoint");
@@ -29,6 +29,7 @@ public class Arm extends Entity {
             w = type.w;
             h = type.h;
         }
+        this.deg = deg;
     }
 
     public int getReach() {
@@ -45,5 +46,7 @@ public class Arm extends Entity {
         Utils.drawRotatedArm(sb, armBarMask, x, y, length, h, rad);
         sb.setColor(1, 1, 1, 1);
         Utils.drawCentered(sb, armJoint, x, y, h, h);
+        sb.setColor(color);
+        Utils.drawCentered(sb, armJointMask, x, y, h, h);
     }
 }

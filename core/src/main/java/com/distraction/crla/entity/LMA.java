@@ -3,6 +3,7 @@ package com.distraction.crla.entity;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.distraction.crla.Context;
@@ -19,29 +20,36 @@ public class LMA extends Entity {
     public static final int SAMPLES_PER_CYCLE = 180;
     public static final int MAX_SAMPLES = MAX_CYCLES * SAMPLES_PER_CYCLE;
     public static final int MAX_ARMS = 4;
+    public static final float RESET_INTERVAL = 0.35f;
 
     private final TextureRegion root;
 
+    public final Solver solver;
     private final List<Arm> arms;
     private final List<Node> nodes;
-    private final Solver solver;
-    private final float x;
-    private final float y;
 
     private final Crystal crystal;
 
     private int speed = 1;
     private float t;
     private boolean playing;
+    private boolean resetting;
+    private float resetTime;
+    private float startt;
+    private Instruction[][] pendingQueue;
 
-    public LMA(Context context, List<Arm> arms, List<Node> nodes, float x, float y) {
+    private final float[] resetStartRads;
+    private final float[] resetDeltaRads;
+
+    public LMA(Context context, List<Arm> arms, List<Node> nodes) {
         root = context.getImage("root");
 
         this.arms = arms;
         this.nodes = nodes;
-        this.x = x;
-        this.y = y;
-        solver = new Solver(arms, nodes, x, y);
+        solver = new Solver(arms, nodes);
+
+        resetStartRads = new float[arms.size()];
+        resetDeltaRads = new float[arms.size()];
 
         crystal = new Crystal(context);
     }
@@ -52,12 +60,55 @@ public class LMA extends Entity {
         return sum;
     }
 
+    public void onQueueChanged(Instruction[][] queue, int cycle) {
+        pause();
+        if (!resetting && cycle < t) {
+            startReset();
+            t = 0f;
+        }
+        solver.calculate(queue);
+    }
+
+    private void startReset() {
+        float sample = t * SAMPLES_PER_CYCLE;
+        int a = (int) sample;
+        int b = Math.min(a + 1, MAX_SAMPLES);
+        float alpha = sample - a;
+        int count = arms.size();
+        float previousRad = 0f;
+        float previousInitialRad = 0f;
+        for (int i = 0; i < count; i++) {
+            float rad = MathUtils.lerp(
+                solver.rads[a * count + i],
+                solver.rads[b * count + i],
+                alpha
+            );
+            float initialRad = solver.rads[i];
+            float relativeRad = rad - previousRad;
+            float initialRelativeRad = initialRad - previousInitialRad;
+            resetStartRads[i] = relativeRad;
+            resetDeltaRads[i] = shortestDelta(relativeRad, initialRelativeRad);
+            previousRad = rad;
+            previousInitialRad = initialRad;
+        }
+        resetting = true;
+        resetTime = RESET_INTERVAL;
+    }
+
+    private float shortestDelta(float from, float to) {
+        float delta = (to - from) % MathUtils.PI2;
+        if (delta > MathUtils.PI) delta -= MathUtils.PI2;
+        if (delta < -MathUtils.PI) delta += MathUtils.PI2;
+        return delta;
+    }
+
     public void calculate(Instruction[][] queue) {
         solver.calculate(queue);
     }
 
     public void togglePlay() {
         playing = !playing;
+        if (playing) t = 0;
     }
 
     public void setSpeed(int speed) {
@@ -69,7 +120,20 @@ public class LMA extends Entity {
         playing = false;
     }
 
+    public void pause() {
+        playing = false;
+    }
+
     public void update(float dt) {
+        if (resetting) {
+            resetTime -= dt;
+            if (resetTime <= 0f) {
+                resetTime = 0f;
+                resetting = false;
+            }
+            return;
+        }
+
         if (playing) {
             t += dt * speed;
             if (t > solver.cycleCount) {
@@ -86,7 +150,8 @@ public class LMA extends Entity {
             MAX_SAMPLES - 1
         );
         renderNodes(sb, sample);
-        renderArms(sb);
+        if (resetting) renderReset(sb);
+        else renderArms(sb);
     }
 
     private void renderNodes(SpriteBatch sb, int sample) {
@@ -94,9 +159,26 @@ public class LMA extends Entity {
         for (Node node : nodes) node.render(sb, resonance);
     }
 
+    private void renderReset(SpriteBatch sb) {
+        float progress = 1f - resetTime / RESET_INTERVAL;
+        progress = Interpolation.sine.apply(progress);
+        float x = 0f;
+        float y = 0f;
+        float rad = 0f;
+        for (int i = 0; i < arms.size(); i++) {
+            Arm arm = arms.get(i);
+            rad += resetStartRads[i] + resetDeltaRads[i] * progress;
+            float len = arm.w;
+            arm.render(sb, x, y, rad, len);
+            x += MathUtils.cos(rad) * len;
+            y += MathUtils.sin(rad) * len;
+        }
+        crystal.render(sb, x, y, 0, 0);
+    }
+
     private void renderArms(SpriteBatch sb) {
         sb.setColor(Color.WHITE);
-        Utils.drawCentered(sb, root, x, y, 100, 100);
+        Utils.drawCentered(sb, root, 0, 0, 100, 100);
         float sample = MathUtils.clamp(
             t * SAMPLES_PER_CYCLE,
             0,
@@ -129,6 +211,6 @@ public class LMA extends Entity {
             solver.jy[jb + armCount],
             alpha
         );
-        crystal.render(sb, x + cx, y + cy, solver.charges[a], solver.resonances[a]);
+        crystal.render(sb, cx, cy, solver.charges[a], solver.resonances[a]);
     }
 }
