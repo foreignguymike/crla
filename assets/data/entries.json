@@ -1,0 +1,19 @@
+[
+  {
+    "id": "trial1",
+    "type": "TRIAL",
+    "title": "test 1",
+    "requirements": []
+  },
+  {
+    "id": "email1",
+    "type": "EMAIL",
+    "title": "Email 1",
+    "requirements": [
+      {
+        "id": "trial1",
+        "type": "TRIAL_PASSED"
+      }
+    ]
+  }
+]

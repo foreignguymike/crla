@@ -1,0 +1,74 @@
+package com.distraction.crla.entry;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+public class ProgressionManager {
+    private final Map<String, TrialData> trialData;
+
+    private final Set<String> completedEntries = new HashSet<>();
+    private final Map<String, TrialResult> trialResults = new HashMap<>();
+    private final Set<String> productionCycles = new HashSet<>();
+    private final Set<String> productionInstructions = new HashSet<>();
+    private final Set<String> productionEfficiency = new HashSet<>();
+
+    public ProgressionManager(Map<String, TrialData> trialData) {
+        this.trialData = trialData;
+    }
+
+    public void loadResults(Map<String, TrialResult> trialResults) {
+        this.trialResults.clear();
+        this.trialResults.putAll(trialResults);
+    }
+
+    public boolean isCompleted(String id) {
+        return completedEntries.contains(id) || trialResults.containsKey(id);
+    }
+
+    public void completeEntry(String id) {
+        completedEntries.add(id);
+    }
+
+    public void completeTrial(String id, int cycles, int instructions, int cost) {
+        TrialResult result = trialResults.get(id);
+        if (result == null) {
+            result = new TrialResult();
+            trialResults.put(id, result);
+        }
+        result.update(cycles, instructions, cost);
+    }
+
+    public boolean isUnlocked(LogEntry entry) {
+        for (Requirement r : entry.requirements) {
+            if (!meetsRequirement(r)) return false;
+        }
+        return true;
+    }
+
+    private boolean meetsRequirement(Requirement req) {
+        if (req.type == RequirementType.ENTRY_COMPLETED) return completedEntries.contains(req.id);
+        if (req.type == RequirementType.TRIAL_PASSED) return trialResults.containsKey(req.id);
+        if (req.type == RequirementType.PRODUCTION_CYCLES) return meetsCycleTarget(req.id, trialData.get(req.id));
+        if (req.type == RequirementType.PRODUCTION_INSTRUCTIONS) return meetsInstructionTarget(req.id, trialData.get(req.id));
+        if (req.type == RequirementType.PRODUCTION_COST) return meetsCostTarget(req.id, trialData.get(req.id));
+        return false;
+    }
+
+    private boolean meetsCycleTarget(String id, TrialData data) {
+        TrialResult result = trialResults.get(id);
+        return result != null && result.bestCycles <= data.targetCycles;
+    }
+
+    private boolean meetsInstructionTarget(String id, TrialData data) {
+        TrialResult result = trialResults.get(id);
+        return result != null && result.bestInstructions <= data.targetInstructions;
+    }
+
+    private boolean meetsCostTarget(String id, TrialData data) {
+        TrialResult result = trialResults.get(id);
+        return result != null && result.bestCost <= data.targetCost;
+    }
+
+}

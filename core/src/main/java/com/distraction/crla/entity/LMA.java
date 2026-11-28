@@ -48,7 +48,7 @@ public class LMA extends Entity {
 
     public float getReach() {
         float sum = 0;
-        for (Arm arm : arms) sum += arm.w;
+        for (Arm arm : arms) sum += arm.getReach();
         return sum;
     }
 
@@ -91,9 +91,7 @@ public class LMA extends Entity {
 
     private void renderNodes(SpriteBatch sb, int sample) {
         int resonance = solver.resonances[sample];
-        for (Node node : nodes) {
-            node.render(sb, resonance);
-        }
+        for (Node node : nodes) node.render(sb, resonance);
     }
 
     private void renderArms(SpriteBatch sb) {

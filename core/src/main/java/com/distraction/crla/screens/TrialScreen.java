@@ -40,7 +40,6 @@ public class TrialScreen extends Screen {
     private final Vector2 pm = new Vector2();
     private final Rectangle panBounds = new Rectangle();
 
-
     public TrialScreen(Context context) {
         super(context);
 
@@ -85,7 +84,7 @@ public class TrialScreen extends Screen {
         float cy = lmaPane.y + lmaPane.h / 2f;
         resetCamera();
         calculatePanBounds(cx, cy, lma.getReach());
-//        zoomCamera(fieldBounds.x + fieldBounds.width / 2f, fieldBounds.y + fieldBounds.height / 2f, 3f);
+        zoomCamera(fieldBounds.x + fieldBounds.width / 2f, fieldBounds.y + fieldBounds.height / 2f, 3f);
 
         // for scroll
         Gdx.input.setInputProcessor(

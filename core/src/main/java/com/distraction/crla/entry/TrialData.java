@@ -1,0 +1,28 @@
+package com.distraction.crla.entry;
+
+import com.distraction.crla.entity.Instruction;
+import com.distraction.crla.entity.NodeType;
+
+public class TrialData {
+    public String id;
+    public int maxSimultaneousInstructions;
+    public int targetCycles;
+    public int targetInstructions;
+    public int targetCost;
+    public int requiredCharge;
+    public int requiredResonance;
+    public Instruction[] allowedInstructions;
+    public ArmData[] arms;
+    public NodeData[] nodes;
+
+    public static class ArmData {
+        public int length;
+        public int deg;
+    }
+
+    public static class NodeData {
+        public NodeType type;
+        public float x;
+        public float y;
+    }
+}

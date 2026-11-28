@@ -31,6 +31,10 @@ public class Arm extends Entity {
         }
     }
 
+    public int getReach() {
+        return (int) w;
+    }
+
     public void update(float dt) {
     }
 

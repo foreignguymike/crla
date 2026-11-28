@@ -1,0 +1,20 @@
+[
+  {
+    "id": "trial1",
+    "maxSimultaneousInstructions": 1,
+    "targetCycles": 3,
+    "targetInstructions": 4,
+    "targetCost": 10,
+    "requiredCharge": 0,
+    "requiredResonance": 0,
+    "allowedInstructions": ["CW90", "CCW90"],
+    "arms": [
+      { "length": 200, "deg": 180 },
+      { "length": 200, "deg": 180 }
+    ],
+    "nodes": [
+      { "type": "POSITIVE", "x": 600, "y": 600 },
+      { "type": "POSITIVE", "x": 800, "y": 600 }
+    ]
+  }
+]
