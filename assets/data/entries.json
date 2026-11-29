@@ -1,8 +1,8 @@
 [
   {
-    "id": "trial1",
+    "id": "tutorial1",
     "type": "TRIAL",
-    "title": "test 1",
+    "title": "trial 1",
     "requirements": []
   },
   {
@@ -14,6 +14,14 @@
         "id": "trial1",
         "type": "TRIAL_PASSED"
       }
+    ]
+  },
+  {
+    "id": "tutorial2",
+    "type": "TRIAL",
+    "title": "trial 2",
+    "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial1" }
     ]
   }
 ]

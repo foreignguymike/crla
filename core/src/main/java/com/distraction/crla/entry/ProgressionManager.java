@@ -38,6 +38,7 @@ public class ProgressionManager {
             trialResults.put(id, result);
         }
         result.update(cycles, instructions, cost);
+        System.out.println("new trial result for " + id + ": " + result);
     }
 
     public boolean isUnlocked(LogEntry entry) {

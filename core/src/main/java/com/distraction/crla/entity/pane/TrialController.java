@@ -2,6 +2,7 @@ package com.distraction.crla.entity.pane;
 
 import com.distraction.crla.entity.Instruction;
 import com.distraction.crla.entity.LMA;
+import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
 
 import java.util.Arrays;
@@ -16,21 +17,23 @@ public class TrialController {
     }
 
     private final LMA lma;
-    private final TrialData data;
+    private final TrialData trialData;
+    private final ProgressionManager manager;
     private final Instruction[][] queue;
 
     private Mode mode = Mode.SIMULATION;
 
-    public TrialController(LMA lma, TrialData data) {
+    public TrialController(LMA lma, TrialData trialData, ProgressionManager manager) {
         this.lma = lma;
-        this.data = data;
-        queue = new Instruction[data.arms.length][LMA.MAX_CYCLES];
+        this.trialData = trialData;
+        this.manager = manager;
+        queue = new Instruction[trialData.arms.length][LMA.MAX_CYCLES];
         for (Instruction[] row : queue) Arrays.fill(row, Instruction.IDLE);
         lma.calculate(queue);
     }
 
     public int getArmCount() {
-        return data.arms.length;
+        return trialData.arms.length;
     }
 
     public int getTrimmedLength() {
@@ -126,6 +129,10 @@ public class TrialController {
         if (mode == Mode.EXECUTION) mode = Mode.SIMULATION;
         if (lma.isSuccessful()) {
             mode = Mode.EXTRACTION;
+            int cycles = (int) lma.getEndTime();
+            int instructions = getInstructionCount();
+            int cost = getCost(cycles, instructions);
+            manager.completeTrial(trialData.id, cycles, instructions, cost);
         } else {
             mode = Mode.SIMULATION;
         }

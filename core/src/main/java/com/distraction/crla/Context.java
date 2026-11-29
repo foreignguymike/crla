@@ -102,7 +102,7 @@ public class Context {
         audio = new AudioHandler();
 
         sb = new SpriteBatch();
-        sm = new ScreenManager(new com.distraction.crla.screens.TrialScreen(this, trialData[0]));
+        sm = new ScreenManager(new com.distraction.crla.screens.TrialScreen(this, trialData[1]));
 //        sm = new ScreenManager(new com.distraction.crla.screens.MainScreen(this));
     }
 

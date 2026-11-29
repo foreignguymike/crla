@@ -6,6 +6,7 @@ import com.distraction.crla.entity.NodeType;
 
 public class TrialData {
     public String id;
+    public String title;
     public int maxSimultaneousInstructions;
     public int targetCycles;
     public int targetInstructions;

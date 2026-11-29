@@ -10,7 +10,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.utils.ScissorStack;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
-import com.distraction.crla.entity.Arm;
+import com.distraction.crla.Main;import com.distraction.crla.entity.Arm;
 import com.distraction.crla.entity.LMA;
 import com.distraction.crla.entity.Node;
 import com.distraction.crla.entity.pane.ControlPane;
@@ -44,7 +44,7 @@ public class TrialScreen extends Screen {
 
     private final TrialController controller;
 
-    public TrialScreen(Context context, TrialData data) {
+    public TrialScreen(Context context, TrialData trialData) {
         super(context);
 
         ignoreInput = true;
@@ -53,20 +53,20 @@ public class TrialScreen extends Screen {
         out = new Transition(context, Transition.Type.FLASH_OUT, 0.5f);
 
         List<Arm> arms = new ArrayList<>();
-        for (int i = 0; i < data.arms.length; i++) {
-            TrialData.ArmData arm = data.arms[i];
+        for (int i = 0; i < trialData.arms.length; i++) {
+            TrialData.ArmData arm = trialData.arms[i];
             arms.add(new Arm(context, arm.type, Constants.ARM_COLORS[i], arm.deg));
         }
         nodes = new ArrayList<>();
-        for (int i = 0; i < data.nodes.length; i++) {
-            TrialData.NodeData node = data.nodes[i];
+        for (int i = 0; i < trialData.nodes.length; i++) {
+            TrialData.NodeData node = trialData.nodes[i];
             nodes.add(new Node(context, node.type, node.x, node.y));
         }
 
-        lma = new LMA(context, arms, nodes, data);
-        controller = new TrialController(lma, data);
+        lma = new LMA(context, arms, nodes, trialData);
+        controller = new TrialController(lma, trialData, context.getManager());
 
-        TrialHeaderPane trialHeaderPane = new TrialHeaderPane(context, -10, Constants.HEIGHT - 80, 2000, 100);
+        TrialHeaderPane trialHeaderPane = new TrialHeaderPane(context, trialData, (left) -> onBack(), -10, Constants.HEIGHT - 80, 2000, 100);
         LMAPane lmaPane = new LMAPane(context, controller, (left) -> resetCamera(), 20, 370, 1400, 600);
         InstructionPane instructionPane = new InstructionPane(context, controller, 20, 20, 1400, 320, arms.size());
         ControlPane controlPane = new ControlPane(
@@ -74,7 +74,7 @@ public class TrialScreen extends Screen {
             controller,
             1450, 20, 450, 220
         );
-        InfoPane infoPane = new InfoPane(context, controller, data, 1450, 270, 450, 700);
+        InfoPane infoPane = new InfoPane(context, controller, trialData, 1450, 270, 450, 700);
         panes = new ArrayList<>();
         panes.add(trialHeaderPane);
         panes.add(lmaPane);
@@ -102,6 +102,12 @@ public class TrialScreen extends Screen {
                 }
             }
         );
+    }
+
+    private void onBack() {
+        ignoreInput = true;
+        out.setCallback(() -> context.sm.replace(new MainScreen(context)));
+        out.start();
     }
 
     private void calculatePanBounds(float reach) {

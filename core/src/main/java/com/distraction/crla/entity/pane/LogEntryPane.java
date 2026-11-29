@@ -17,6 +17,7 @@ public class LogEntryPane extends Pane {
 
     public LogEntryPane(Context context, LogEntryCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
+        manager = context.getManager();
         entries = context.getEntries();
         buttons = new ArrayList<>();
         for (int i = 0; i < entries.length; i++) {
@@ -31,13 +32,14 @@ public class LogEntryPane extends Pane {
                 )
             );
         }
-
-        manager = context.getManager();
     }
 
     @Override
     public void onMouseMoved(float mx, float my) {
-        for (Button button : buttons) button.onMouseMoved(mx, my);
+        for (int i = 0; i < buttons.size(); i++) {
+            Button button = buttons.get(i);
+            if (manager.isUnlocked(entries[i])) button.onMouseMoved(mx, my);
+        }
     }
 
     @Override
