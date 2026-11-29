@@ -25,7 +25,7 @@ public class LogEntryPane extends Pane {
                 new LogEntryButton(
                     context,
                     (left) -> callback.callback(entry),
-                    new Button.ColorData(),
+                    Button.ColorData.DEFAULT,
                     entry.title,
                     x + 200, y + h - 100 - i * 64, w, 50
                 )

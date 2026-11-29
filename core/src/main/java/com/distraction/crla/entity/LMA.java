@@ -7,6 +7,7 @@ import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.distraction.crla.Context;
+import com.distraction.crla.entry.TrialData;
 import com.distraction.crla.utils.Utils;
 
 import java.util.List;
@@ -21,12 +22,17 @@ public class LMA extends Entity {
     public static final int MAX_SAMPLES = MAX_CYCLES * SAMPLES_PER_CYCLE;
     public static final int MAX_ARMS = 4;
     public static final float RESET_INTERVAL = 0.35f;
+    public static final int MIN_CHARGE = -3;
+    public static final int MAX_CHARGE = 3;
+    public static final int CHARGE_COUNT = 1 + MAX_CHARGE - MIN_CHARGE;
+    public static final int MAX_RESONANCE = 3;
 
     private final TextureRegion root;
 
     public final Solver solver;
     private final List<Arm> arms;
     private final List<Node> nodes;
+    private final TrialData trialData;
 
     private final Crystal crystal;
 
@@ -41,12 +47,13 @@ public class LMA extends Entity {
     private final float[] resetStartRads;
     private final float[] resetDeltaRads;
 
-    public LMA(Context context, List<Arm> arms, List<Node> nodes) {
+    public LMA(Context context, List<Arm> arms, List<Node> nodes, TrialData trialData) {
         root = context.getImage("root");
 
         this.arms = arms;
         this.nodes = nodes;
         solver = new Solver(arms, nodes);
+        this.trialData = trialData;
 
         resetStartRads = new float[arms.size()];
         resetDeltaRads = new float[arms.size()];
@@ -67,6 +74,18 @@ public class LMA extends Entity {
             t = 0f;
         }
         solver.calculate(queue);
+    }
+
+    public void play() {
+        playing = true;
+    }
+
+    public void reset() {
+        pause();
+        if (!resetting) {
+            startReset();
+            t = 0f;
+        }
     }
 
     private void startReset() {
@@ -124,6 +143,24 @@ public class LMA extends Entity {
         playing = false;
     }
 
+    public int getCharge() {
+        int sample = MathUtils.clamp(
+            (int) (t * SAMPLES_PER_CYCLE),
+            0,
+            MAX_SAMPLES - 1
+        );
+        return solver.charges[sample];
+    }
+
+    public int getResonance() {
+        int sample = MathUtils.clamp(
+            (int) (t * SAMPLES_PER_CYCLE),
+            0,
+            MAX_SAMPLES - 1
+        );
+        return solver.resonances[sample];
+    }
+
     public void update(float dt) {
         if (resetting) {
             resetTime -= dt;
@@ -155,11 +192,20 @@ public class LMA extends Entity {
     }
 
     private void renderNodes(SpriteBatch sb, int sample) {
+        int charge = solver.charges[sample];
         int resonance = solver.resonances[sample];
-        for (Node node : nodes) node.render(sb, resonance);
+        boolean exitReady = meetsRequirements(charge, resonance);
+        for (Node node : nodes) node.render(sb, resonance, exitReady);
+    }
+
+    private boolean meetsRequirements(int charge, int resonance) {
+        if (charge < trialData.minCharge || charge >  trialData.maxCharge) return false;
+        return resonance == trialData.requiredResonance;
     }
 
     private void renderReset(SpriteBatch sb) {
+        sb.setColor(Color.WHITE);
+        Utils.drawCentered(sb, root, 0, 0, 100, 100);
         float progress = 1f - resetTime / RESET_INTERVAL;
         progress = Interpolation.sine.apply(progress);
         float x = 0f;

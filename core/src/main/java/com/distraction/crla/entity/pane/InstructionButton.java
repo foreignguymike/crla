@@ -10,21 +10,19 @@ import com.distraction.crla.utils.Utils;
 
 public class InstructionButton extends Button {
 
-    private static final ColorData COLOR_DATA = new ColorData();
-
     private final TextureRegion cw;
     private final TextureRegion ccw;
     private final TextureRegion idle;
 
     private final int arm;
-    public Instruction instruction;
+    private Instruction instruction;
     private TextureRegion image;
 
     private boolean rightPressed;
     public boolean enabled = true;
 
     public InstructionButton(Context context, int arm, MouseCallback callback, float x, float y, int w, int h) {
-        super(context, callback, COLOR_DATA, x, y, w, h);
+        super(context, callback, ColorData.DEFAULT, x, y, w, h);
         cw = context.getImage("cw");
         ccw = context.getImage("ccw");
         idle = context.getImage("idle");
@@ -32,6 +30,10 @@ public class InstructionButton extends Button {
         instruction = Instruction.IDLE;
         updateColors();
         updateImages();
+    }
+
+    public Instruction getInstruction() {
+        return instruction;
     }
 
     public void setInstruction(Instruction instruction) {

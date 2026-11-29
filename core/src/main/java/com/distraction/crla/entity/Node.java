@@ -10,42 +10,51 @@ import com.distraction.crla.utils.Utils;
 public class Node extends Entity {
 
     final NodeType type;
+
     private final TextureRegion base;
     private final TextureRegion mask;
     private final TextureRegion mark;
     private final TextureRegion check;
-    private final float r;
 
     public Node(Context context, NodeType type, float x, float y) {
         this.type = type;
-        base = context.getImage("node");
-        mask = context.getImage("nodemask");
-        mark = context.getImage(type.file);
+        base = context.getImage(type.baseFile);
+        mask = context.getImage(type.maskFile);
+        mark = context.getImage(type.markFile);
         check = context.getImage("check");
         this.x = x;
         this.y = y;
-        w = h = 100f;
-        r = w / 2f;
+        w = h = type.nodeSize;
     }
 
     public boolean contains(float px, float py) {
         float dx = px - x;
         float dy = py - y;
-        return dx * dx + dy * dy <= r * r;
+        return dx * dx + dy * dy <= w * w / 4f;
     }
 
-    public void render(SpriteBatch sb, int resonance) {
+    private boolean isComplete(int resonance) {
+        return type.isResonance() && resonance > type.resIndex;
+    }
+
+    private Color getColor(int resonance, boolean exitReady) {
+        if (type.isResonance() && resonance != type.resIndex) return Constants.INACTIVE;
+        if (type == NodeType.EXIT && !exitReady) return Constants.INACTIVE;
+        return type.color;
+    }
+
+    public void render(SpriteBatch sb, int resonance, boolean exitReady) {
         sb.setColor(Color.WHITE);
         Utils.drawCentered(sb, base, x, y, w, h);
 
-        Color c = type.color;
-        boolean complete = type.isResonance() && resonance > type.resIndex;
-        if (type.isResonance() && resonance != type.resIndex) c = Constants.INACTIVE;
-
-        sb.setColor(c);
+        sb.setColor(getColor(resonance, exitReady));
         Utils.drawCentered(sb, mask, x, y, w, h);
-        Utils.drawCentered(sb, mark, x, y, type.w, type.w);
+        Utils.drawCentered(sb, mark, x, y, type.markSize, type.markSize);
+
         sb.setColor(Color.WHITE);
-        if (complete) Utils.drawCentered(sb, check, x + r * 0.7f, y + r * 0.7f, 40, 40);
+        if (isComplete(resonance)) {
+            float offset = w / 2f * 0.7f;
+            Utils.drawCentered(sb, check, x + offset, y + offset, 40, 40);
+        }
     }
 }

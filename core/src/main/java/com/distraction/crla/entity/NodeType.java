@@ -4,25 +4,35 @@ import com.badlogic.gdx.graphics.Color;
 import com.distraction.crla.Constants;
 
 public enum NodeType {
-    POSITIVE("plus", Constants.POSITIVE, 40),
-    NEGATIVE("minus", Constants.NEGATIVE, 40),
-    RES1("res1", Constants.RESONANCE, 70, 0),
-    RES2("res2", Constants.RESONANCE, 70, 1),
-    RES3("res3", Constants.RESONANCE, 70, 2);
+    POSITIVE("node", "nodemask", "plus", Constants.POSITIVE, 100f, 40f),
+    NEGATIVE("node", "nodemask", "minus", Constants.NEGATIVE, 100f, 40f),
 
-    String file;
-    Color color;
-    float w;
-    int resIndex;
+    RES1("node", "nodemask", "res1", Constants.RESONANCE, 100f, 70f, 0),
+    RES2("node", "nodemask", "res2", Constants.RESONANCE, 100f, 70f, 1),
+    RES3("node", "nodemask", "res3", Constants.RESONANCE, 100f, 70f, 2),
 
-    NodeType(String file, Color color, float w) {
-        this(file, color, w, -1);
+    EXIT("exitnode", "exitmask", "exit", Constants.ACCEPT, 150f, 70f);
+
+    final String baseFile;
+    final String maskFile;
+    final String markFile;
+
+    final Color color;
+    final float nodeSize;
+    final float markSize;
+    final int resIndex;
+
+    NodeType(String baseFile, String maskFile, String markFile, Color color, float nodeSize, float markSize) {
+        this(baseFile, maskFile, markFile, color, nodeSize, markSize, -1);
     }
 
-    NodeType(String file, Color color, float w, int resIndex) {
-        this.file = file;
+    NodeType(String baseFile, String maskFile, String markFile, Color color, float nodeSize,float markSize, int resIndex) {
+        this.baseFile = baseFile;
+        this.maskFile = maskFile;
+        this.markFile = markFile;
         this.color = color;
-        this.w = w;
+        this.nodeSize = nodeSize;
+        this.markSize = markSize;
         this.resIndex = resIndex;
     }
 

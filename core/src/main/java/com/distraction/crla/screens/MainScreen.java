@@ -1,16 +1,15 @@
-package com.distraction.crla.entity.pane;
+package com.distraction.crla.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
+import com.distraction.crla.entity.pane.LogEntryPane;
+import com.distraction.crla.entity.pane.Pane;
 import com.distraction.crla.entry.EntryType;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.TrialData;
-import com.distraction.crla.screens.Screen;
-import com.distraction.crla.screens.Transition;
-import com.distraction.crla.screens.TrialScreen;
 
 import java.util.ArrayList;
 import java.util.List;

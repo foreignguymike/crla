@@ -19,7 +19,8 @@ public class InstructionPane extends Pane {
 
     private final TextureRegion pixel;
 
-    private final Instruction[][] queue;
+    private final TrialController controller;
+
     private final TextureRegion armQueueBar;
     private final int armCount;
     private final NinePatch placeholder;
@@ -34,9 +35,9 @@ public class InstructionPane extends Pane {
     private final String[] armNames;
     private final String[] cycleCounts;
 
-    public InstructionPane(Context context, LMA lma, Instruction[][] queue, float x, float y, int w, int h, int armCount) {
+    public InstructionPane(Context context, TrialController controller, float x, float y, int w, int h, int armCount) {
         super(context, x, y, w, h);
-        this.queue = queue;
+        this.controller = controller;
         headerFont = context.getHeaderFont();
         uiFont = context.getUIFont();
         armQueueBar = context.getImage("armqueuebar");
@@ -57,7 +58,7 @@ public class InstructionPane extends Pane {
 
         buttons = new InstructionButton[4][LMA.MAX_CYCLES];
         for (int row = 0; row < buttons.length; row++) {
-            boolean enabled = row < queue.length;
+            boolean enabled = row < controller.getArmCount();
             for (int col = 0; col < buttons[0].length; col++) {
                 final int r = row;
                 final int c = col;
@@ -67,8 +68,7 @@ public class InstructionPane extends Pane {
                     (left) -> {
                         if (left) buttons[r][c].cycleInstruction();
                         else buttons[r][c].removeInstruction();
-                        queue[r][c] = buttons[r][c].instruction;
-                        lma.onQueueChanged(queue, c);
+                        controller.setInstruction(r, c, buttons[r][c].getInstruction());
                     },
                     x + 240 + col * CELL_WIDTH,
                     ys[0] - 5 - row * ARM_GAP,
@@ -89,13 +89,12 @@ public class InstructionPane extends Pane {
         }
     }
 
-    private int getTrimmedLength() {
-        for (int col = queue[0].length - 1; col >= 0; col--) {
-            for (int arm = 0; arm < queue.length; arm++) {
-                if (queue[arm][col] != Instruction.IDLE) return col + 1;
+    public void refresh() {
+        for (int row = 0; row < buttons.length; row++) {
+            for (int col = 0; col < buttons[0].length; col++) {
+                buttons[row][col].setInstruction(Instruction.IDLE);
             }
         }
-        return 0;
     }
 
     @Override
@@ -133,9 +132,9 @@ public class InstructionPane extends Pane {
     public void render(SpriteBatch sb) {
         super.render(sb);
         headerFont.setColor(Constants.UI5);
-        headerFont.draw(sb, "INSTRUCTION QUEUE", x + 10, y + h - 10);
+        headerFont.draw(sb, "INSTRUCTION QUEUE", x + 20, y + h - 15);
         for (int arm = 0; arm < buttons.length; arm++) {
-            float ax = x + 20;
+            float ax = x + 24;
             float ay = ys[arm];
             if (arm < armCount) {
                 uiFont.setColor(Constants.ARM_COLORS[arm]);
@@ -143,6 +142,7 @@ public class InstructionPane extends Pane {
                 sb.setColor(Constants.ARM_COLORS[arm]);
                 Utils.drawCentered(sb, armQueueBar, ax, ay - 8, 5, 30);
                 for (int col = 0; col < buttons[0].length; col++) {
+                    buttons[arm][col].setInstruction(controller.getInstruction(arm, col));
                     buttons[arm][col].render(sb);
                 }
             } else {
@@ -150,7 +150,7 @@ public class InstructionPane extends Pane {
                 placeholder.render(sb);
             }
         }
-        int length = getTrimmedLength();
+        int length = controller.getTrimmedLength();
         for (int i = 0; i < cycleCounts.length; i++) {
             if (i >= length) {
                 sb.setColor(Constants.UI3);

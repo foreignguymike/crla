@@ -1,0 +1,128 @@
+package com.distraction.crla.entity.pane;
+
+import com.distraction.crla.entity.Instruction;
+import com.distraction.crla.entity.LMA;
+import com.distraction.crla.entry.TrialData;
+
+import java.util.Arrays;
+
+public class TrialController {
+
+    public enum Mode {
+        SIMULATION,
+        EXECUTION,
+        EXTRACTION,
+        RESULTS
+    }
+
+    private final LMA lma;
+    private final TrialData data;
+    private final Instruction[][] queue;
+
+    private Mode mode = Mode.SIMULATION;
+
+    public TrialController(LMA lma, TrialData data) {
+        this.lma = lma;
+        this.data = data;
+        queue = new Instruction[data.arms.length][LMA.MAX_CYCLES];
+        for (Instruction[] row : queue) Arrays.fill(row, Instruction.IDLE);
+        lma.calculate(queue);
+    }
+
+    public int getArmCount() {
+        return data.arms.length;
+    }
+
+    public int getTrimmedLength() {
+        for (int col = queue[0].length - 1; col >= 0; col--) {
+            for (int arm = 0; arm < queue.length; arm++) {
+                if (queue[arm][col] != Instruction.IDLE) return col + 1;
+            }
+        }
+        return 0;
+    }
+
+    public int getInstructionCount() {
+        int sum = 0;
+        for (int col = queue[0].length - 1; col >= 0; col--) {
+            for (int arm = 0; arm < queue.length; arm++) {
+                if (queue[arm][col] != Instruction.IDLE) sum++;
+            }
+        }
+        return sum;
+    }
+
+    public int getCost(int cycles, int instructions) {
+        return 3 * cycles + instructions;
+    }
+
+    public void clear() {
+        mode = Mode.SIMULATION;
+
+        for (Instruction[] row : queue)
+            Arrays.fill(row, Instruction.IDLE);
+
+        lma.reset();
+        lma.calculate(queue);
+    }
+
+    public void execute() {
+        if (mode != Mode.SIMULATION) return;
+        mode = Mode.EXECUTION;
+        lma.jumpTo(0f);
+        lma.play();
+    }
+
+    public void pause() {
+        mode = Mode.SIMULATION;
+        lma.pause();
+    }
+
+    public void stop() {
+        mode = Mode.SIMULATION;
+        lma.reset();
+    }
+
+    public void toggleExecution() {
+        if (mode == Mode.EXECUTION)
+            stop();
+        else
+            execute();
+    }
+
+    public void setInstruction(int arm, int cycle, Instruction instruction) {
+//        if (mode != Mode.SIMULATION) return;
+        pause();
+        if (queue[arm][cycle] == instruction) return;
+        queue[arm][cycle] = instruction;
+        lma.onQueueChanged(queue, cycle);
+    }
+
+    public Instruction getInstruction(int arm, int cycle) {
+        return queue[arm][cycle];
+    }
+
+    public int getCharge() {
+        return lma.getCharge();
+    }
+
+    public int getResonance() {
+        return lma.getResonance();
+    }
+
+    public Mode getMode() {
+        return mode;
+    }
+
+    public boolean isExecuting() {
+        return mode == Mode.EXECUTION;
+    }
+
+    public boolean canEdit() {
+        return mode == Mode.SIMULATION;
+    }
+
+    public void update(float dt) {
+        lma.update(dt);
+    }
+}

@@ -15,9 +15,11 @@ import com.distraction.crla.entity.Instruction;
 import com.distraction.crla.entity.LMA;
 import com.distraction.crla.entity.Node;
 import com.distraction.crla.entity.pane.ControlPane;
+import com.distraction.crla.entity.pane.InfoPane;
 import com.distraction.crla.entity.pane.InstructionPane;
 import com.distraction.crla.entity.pane.LMAPane;
 import com.distraction.crla.entity.pane.Pane;
+import com.distraction.crla.entity.pane.TrialController;
 import com.distraction.crla.entry.TrialData;
 
 import java.util.ArrayList;
@@ -40,6 +42,8 @@ public class TrialScreen extends Screen {
     private final Vector2 pm = new Vector2();
     private final Rectangle panBounds = new Rectangle();
 
+    private final TrialController controller;
+
     public TrialScreen(Context context, TrialData data) {
         super(context);
 
@@ -59,35 +63,29 @@ public class TrialScreen extends Screen {
             nodes.add(new Node(context, node.type, node.x, node.y));
         }
 
-        lma = new LMA(context, arms, nodes);
+        lma = new LMA(context, arms, nodes, data);
 
-        Instruction[][] queue = new Instruction[arms.size()][LMA.MAX_CYCLES];
-        for (int arm = 0; arm < arms.size(); arm++) {
-            for (int cycle = 0; cycle < queue[0].length; cycle++) {
-                queue[arm][cycle] = Instruction.IDLE;
-            }
-        }
-        lma.calculate(queue);
-
+        controller = new TrialController(lma, data);
         LMAPane lmaPane = new LMAPane(context, 20, 370, 1400, 600);
-        InstructionPane instructionPane = new InstructionPane(context, lma, queue, 20, 20, 1400, 320, arms.size());
+        InstructionPane instructionPane = new InstructionPane(context, controller, 20, 20, 1400, 320, arms.size());
         ControlPane controlPane = new ControlPane(
             context,
-            (left) -> lma.togglePlay(),
+            controller,
             1450, 20, 450, 220
         );
+        InfoPane infoPane = new InfoPane(context, controller, data, 1450, 270, 450, 700);
         panes = new ArrayList<>();
         panes.add(new Pane(context, -10, Constants.HEIGHT - 80, 2000, 100));
         panes.add(lmaPane);
 //        panes.add(new Pane(context, 20, 270, 1400, 70)); // seek pane?
         panes.add(instructionPane);
-        panes.add(new Pane(context, 1450, 270, 450, 700));
+        panes.add(infoPane);
         panes.add(controlPane);
 
         fieldBounds.set(lmaPane.x - 6, lmaPane.y - 6, lmaPane.w + 12, lmaPane.h + 12);
         calculatePanBounds(lma.getReach());
         resetCamera();
-        zoomCamera(fieldBounds.x + fieldBounds.width / 2f, fieldBounds.y + fieldBounds.height / 2f, 3f);
+        zoomCamera(fieldBounds.x + fieldBounds.width / 2f, fieldBounds.y + fieldBounds.height / 2f, lma.getReach() / 200f);
 
         // for scroll
         Gdx.input.setInputProcessor(
@@ -122,7 +120,6 @@ public class TrialScreen extends Screen {
             maxX - minX + CAM_PADDING * 2,
             maxY - minY + CAM_PADDING * 2
         );
-        System.out.println(reach + ", " + panBounds);
     }
 
     private void clampCamera() {
@@ -214,7 +211,8 @@ public class TrialScreen extends Screen {
         in.update(dt);
         out.update(dt);
 
-        lma.update(dt);
+        controller.update(dt);
+        for (Pane pane : panes) pane.update(dt);
     }
 
     @Override

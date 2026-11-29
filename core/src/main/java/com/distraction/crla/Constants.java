@@ -25,6 +25,7 @@ public class Constants {
     public static final Color NEGATIVE = Color.valueOf("C18AF5");
     public static final Color RESONANCE = Color.valueOf("F2CF76");
     public static final Color INACTIVE = Color.valueOf("9CAAB9");
+    public static final Color ACCEPT = Color.valueOf("72D99B");
     public static final Color DANGER = Color.valueOf("E66B70");
 
     public static final Color UI1 = Color.valueOf("0C121C");
@@ -32,6 +33,7 @@ public class Constants {
     public static final Color UI3 = Color.valueOf("1D2C3C");
     public static final Color UI4 = Color.valueOf("30465A");
     public static final Color UI5 = Color.valueOf("71889E");
+    public static final Color UI55 = Color.valueOf("A7B8C8");
     public static final Color UI6 = Color.valueOf("DCE7F2");
 
     public static final Color TRIAL_BG = UI1;
@@ -47,6 +49,42 @@ public class Constants {
         Constants.UI1,
         Constants.UI4,
         Constants.UI4
+    };
+
+    public static final Color POSITIVE30 = Color.valueOf("55D9F34D");
+    public static final Color POSITIVE70 = Color.valueOf("55D9F3B3");
+    public static final Color[] TRIAL_BORDER_COLORS = new Color[]{
+        Constants.POSITIVE,
+        Constants.UI6,
+        Constants.UI6
+    };
+    public static final Color[] TRIAL_FILL_COLORS = new Color[]{
+        Constants.POSITIVE30,
+        Constants.POSITIVE70,
+        Constants.POSITIVE70
+    };
+
+    public static final Color DANGER30 = Color.valueOf("E66B704D");
+    public static final Color DANGER70 = Color.valueOf("E66B70B3");
+    public static final Color[] TRIAL_DANGER_BORDER_COLORS = new Color[]{
+        Constants.DANGER,
+        Constants.DANGER,
+        Constants.DANGER
+    };
+    public static final Color[] TRIAL_DANGER_FILL_COLORS = new Color[]{
+        Constants.DANGER30,
+        Constants.DANGER70,
+        Constants.DANGER70
+    };
+
+    public static final Color[] CHARGE_COLORS = {
+        Color.valueOf("C18AF5"), // -3
+        Color.valueOf("A17BC5"), // -2
+        Color.valueOf("796B98"), // -1
+        Color.valueOf("9CAAB9"), //  0
+        Color.valueOf("638FAD"), // +1
+        Color.valueOf("55B9D8"), // +2
+        Color.valueOf("55D9F3")  // +3
     };
 
 }

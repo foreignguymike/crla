@@ -40,6 +40,8 @@ public class Pane extends Entity {
         return false;
     }
 
+    public void update(float dt) {}
+
     public void render(SpriteBatch sb) {
         patch.render(sb);
     }

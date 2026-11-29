@@ -2,18 +2,19 @@
   {
     "id": "trial1",
     "maxSimultaneousInstructions": 1,
-    "targetCycles": 3,
+    "targetCycles": 2,
     "targetInstructions": 4,
     "targetCost": 10,
-    "requiredCharge": 0,
+    "minCharge": -3,
+    "maxCharge": 3,
     "requiredResonance": 0,
     "allowedInstructions": ["CW90", "CCW90"],
     "arms": [
-      { "type": "ARM300", "deg": 180 },
-      { "type": "ARM200", "deg": 0 }
+      { "type": "ARM300", "deg": 180 }
     ],
     "nodes": [
-      { "type": "POSITIVE", "x": 0, "y": 150 }
+      { "type": "POSITIVE", "x": 0, "y": 300 },
+      { "type": "EXIT", "x": 300, "y": 0 }
     ]
   }
 ]

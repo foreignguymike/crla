@@ -10,7 +10,8 @@ public class TrialData {
     public int targetCycles;
     public int targetInstructions;
     public int targetCost;
-    public int requiredCharge;
+    public int minCharge;
+    public int maxCharge;
     public int requiredResonance;
     public Instruction[] allowedInstructions;
     public ArmData[] arms;

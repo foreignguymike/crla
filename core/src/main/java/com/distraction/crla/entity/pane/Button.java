@@ -11,6 +11,10 @@ import com.distraction.crla.utils.MouseCallback;
 public class Button extends Entity {
 
     public static class ColorData {
+        public static final ColorData DEFAULT = new ColorData();
+        public static final ColorData TRIAL_POSITIVE = new ColorData(Constants.TRIAL_BORDER_COLORS, Constants.TRIAL_FILL_COLORS);
+        public static final ColorData TRIAL_NEGATIVE = new ColorData(Constants.TRIAL_DANGER_BORDER_COLORS, Constants.TRIAL_DANGER_FILL_COLORS);
+
         public Color[] borderColors;
         public Color[] fillColors;
 
@@ -27,7 +31,7 @@ public class Button extends Entity {
     protected final MouseCallback callback;
 
     protected final NinePatch patch;
-    protected final ColorData colorData;
+    protected ColorData colorData;
 
     public boolean hovered;
     public boolean previousPressed;

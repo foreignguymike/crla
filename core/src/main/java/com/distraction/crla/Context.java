@@ -2,6 +2,7 @@ package com.distraction.crla;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.graphics.Colors;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -9,7 +10,6 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Json;
 import com.distraction.crla.audio.AudioHandler;
-import com.distraction.crla.entity.pane.MainScreen;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
@@ -24,6 +24,8 @@ public class Context {
     private static final String ATLAS = "crla.atlas";
 
     public static final String INTER_22 = "fonts/Inter22.fnt";
+    public static final String INTER_28 = "fonts/Inter28.fnt";
+    public static final String INTER_38 = "fonts/Inter38.fnt";
 
     public static final String ENTRIES = "data/entries.json";
     public static final String TRIALS = "data/trials.json";
@@ -36,6 +38,8 @@ public class Context {
 
     private final BitmapFont uiFont;
     private final BitmapFont headerFont;
+    private final BitmapFont uiValueFont;
+    private final BitmapFont uiLargeValueFont;
 
     private final LogEntry[] entries;
     private final TrialData[] trialData;
@@ -45,12 +49,22 @@ public class Context {
         assets = new AssetManager();
         assets.load(ATLAS, TextureAtlas.class);
         assets.load(INTER_22, BitmapFont.class);
+        assets.load(INTER_28, BitmapFont.class);
+        assets.load(INTER_38, BitmapFont.class);
         assets.finishLoading();
+
+        Colors.put("POSITIVE", Constants.POSITIVE);
+        Colors.put("NEGATIVE", Constants.NEGATIVE);
+        Colors.put("RESONANCE", Constants.RESONANCE);
 
         uiFont = assets.get(INTER_22, BitmapFont.class);
         BitmapFont.BitmapFontData data = new BitmapFont.BitmapFontData(Gdx.files.internal(INTER_22), uiFont.getData().flipped);
         headerFont = new BitmapFont(data, uiFont.getRegion(), uiFont.usesIntegerPositions());
         addTracking(headerFont, 4);
+        uiValueFont = assets.get(INTER_28, BitmapFont.class);
+        uiValueFont.getData().markupEnabled = true;
+        uiLargeValueFont = assets.get(INTER_38, BitmapFont.class);
+        uiLargeValueFont.getData().markupEnabled = true;
 
         for (Texture t : assets.get(ATLAS, TextureAtlas.class).getTextures()) {
             t.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
@@ -67,8 +81,8 @@ public class Context {
         audio = new AudioHandler();
 
         sb = new SpriteBatch();
-//        sm = new ScreenManager(new TrialScreen(this));
-        sm = new ScreenManager(new MainScreen(this));
+        sm = new ScreenManager(new com.distraction.crla.screens.TrialScreen(this, trialData[0]));
+//        sm = new ScreenManager(new com.distraction.crla.screens.MainScreen(this));
     }
 
     public TextureRegion getImage(String key) {
@@ -87,6 +101,14 @@ public class Context {
 
     public BitmapFont getHeaderFont() {
         return headerFont;
+    }
+
+    public BitmapFont getUiValueFont() {
+        return uiValueFont;
+    }
+
+    public BitmapFont getUiLargeValueFont() {
+        return uiLargeValueFont;
     }
 
     private static void addTracking(BitmapFont font, int spacing) {
