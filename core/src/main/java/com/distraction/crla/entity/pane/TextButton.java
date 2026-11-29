@@ -24,6 +24,6 @@ public class TextButton extends Button {
     public void render(SpriteBatch sb) {
         super.render(sb);
         font.setColor(textColor);
-        font.draw(sb, text, x - w / 2f, y + 10, w, Align.center, false);
+        font.draw(sb, text, x - w / 2f, y + font.getCapHeight() / 2f, w, Align.center, false);
     }
 }

@@ -20,7 +20,6 @@ public class LMA extends Entity {
     public static final int MAX_CYCLES = 10;
     public static final int SAMPLES_PER_CYCLE = 180;
     public static final int MAX_SAMPLES = MAX_CYCLES * SAMPLES_PER_CYCLE;
-    public static final int MAX_ARMS = 4;
     public static final float RESET_INTERVAL = 0.35f;
     public static final int MIN_CHARGE = -3;
     public static final int MAX_CHARGE = 3;
@@ -41,8 +40,6 @@ public class LMA extends Entity {
     private boolean playing;
     private boolean resetting;
     private float resetTime;
-    private float startt;
-    private Instruction[][] pendingQueue;
 
     private final float[] resetStartRads;
     private final float[] resetDeltaRads;
@@ -52,13 +49,21 @@ public class LMA extends Entity {
 
         this.arms = arms;
         this.nodes = nodes;
-        solver = new Solver(arms, nodes);
+        solver = new Solver(trialData, arms, nodes);
         this.trialData = trialData;
 
         resetStartRads = new float[arms.size()];
         resetDeltaRads = new float[arms.size()];
 
         crystal = new Crystal(context);
+    }
+
+    public boolean isPlaying() {
+        return playing;
+    }
+
+    public boolean isAtEnd() {
+        return t >= solver.cycleCount;
     }
 
     public float getReach() {
@@ -161,6 +166,19 @@ public class LMA extends Entity {
         return solver.resonances[sample];
     }
 
+    public boolean hasSolution() {
+        return solver.successSample >= 0;
+    }
+
+    public boolean isSuccessful() {
+        return hasSolution() && t >= getEndTime();
+    }
+
+    public float getEndTime() {
+        if (solver.successSample >= 0) return solver.successSample / (float) SAMPLES_PER_CYCLE;
+        return solver.cycleCount;
+    }
+
     public void update(float dt) {
         if (resetting) {
             resetTime -= dt;
@@ -173,8 +191,9 @@ public class LMA extends Entity {
 
         if (playing) {
             t += dt * speed;
-            if (t > solver.cycleCount) {
-                t = solver.cycleCount;
+            float end = getEndTime();
+            if (t >= end) {
+                t = end;
                 playing = false;
             }
         }
@@ -199,7 +218,7 @@ public class LMA extends Entity {
     }
 
     private boolean meetsRequirements(int charge, int resonance) {
-        if (charge < trialData.minCharge || charge >  trialData.maxCharge) return false;
+        if (charge < trialData.minCharge || charge > trialData.maxCharge) return false;
         return resonance == trialData.requiredResonance;
     }
 

@@ -11,7 +11,6 @@ import com.badlogic.gdx.scenes.scene2d.utils.ScissorStack;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entity.Arm;
-import com.distraction.crla.entity.Instruction;
 import com.distraction.crla.entity.LMA;
 import com.distraction.crla.entity.Node;
 import com.distraction.crla.entity.pane.ControlPane;
@@ -20,6 +19,7 @@ import com.distraction.crla.entity.pane.InstructionPane;
 import com.distraction.crla.entity.pane.LMAPane;
 import com.distraction.crla.entity.pane.Pane;
 import com.distraction.crla.entity.pane.TrialController;
+import com.distraction.crla.entity.pane.TrialHeaderPane;
 import com.distraction.crla.entry.TrialData;
 
 import java.util.ArrayList;
@@ -64,9 +64,10 @@ public class TrialScreen extends Screen {
         }
 
         lma = new LMA(context, arms, nodes, data);
-
         controller = new TrialController(lma, data);
-        LMAPane lmaPane = new LMAPane(context, 20, 370, 1400, 600);
+
+        TrialHeaderPane trialHeaderPane = new TrialHeaderPane(context, -10, Constants.HEIGHT - 80, 2000, 100);
+        LMAPane lmaPane = new LMAPane(context, controller, (left) -> resetCamera(), 20, 370, 1400, 600);
         InstructionPane instructionPane = new InstructionPane(context, controller, 20, 20, 1400, 320, arms.size());
         ControlPane controlPane = new ControlPane(
             context,
@@ -75,7 +76,7 @@ public class TrialScreen extends Screen {
         );
         InfoPane infoPane = new InfoPane(context, controller, data, 1450, 270, 450, 700);
         panes = new ArrayList<>();
-        panes.add(new Pane(context, -10, Constants.HEIGHT - 80, 2000, 100));
+        panes.add(trialHeaderPane);
         panes.add(lmaPane);
 //        panes.add(new Pane(context, 20, 270, 1400, 70)); // seek pane?
         panes.add(instructionPane);

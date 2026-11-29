@@ -22,23 +22,24 @@ public class InfoPane extends Pane {
     private final TextureRegion pixel;
 
     private final BitmapFont headerFont;
+    private final BitmapFont labelFont;
     private final BitmapFont uiFont;
     private final BitmapFont uiValueFont;
     private final BitmapFont uiLargeValueFont;
 
-    private final String targetText;
+    private final StatusIndicator status;
 
     public InfoPane(Context context, TrialController controller, TrialData trialData, float x, float y, int w, int h) {
         super(context, x, y, w, h);
         this.controller = controller;
         this.trialData = trialData;
         headerFont = context.getHeaderFont();
+        labelFont = context.getLabelFont();
         uiFont = context.getUIFont();
         uiValueFont = context.getUiValueFont();
         uiLargeValueFont = context.getUiLargeValueFont();
         pixel = context.getPixel();
-
-        targetText = trialData.targetCycles + "";
+        status = new StatusIndicator(context, controller, x + w / 2f, y + 40, w - 50, 50);
     }
 
     private String getChargeText(int charge) {
@@ -146,20 +147,11 @@ public class InfoPane extends Pane {
         uiValueFont.setColor(Constants.UI5);
         uiLargeValueFont.setColor(Constants.UI5);
         headerFont.setColor(Constants.UI5);
+        labelFont.setColor(Constants.UI5);
         uiFont.setColor(Constants.UI55);
 
-        // trial parameters
-        headerFont.draw(sb, "TRIAL PARAMETERS", x + 20, top -= 15);
-        uiFont.draw(sb, "Target cycles", x + 20, top -= 45);
-        uiValueFont.draw(sb, targetText, x, top + 4, w - 40, Align.right, false);
-
-        // section divider
-        sb.setColor(Constants.UI4);
-        sb.draw(pixel, x + 30, top -= 50, w - 60, 3);
-        sb.setColor(Color.WHITE);
-
         // crystal telemetry
-        headerFont.draw(sb, "CRYSTAL TELEMETRY", x + 20, top -= 40);
+        headerFont.draw(sb, "CRYSTAL TELEMETRY", x + 20, top -= 15);
         uiFont.draw(sb, "Charge", x + 20, top -= 60);
         uiLargeValueFont.draw(sb, getChargeText(controller.getCharge()), x, top + 10, w - 40, Align.right, false);
         renderCharge(sb, top -= 60);
@@ -177,11 +169,25 @@ public class InfoPane extends Pane {
         int instructions = controller.getInstructionCount();
         int cost = controller.getCost(cycles, instructions);
         headerFont.draw(sb, "PROGRAM ANALYSIS", x + 20, top -= 40);
-        uiFont.draw(sb, "Length", x + 20, top -= 45);
-        uiValueFont.draw(sb, cycles + " cycles", x, top + 4, w - 40, Align.right, false);
+        labelFont.draw(sb, "CURRENT", x, top -= 50, w - 140, Align.right, false);
+        labelFont.draw(sb, "TARGET", x, top, w - 40, Align.right, false);
+        uiValueFont.setColor(Constants.UI5);
+        uiFont.draw(sb, "Cycles", x + 20, top -= 40);
+        uiValueFont.setColor(Constants.UI6);
+        uiValueFont.draw(sb, cycles + "", x, top + 4, w - 140, Align.right, false);
+        uiValueFont.setColor(Constants.UI5);
+        uiValueFont.draw(sb, trialData.targetCycles + "", x, top + 4, w - 40, Align.right, false);
         uiFont.draw(sb, "Instructions", x + 20, top -= 45);
-        uiValueFont.draw(sb, instructions + "", x, top + 4, w - 40, Align.right, false);
+        uiValueFont.setColor(Constants.UI6);
+        uiValueFont.draw(sb, instructions + "", x, top + 4, w - 140, Align.right, false);
+        uiValueFont.setColor(Constants.UI5);
+        uiValueFont.draw(sb, trialData.targetInstructions + "", x, top + 4, w - 40, Align.right, false);
         uiFont.draw(sb, "Production Cost", x + 20, top -= 45);
-        uiValueFont.draw(sb, cost + "", x, top + 4, w - 40, Align.right, false);
+        uiValueFont.setColor(Constants.UI6);
+        uiValueFont.draw(sb, cost + "", x, top + 4, w - 140, Align.right, false);
+        uiValueFont.setColor(Constants.UI5);
+        uiValueFont.draw(sb, trialData.targetCost + "", x, top + 4, w - 40, Align.right, false);
+
+        status.render(sb);
     }
 }

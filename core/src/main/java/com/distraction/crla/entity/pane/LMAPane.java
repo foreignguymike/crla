@@ -1,14 +1,44 @@
 package com.distraction.crla.entity.pane;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
+import com.distraction.crla.utils.MouseCallback;
 
 public class LMAPane extends Pane {
 
-    public LMAPane(Context context, float x, float y, int w, int h) {
+    private final BitmapFont headerFont;
+    private final BitmapFont labelFont;
+    private final TrialController controller;
+    private final TextButton resetButton;
+
+    public LMAPane(Context context, TrialController controller, MouseCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
+        this.controller = controller;
+        headerFont = context.getHeaderFont();
+        labelFont = context.getLabelFont();
         patch.setFill(context.getImage("lmagradient"));
         patch.setFillColor(Color.WHITE);
+        resetButton = new TextButton(context, callback, Button.ColorData.DEFAULT, context.getLabelFont(), Constants.UI5, "Reset Camera", x + w - 100, y + 40, 140, 30);
     }
 
+    @Override
+    public void onMouseMoved(float mx, float my) {
+        resetButton.onMouseMoved(mx, my);
+    }
+
+    @Override
+    public boolean onMousePressed(boolean pressed) {
+        return resetButton.onMousePressed(pressed);
+    }
+
+    @Override
+    public void render(SpriteBatch sb) {
+        super.render(sb);
+        headerFont.setColor(Constants.UI5);
+        headerFont.draw(sb, "LMA-01 / CONTAINMENT FIELD", x + 20, y + h - 15);
+        resetButton.render(sb);
+    }
 }

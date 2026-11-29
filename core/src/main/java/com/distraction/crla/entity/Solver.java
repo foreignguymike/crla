@@ -1,11 +1,13 @@
 package com.distraction.crla.entity;
 
 import com.badlogic.gdx.math.MathUtils;
+import com.distraction.crla.entry.TrialData;
 
 import java.util.List;
 
 public class Solver {
 
+    private final TrialData trialData;
     final List<Arm> arms;
     final int armCount;
     final int jointCount;
@@ -27,9 +29,12 @@ public class Solver {
     private int resonance;
     private long previousOverlap;
 
-    int cycleCount;
+    public int cycleCount;
+    public int successSample = -1;
+    public Node successNode = null;
 
-    public Solver(List<Arm> arms, List<Node> nodes) {
+    public Solver(TrialData trialData, List<Arm> arms, List<Node> nodes) {
+        this.trialData = trialData;
         this.arms = arms;
         armCount = arms.size();
         jointCount = armCount + 1;
@@ -51,6 +56,15 @@ public class Solver {
         overlaps = new long[samples];
     }
 
+    private int calculateCycleCount(Instruction[][] queue) {
+        for (int col = queue[0].length - 1; col >= 0; col--) {
+            for (int arm = 0; arm < queue.length; arm++) {
+                if (queue[arm][col] != Instruction.IDLE) return col + 1;
+            }
+        }
+        return 0;
+    }
+
     /**
      * @param queue will always have [armsize][10]
      */
@@ -58,7 +72,9 @@ public class Solver {
         charge = 0;
         resonance = 0;
         previousOverlap = 0L;
-        cycleCount = queue[0].length;
+        cycleCount = calculateCycleCount(queue);
+        successSample = -1;
+        successNode = null;
 
         for (int i = 0; i < armCount; i++) {
             Arm arm = arms.get(i);
@@ -116,15 +132,23 @@ public class Solver {
 
             if (node.type == NodeType.POSITIVE) charge++;
             else if (node.type == NodeType.NEGATIVE) charge--;
-            else if (node.type == NodeType.RES1 && resonance == 0
-                || node.type == NodeType.RES2 && resonance == 1
-                || node.type == NodeType.RES3 && resonance == 2) resonance++;
+            else if (node.type.isResonance() && node.type.resIndex == resonance) resonance++;
+            else if (node.type == NodeType.EXIT) {
+                if (successSample == -1 && meetsRequirements(charge, resonance)) {
+                    successSample = sample;
+                    successNode = node;
+                }
+            }
             charge = MathUtils.clamp(charge, -3, 3);
         }
         previousOverlap = currentOverlap;
         charges[sample] = charge;
         resonances[sample] = resonance;
         overlaps[sample] = currentOverlap;
+    }
+
+    private boolean meetsRequirements(int charge, int resonance) {
+        return charge >= trialData.minCharge && charge <= trialData.maxCharge && resonance >= trialData.requiredResonance;
     }
 
     private int getDeltaDeg(Instruction instruction) {

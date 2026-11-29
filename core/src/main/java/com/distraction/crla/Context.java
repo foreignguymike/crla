@@ -2,6 +2,8 @@ package com.distraction.crla;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.assets.loaders.BitmapFontLoader;
+import com.badlogic.gdx.assets.loaders.TextureLoader;
 import com.badlogic.gdx.graphics.Colors;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -23,6 +25,8 @@ public class Context {
 
     private static final String ATLAS = "crla.atlas";
 
+    public static final String INTER_14 = "fonts/Inter14.fnt";
+    public static final String INTER_18 = "fonts/Inter18.fnt";
     public static final String INTER_22 = "fonts/Inter22.fnt";
     public static final String INTER_28 = "fonts/Inter28.fnt";
     public static final String INTER_38 = "fonts/Inter38.fnt";
@@ -36,6 +40,8 @@ public class Context {
     public ScreenManager sm;
     public SpriteBatch sb;
 
+    private final BitmapFont smallLabelFont;
+    private final BitmapFont labelFont;
     private final BitmapFont uiFont;
     private final BitmapFont headerFont;
     private final BitmapFont uiValueFont;
@@ -46,17 +52,32 @@ public class Context {
     private final ProgressionManager manager;
 
     public Context() {
+        BitmapFontLoader.BitmapFontParameter params = new BitmapFontLoader.BitmapFontParameter();
+        params.genMipMaps = true;
+        params.minFilter = Texture.TextureFilter.MipMapLinearLinear;
+        params.magFilter = Texture.TextureFilter.Linear;
+
         assets = new AssetManager();
         assets.load(ATLAS, TextureAtlas.class);
-        assets.load(INTER_22, BitmapFont.class);
-        assets.load(INTER_28, BitmapFont.class);
-        assets.load(INTER_38, BitmapFont.class);
+        assets.load(INTER_14, BitmapFont.class, params);
+        assets.load(INTER_18, BitmapFont.class, params);
+        assets.load(INTER_22, BitmapFont.class, params);
+        assets.load(INTER_28, BitmapFont.class, params);
+        assets.load(INTER_38, BitmapFont.class, params);
+
         assets.finishLoading();
+
+        configureFont(assets.get(INTER_14, BitmapFont.class));
+        configureFont(assets.get(INTER_22, BitmapFont.class));
+        configureFont(assets.get(INTER_28, BitmapFont.class));
+        configureFont(assets.get(INTER_38, BitmapFont.class));
 
         Colors.put("POSITIVE", Constants.POSITIVE);
         Colors.put("NEGATIVE", Constants.NEGATIVE);
         Colors.put("RESONANCE", Constants.RESONANCE);
 
+        smallLabelFont = assets.get(INTER_14, BitmapFont.class);
+        labelFont = assets.get(INTER_18, BitmapFont.class);
         uiFont = assets.get(INTER_22, BitmapFont.class);
         BitmapFont.BitmapFontData data = new BitmapFont.BitmapFontData(Gdx.files.internal(INTER_22), uiFont.getData().flipped);
         headerFont = new BitmapFont(data, uiFont.getRegion(), uiFont.usesIntegerPositions());
@@ -93,6 +114,21 @@ public class Context {
 
     public TextureRegion getPixel() {
         return getImage("pixel");
+    }
+
+    private void configureFont(BitmapFont font) {
+        for (TextureRegion region : font.getRegions()) {
+            region.getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        }
+        font.setUseIntegerPositions(false);
+    }
+
+    public BitmapFont getSmallLabelFont() {
+        return smallLabelFont;
+    }
+
+    public BitmapFont getLabelFont() {
+        return labelFont;
     }
 
     public BitmapFont getUIFont() {

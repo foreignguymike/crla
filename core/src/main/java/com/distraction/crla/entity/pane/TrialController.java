@@ -34,12 +34,7 @@ public class TrialController {
     }
 
     public int getTrimmedLength() {
-        for (int col = queue[0].length - 1; col >= 0; col--) {
-            for (int arm = 0; arm < queue.length; arm++) {
-                if (queue[arm][col] != Instruction.IDLE) return col + 1;
-            }
-        }
-        return 0;
+        return lma.solver.cycleCount;
     }
 
     public int getInstructionCount() {
@@ -58,10 +53,7 @@ public class TrialController {
 
     public void clear() {
         mode = Mode.SIMULATION;
-
-        for (Instruction[] row : queue)
-            Arrays.fill(row, Instruction.IDLE);
-
+        for (Instruction[] row : queue) Arrays.fill(row, Instruction.IDLE);
         lma.reset();
         lma.calculate(queue);
     }
@@ -84,10 +76,8 @@ public class TrialController {
     }
 
     public void toggleExecution() {
-        if (mode == Mode.EXECUTION)
-            stop();
-        else
-            execute();
+        if (mode == Mode.EXECUTION) stop();
+        else execute();
     }
 
     public void setInstruction(int arm, int cycle, Instruction instruction) {
@@ -118,11 +108,26 @@ public class TrialController {
         return mode == Mode.EXECUTION;
     }
 
+    public boolean isExtracting() {
+        return mode == Mode.EXTRACTION;
+    }
+
     public boolean canEdit() {
         return mode == Mode.SIMULATION;
     }
 
     public void update(float dt) {
+        boolean playing = lma.isPlaying();
         lma.update(dt);
+        if (playing && !lma.isPlaying()) onPlaybackFinished();
+    }
+
+    private void onPlaybackFinished() {
+        if (mode == Mode.EXECUTION) mode = Mode.SIMULATION;
+        if (lma.isSuccessful()) {
+            mode = Mode.EXTRACTION;
+        } else {
+            mode = Mode.SIMULATION;
+        }
     }
 }
