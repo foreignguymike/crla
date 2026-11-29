@@ -21,9 +21,9 @@
     "id": "tutorial2",
     "title": "Diagnostics-02 // Kinematics",
     "maxSimultaneousInstructions": 1,
-    "targetCycles": 2,
-    "targetInstructions": 2,
-    "targetCost": 8,
+    "targetCycles": 3,
+    "targetInstructions": 3,
+    "targetCost": 12,
     "minCharge": -3,
     "maxCharge": 3,
     "requiredResonance": 0,
@@ -33,7 +33,7 @@
       { "type": "ARM200", "deg": 0 }
     ],
     "nodes": [
-      { "type": "EXIT", "x": 170, "y": -250 }
+      { "type": "EXIT", "x": 260, "y": -190 }
     ]
   }
 ]

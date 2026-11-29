@@ -32,6 +32,10 @@ public class TrialController {
         lma.calculate(queue);
     }
 
+    public void reset() {
+        lma.reset();
+    }
+
     public int getArmCount() {
         return trialData.arms.length;
     }

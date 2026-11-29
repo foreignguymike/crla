@@ -38,7 +38,7 @@ public class LMAPane extends Pane {
     public void render(SpriteBatch sb) {
         super.render(sb);
         headerFont.setColor(Constants.UI5);
-        headerFont.draw(sb, "LMA-01 / CONTAINMENT FIELD", x + 20, y + h - 15);
+        headerFont.draw(sb, "LMA-01 | CONTAINMENT FIELD", x + 20, y + h - 15);
         resetButton.render(sb);
     }
 }
