@@ -60,8 +60,9 @@
     "id": "tutorial5",
     "type": "TRIAL",
     "title": "Hazards",
-    "subtitle": "TRIAL 04",
+    "subtitle": "TRIAL 05",
     "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial4" }
     ]
   }
 ]

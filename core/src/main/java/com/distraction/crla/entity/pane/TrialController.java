@@ -92,6 +92,11 @@ public class TrialController {
 
     private void prepareExecution() {
         lma.pause();
+        if (lma.t > 0f && lma.t < getTrimmedLength()) {
+            mode = Mode.EXECUTION;
+            lma.play();
+            return;
+        }
         if (lma.t > 0f || lma.resetting) {
             mode = Mode.PREPARING;
             if (!lma.resetting) lma.reset();
