@@ -2,7 +2,7 @@
   {
     "id": "tutorial1",
     "title": "Diagnostics-01 // Rotation",
-    "maxSimultaneousInstructions": 1,
+    "version": "V1",
     "targetCycles": 2,
     "targetInstructions": 2,
     "targetCost": 8,
@@ -20,7 +20,7 @@
   {
     "id": "tutorial2",
     "title": "Diagnostics-02 // Kinematics",
-    "maxSimultaneousInstructions": 1,
+    "version": "V1",
     "targetCycles": 3,
     "targetInstructions": 3,
     "targetCost": 12,
@@ -39,7 +39,7 @@
   {
     "id": "tutorial3",
     "title": "Diagnostics-03 // Charge Stations",
-    "maxSimultaneousInstructions": 1,
+    "version": "V1",
     "targetCycles": 4,
     "targetInstructions": 4,
     "targetCost": 16,
@@ -58,13 +58,13 @@
   },
   {
     "id": "tutorial4",
-    "title": "Diagnostics-04 // Charge Stations 2",
-    "maxSimultaneousInstructions": 1,
-    "targetCycles": 4,
-    "targetInstructions": 4,
-    "targetCost": 16,
-    "minCharge": -3,
-    "maxCharge": -3,
+    "title": "Diagnostics-04 // Multi-charge",
+    "version": "V1",
+    "targetCycles": 5,
+    "targetInstructions": 5,
+    "targetCost": 20,
+    "minCharge": -2,
+    "maxCharge": -2,
     "requiredResonance": 0,
     "allowedInstructions": ["CW90", "CCW90"],
     "arms": [
@@ -72,8 +72,30 @@
       { "type": "ARM200", "deg": 90 }
     ],
     "nodes": [
-      { "type": "EXIT", "x": 260, "y": 190 },
+      { "type": "EXIT", "x": 500, "y": 0 },
       { "type": "NEGATIVE", "x": 0, "y": -500 }
+    ]
+  },
+  {
+    "id": "tutorial5",
+    "title": "Diagnostics-05 // Hazard Avoidance",
+    "version": "V1",
+    "targetCycles": 4,
+    "targetInstructions": 4,
+    "targetCost": 16,
+    "minCharge": -3,
+    "maxCharge": 3,
+    "requiredResonance": 0,
+    "allowedInstructions": ["CW90", "CCW90"],
+    "arms": [
+      { "type": "ARM300", "deg": 0 },
+      { "type": "ARM200", "deg": 0 }
+    ],
+    "nodes": [
+      { "type": "EXIT", "x": -500, "y": 0 },
+      { "type": "DANGER", "x": 0, "y": -500 },
+      { "type": "DANGER", "x": 0, "y": -330 },
+      { "type": "DANGER", "x": 0, "y": 500 }
     ]
   }
 ]

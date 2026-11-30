@@ -18,19 +18,20 @@ public class Crystal extends Entity {
         crystal = context.getImage("crystal");
         container = context.getImage("container");
         glow = context.getImage("crystalglow");
+        w = h = 100;
     }
 
     public void render(SpriteBatch sb, float x, float y, int charge, int resonance) {
         Color c = Constants.CHARGE_COLORS[charge + LMA.MAX_CHARGE];
         sb.setColor(c.r, c.g, c.b, Math.abs(charge) / 3f * 0.6f);
-        Utils.drawCentered(sb, glow, x, y, 140, 140);
+        Utils.drawCentered(sb, glow, x, y, w + 40, h + 40);
 
         sb.setColor(Color.WHITE);
-        Utils.drawCentered(sb, container, x, y, 100, 100);
+        Utils.drawCentered(sb, container, x, y, w, h);
 
         sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
         sb.setColor(c);
-        Utils.drawCentered(sb, crystal, x, y, 80, 80);
+        Utils.drawCentered(sb, crystal, x, y, w - 20, h - 20);
         sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
     }
 }

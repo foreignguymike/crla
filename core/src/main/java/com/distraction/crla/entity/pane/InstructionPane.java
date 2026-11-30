@@ -7,6 +7,7 @@ import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entity.Instruction;
 import com.distraction.crla.entity.LMA;
+import com.distraction.crla.entity.LMAType;
 import com.distraction.crla.entity.NinePatch;
 import com.distraction.crla.utils.Utils;
 
@@ -16,6 +17,8 @@ public class InstructionPane extends Pane {
 
     private static final int ARM_GAP = 56;
     private static final int CELL_WIDTH = 120;
+    public static final int CURSOR_START = 205;
+    public static final int TOTAL_BAR_LENGTH = 1190;
 
     private final TextureRegion pixel;
 
@@ -36,8 +39,9 @@ public class InstructionPane extends Pane {
     private final String[] cycleCounts;
 
     private final int maxSimultaneous;
+    private float cursor = CURSOR_START;
 
-    public InstructionPane(Context context, TrialController controller, float x, float y, int w, int h, int armCount, int maxSimultaneous) {
+    public InstructionPane(Context context, TrialController controller, float x, float y, int w, int h, int armCount, LMAType version) {
         super(context, x, y, w, h);
         this.controller = controller;
         headerFont = context.getHeaderFont();
@@ -55,7 +59,7 @@ public class InstructionPane extends Pane {
             x + 780, 0, 1180, 36
         );
 
-        this.maxSimultaneous = maxSimultaneous;
+        maxSimultaneous = version.simul;
 
         ys = new float[4];
         for (int i = 0; i < ys.length; i++) ys[i] = y + h - 114 - i * ARM_GAP;
@@ -127,6 +131,7 @@ public class InstructionPane extends Pane {
 
     @Override
     public void update(float dt) {
+        cursor = CURSOR_START + TOTAL_BAR_LENGTH * controller.getTime() / 10f;
         for (int col = 0; col < buttons[0].length; col++) {
             int instructionCount = 0;
             for (int row = 0; row < armCount; row++) {
@@ -137,7 +142,6 @@ public class InstructionPane extends Pane {
                 b.setLocked(instructionCount == maxSimultaneous && b.getInstruction() == Instruction.IDLE);
             }
         }
-        System.out.println();
     }
 
     @Override
@@ -174,5 +178,9 @@ public class InstructionPane extends Pane {
             uiFont.draw(sb, cycleCounts[i], x + 230 + i * CELL_WIDTH, ys[0] + 60);
             sb.draw(pixel, x + 185 + i * CELL_WIDTH, ys[0] + 30, CELL_WIDTH - 10, 4);
         }
+//        if (controller.isExecuting()) {
+            sb.setColor(Constants.POSITIVE);
+            sb.draw(pixel, cursor - 1, y + h - 87, 3, 10);
+//        }
     }
 }

@@ -70,7 +70,7 @@ public class TrialScreen extends Screen {
 
         TrialHeaderPane trialHeaderPane = new TrialHeaderPane(context, trialData, (left) -> onBack(), -10, Constants.HEIGHT - 80, 2000, 100);
         LMAPane lmaPane = new LMAPane(context, controller, (left) -> resetCamera(), 20, 370, 1400, 600);
-        InstructionPane instructionPane = new InstructionPane(context, controller, 20, 20, 1400, 320, arms.size(), trialData.maxSimultaneousInstructions);
+        InstructionPane instructionPane = new InstructionPane(context, controller, 20, 20, 1400, 320, arms.size(), trialData.version);
         ControlPane controlPane = new ControlPane(
             context,
             controller,

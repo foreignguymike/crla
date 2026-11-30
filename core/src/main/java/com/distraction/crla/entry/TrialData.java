@@ -2,12 +2,13 @@ package com.distraction.crla.entry;
 
 import com.distraction.crla.entity.ArmType;
 import com.distraction.crla.entity.Instruction;
+import com.distraction.crla.entity.LMAType;
 import com.distraction.crla.entity.NodeType;
 
 public class TrialData {
     public String id;
     public String title;
-    public int maxSimultaneousInstructions;
+    public LMAType version;
     public int targetCycles;
     public int targetInstructions;
     public int targetCost;

@@ -31,12 +31,14 @@ public class StatusIndicator extends Entity {
     private String getText() {
         if (controller.isExecuting()) return "TRIAL IN PROGRESS";
         else if (controller.isExtracting()) return "EXTRACTING";
+        else if (controller.isFailure()) return "FAILED";
         return "AWAITING INSTRUCTIONS";
     }
 
     private Color getColor() {
         if (controller.isExecuting()) return Constants.POSITIVE;
         else if (controller.isExtracting()) return Constants.ACCEPT;
+        else if (controller.isFailure()) return Constants.DANGER;
         return Constants.UI5;
     }
 

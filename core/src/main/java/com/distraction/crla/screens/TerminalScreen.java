@@ -66,6 +66,8 @@ public class TerminalScreen extends Screen {
             if (entry.type == EntryType.NOTICE && !(contentPane instanceof NoticePane)) {
                 newPane = new NoticePane(context, entry, 700, 162, 934, 756);
                 manager.completeEntry(entry.id);
+            } else if (entry.type == EntryType.CORRESPONDENCE) {
+                manager.completeEntry(entry.id);
             }
         }
     }

@@ -27,10 +27,11 @@ public class Node extends Entity {
         w = h = type.nodeSize;
     }
 
-    public boolean contains(float px, float py) {
+    public boolean overlaps(float px, float py, float radius) {
         float dx = px - x;
         float dy = py - y;
-        return dx * dx + dy * dy <= w * w / 4f;
+        float r = type.getCollisionRadius() / 2f + radius;
+        return dx * dx + dy * dy <= r * r;
     }
 
     private boolean isComplete(int resonance) {

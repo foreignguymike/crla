@@ -46,16 +46,15 @@ public class LMA extends Entity {
 
     public LMA(Context context, List<Arm> arms, List<Node> nodes, TrialData trialData) {
         root = context.getImage("root");
+        crystal = new Crystal(context);
 
         this.arms = arms;
         this.nodes = nodes;
-        solver = new Solver(trialData, arms, nodes);
+        solver = new Solver(trialData, arms, nodes, crystal.w / 2f);
         this.trialData = trialData;
 
         resetStartRads = new float[arms.size()];
         resetDeltaRads = new float[arms.size()];
-
-        crystal = new Crystal(context);
     }
 
     public boolean isPlaying() {
@@ -167,15 +166,20 @@ public class LMA extends Entity {
     }
 
     public boolean hasSolution() {
-        return solver.successSample >= 0;
+        return solver.terminalSample >= 0 && solver.outcome == TrialOutcome.SUCCESS;
     }
 
     public boolean isSuccessful() {
         return hasSolution() && t >= getEndTime();
     }
 
+    public TrialOutcome getOutcome() {
+        if (t < getEndTime()) return TrialOutcome.NONE;
+        return solver.outcome;
+    }
+
     public float getEndTime() {
-        if (solver.successSample >= 0) return solver.successSample / (float) SAMPLES_PER_CYCLE;
+        if (solver.terminalSample >= 0) return solver.terminalSample / (float) SAMPLES_PER_CYCLE;
         return solver.cycleCount;
     }
 

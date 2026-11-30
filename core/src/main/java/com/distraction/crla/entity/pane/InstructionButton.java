@@ -66,7 +66,6 @@ public class InstructionButton extends Button {
         if (this.locked == locked) return;
         this.locked = locked;
         updateColors();
-        System.out.println("set to " + locked + " for " + arm);
     }
 
     @Override

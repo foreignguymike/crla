@@ -22,12 +22,20 @@
     ]
   },
   {
+    "id": "cor1",
+    "type": "CORRESPONDENCE",
+    "title": "Getting Acquainted",
+    "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial1" }
+    ]
+  },
+  {
     "id": "tutorial2",
     "type": "TRIAL",
     "title": "Multijoint",
     "subtitle": "TRIAL 02",
     "requirements": [
-      { "type": "TRIAL_PASSED", "id": "tutorial1" }
+      { "type": "ENTRY_COMPLETED", "id": "cor1" }
     ]
   },
   {
@@ -43,6 +51,15 @@
     "id": "tutorial4",
     "type": "TRIAL",
     "title": "Negative Induction",
+    "subtitle": "TRIAL 04",
+    "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial3" }
+    ]
+  },
+  {
+    "id": "tutorial5",
+    "type": "TRIAL",
+    "title": "Hazards",
     "subtitle": "TRIAL 04",
     "requirements": [
     ]

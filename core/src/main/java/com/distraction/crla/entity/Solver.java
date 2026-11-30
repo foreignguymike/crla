@@ -30,10 +30,14 @@ public class Solver {
     private long previousOverlap;
 
     public int cycleCount;
-    public int successSample = -1;
-    public Node successNode = null;
 
-    public Solver(TrialData trialData, List<Arm> arms, List<Node> nodes) {
+    public int terminalSample = -1;
+    public Node terminalNode = null;
+    public TrialOutcome outcome = TrialOutcome.NONE;
+
+    private final float crystalRadius;
+
+    public Solver(TrialData trialData, List<Arm> arms, List<Node> nodes, float crystalRadius) {
         this.trialData = trialData;
         this.arms = arms;
         armCount = arms.size();
@@ -54,6 +58,8 @@ public class Solver {
         charges = new int[samples];
         resonances = new int[samples];
         overlaps = new long[samples];
+
+        this.crystalRadius = crystalRadius;
     }
 
     private int calculateCycleCount(Instruction[][] queue) {
@@ -65,16 +71,21 @@ public class Solver {
         return 0;
     }
 
-    /**
-     * @param queue will always have [armsize][10]
-     */
+    private void setTerminal(int sample, Node node, TrialOutcome outcome) {
+        if (terminalSample != -1) return;
+        terminalSample = sample;
+        terminalNode = node;
+        this.outcome = outcome;
+    }
+
     public void calculate(Instruction[][] queue) {
         charge = 0;
         resonance = 0;
         previousOverlap = 0L;
         cycleCount = calculateCycleCount(queue);
-        successSample = -1;
-        successNode = null;
+        terminalSample = -1;
+        terminalNode = null;
+        outcome = TrialOutcome.NONE;
 
         for (int i = 0; i < armCount; i++) {
             Arm arm = arms.get(i);
@@ -118,14 +129,14 @@ public class Solver {
         jx[jointOffset + armCount] = x;
         jy[jointOffset + armCount] = y;
 
-        calculateCollisions(sample, x, y);
+        calculateCollisions(sample, x, y, crystalRadius);
     }
 
-    private void calculateCollisions(int sample, float cx, float cy) {
+    private void calculateCollisions(int sample, float cx, float cy, float cr) {
         long currentOverlap = 0;
         for (int i = 0; i < nodes.size(); i++) {
             Node node = nodes.get(i);
-            if (!node.contains(cx, cy)) continue;
+            if (!node.overlaps(cx, cy, cr)) continue;
             long bit = 1L << i;
             currentOverlap |= bit;
             if ((previousOverlap & bit) != 0) continue;
@@ -133,10 +144,12 @@ public class Solver {
             if (node.type == NodeType.POSITIVE) charge++;
             else if (node.type == NodeType.NEGATIVE) charge--;
             else if (node.type.isResonance() && node.type.resIndex == resonance) resonance++;
+            else if (node.type == NodeType.DANGER) {
+                setTerminal(sample, node, TrialOutcome.FAILURE);
+            }
             else if (node.type == NodeType.EXIT) {
-                if (successSample == -1 && meetsRequirements(charge, resonance)) {
-                    successSample = sample;
-                    successNode = node;
+                if (meetsRequirements(charge, resonance)) {
+                    setTerminal(sample, node, TrialOutcome.SUCCESS);
                 }
             }
             charge = MathUtils.clamp(charge, -3, 3);

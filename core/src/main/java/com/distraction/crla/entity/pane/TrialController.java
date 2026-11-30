@@ -2,6 +2,7 @@ package com.distraction.crla.entity.pane;
 
 import com.distraction.crla.entity.Instruction;
 import com.distraction.crla.entity.LMA;
+import com.distraction.crla.entity.TrialOutcome;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
 
@@ -13,7 +14,8 @@ public class TrialController {
         SIMULATION,
         PREPARING,
         EXECUTION,
-        EXTRACTION
+        EXTRACTION,
+        FAILURE
     }
 
     private final LMA lma;
@@ -33,6 +35,7 @@ public class TrialController {
     }
 
     public void reset() {
+        mode = Mode.SIMULATION;
         lma.reset();
     }
 
@@ -67,7 +70,6 @@ public class TrialController {
 
     public void execute() {
         if (isExecuting()) return;
-//        if (mode != Mode.SIMULATION) return;
         mode = Mode.EXECUTION;
         lma.jumpTo(0f);
         lma.play();
@@ -98,6 +100,9 @@ public class TrialController {
         }
     }
 
+    public float getTime() {
+        return lma.t;
+    }
 
     public void setInstruction(int arm, int cycle, Instruction instruction) {
 //        if (mode != Mode.SIMULATION) return;
@@ -119,10 +124,6 @@ public class TrialController {
         return lma.getResonance();
     }
 
-    public Mode getMode() {
-        return mode;
-    }
-
     public boolean isExecuting() {
         return mode == Mode.EXECUTION || mode == Mode.PREPARING;
     }
@@ -131,8 +132,8 @@ public class TrialController {
         return mode == Mode.EXTRACTION;
     }
 
-    public boolean canEdit() {
-        return mode == Mode.SIMULATION;
+    public boolean isFailure() {
+        return mode == Mode.FAILURE;
     }
 
     public void update(float dt) {
@@ -150,12 +151,17 @@ public class TrialController {
 
     private void onPlaybackFinished() {
         if (mode == Mode.EXECUTION) mode = Mode.SIMULATION;
-        if (lma.isSuccessful()) {
+        TrialOutcome outcome = lma.getOutcome();
+        if (outcome == TrialOutcome.SUCCESS) {
             mode = Mode.EXTRACTION;
+            // animate extraction here
             int cycles = getTrimmedLength();
             int instructions = getInstructionCount();
             int cost = getCost(cycles, instructions);
             manager.completeTrial(trialData.id, cycles, instructions, cost);
+        } else if (outcome == TrialOutcome.FAILURE) {
+            mode = Mode.FAILURE;
+            // animation failure here
         } else {
             mode = Mode.SIMULATION;
         }
