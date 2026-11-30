@@ -35,7 +35,9 @@ public class InstructionPane extends Pane {
     private final String[] armNames;
     private final String[] cycleCounts;
 
-    public InstructionPane(Context context, TrialController controller, float x, float y, int w, int h, int armCount) {
+    private final int maxSimultaneous;
+
+    public InstructionPane(Context context, TrialController controller, float x, float y, int w, int h, int armCount, int maxSimultaneous) {
         super(context, x, y, w, h);
         this.controller = controller;
         headerFont = context.getHeaderFont();
@@ -53,12 +55,14 @@ public class InstructionPane extends Pane {
             x + 780, 0, 1180, 36
         );
 
+        this.maxSimultaneous = maxSimultaneous;
+
         ys = new float[4];
         for (int i = 0; i < ys.length; i++) ys[i] = y + h - 114 - i * ARM_GAP;
 
         buttons = new InstructionButton[4][LMA.MAX_CYCLES];
         for (int row = 0; row < buttons.length; row++) {
-            boolean enabled = row < controller.getArmCount();
+            boolean enabled = row < armCount;
             for (int col = 0; col < buttons[0].length; col++) {
                 final int r = row;
                 final int c = col;
@@ -89,19 +93,12 @@ public class InstructionPane extends Pane {
         }
     }
 
-    public void refresh() {
-        for (int row = 0; row < buttons.length; row++) {
-            for (int col = 0; col < buttons[0].length; col++) {
-                buttons[row][col].setInstruction(Instruction.IDLE);
-            }
-        }
-    }
-
     @Override
     public void onMouseMoved(float mx, float my) {
         for (int row = 0; row < buttons.length; row++) {
             for (int col = 0; col < buttons[0].length; col++) {
-                buttons[row][col].onMouseMoved(mx, my);
+                InstructionButton b = buttons[row][col];
+                if (!b.isLocked()) b.onMouseMoved(mx, my);
             }
         }
     }
@@ -126,6 +123,21 @@ public class InstructionPane extends Pane {
             }
         }
         return press;
+    }
+
+    @Override
+    public void update(float dt) {
+        for (int col = 0; col < buttons[0].length; col++) {
+            int instructionCount = 0;
+            for (int row = 0; row < armCount; row++) {
+                if (buttons[row][col].getInstruction() != Instruction.IDLE) instructionCount++;
+            }
+            for (int row = 0; row < armCount; row++) {
+                InstructionButton b = buttons[row][col];
+                b.setLocked(instructionCount == maxSimultaneous && b.getInstruction() == Instruction.IDLE);
+            }
+        }
+        System.out.println();
     }
 
     @Override

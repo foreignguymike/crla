@@ -20,6 +20,7 @@ public class InstructionButton extends Button {
 
     private boolean rightPressed;
     public boolean enabled = true;
+    private boolean locked = false;
 
     public InstructionButton(Context context, int arm, MouseCallback callback, float x, float y, int w, int h) {
         super(context, callback, ColorData.DEFAULT, x, y, w, h);
@@ -57,6 +58,17 @@ public class InstructionButton extends Button {
         else if (instruction == Instruction.CCW90) image = ccw;
     }
 
+    public boolean isLocked() {
+        return locked;
+    }
+
+    public void setLocked(boolean locked) {
+        if (this.locked == locked) return;
+        this.locked = locked;
+        updateColors();
+        System.out.println("set to " + locked + " for " + arm);
+    }
+
     @Override
     public void onMouseMoved(float mx, float my) {
         if (enabled) super.onMouseMoved(mx, my);
@@ -81,6 +93,11 @@ public class InstructionButton extends Button {
 
     @Override
     protected void updateColors() {
+        if (locked) {
+            patch.setBorderColor(Constants.UI3);
+            patch.setFillColor(Constants.UI2);
+            return;
+        }
         int index;
         if (hovered) {
             if (pressed) {
@@ -102,6 +119,7 @@ public class InstructionButton extends Button {
     @Override
     public void render(SpriteBatch sb) {
         super.render(sb);
+        if (locked) return;
         if (instruction == Instruction.IDLE) {
             if (hovered) sb.setColor(Constants.UI5);
             else sb.setColor(Constants.UI4);
