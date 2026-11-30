@@ -39,6 +39,6 @@ public class TrialHeaderPane extends Pane {
         largeFont.setColor(Constants.UI6);
         largeFont.draw(sb, trialData.title, x + 300, y + 46);
         smallFont.setColor(Constants.UI4);
-        smallFont.draw(sb, "LATTICE RESEARCH PROGRAM", x + w - 530, y + 44);
+        smallFont.draw(sb, "LATTICE MANIPULATION APPARATUS", x + w - 600, y + 44);
     }
 }

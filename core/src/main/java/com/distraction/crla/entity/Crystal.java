@@ -29,9 +29,10 @@ public class Crystal extends Entity {
         sb.setColor(Color.WHITE);
         Utils.drawCentered(sb, container, x, y, w, h);
 
-        sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
-        sb.setColor(c);
-        Utils.drawCentered(sb, crystal, x, y, w - 20, h - 20);
-        sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+//        sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
+//        sb.setColor(c);
+        sb.setColor(Color.WHITE);
+        Utils.drawCentered(sb, crystal, x, y, w, h);
+//        sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
     }
 }

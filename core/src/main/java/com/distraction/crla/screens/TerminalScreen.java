@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entity.NinePatch;
+import com.distraction.crla.entity.pane.CorrespondencePane;
 import com.distraction.crla.entity.pane.LogEntryPane;
 import com.distraction.crla.entity.pane.NoticePane;
 import com.distraction.crla.entity.pane.Pane;
@@ -66,11 +67,15 @@ public class TerminalScreen extends Screen {
             if (entry.type == EntryType.NOTICE && !(contentPane instanceof NoticePane)) {
                 newPane = new NoticePane(context, entry, 700, 162, 934, 756);
                 manager.completeEntry(entry.id);
-            } else if (entry.type == EntryType.CORRESPONDENCE) {
-                manager.completeEntry(entry.id);
+            } else if (entry.type == EntryType.CORRESPONDENCE && !(contentPane instanceof CorrespondencePane)) {
+                newPane = new CorrespondencePane(context, entry, () -> onEntryCompleted(entry), 700, 162, 934, 756);
             }
             logEntryPane.setActiveEntry(entry.id);
         }
+    }
+
+    private void onEntryCompleted(LogEntry entry) {
+        manager.completeEntry(entry.id);
     }
 
     @Override
