@@ -38,6 +38,7 @@ public class Button extends Entity {
     public boolean hovered;
     public boolean previousPressed;
     public boolean pressed;
+    public boolean active;
 
     public Button(Context context, MouseCallback callback, ColorData colorData, float x, float y, int w, int h) {
         this.callback = callback;
@@ -60,9 +61,16 @@ public class Button extends Entity {
         patch.y = y;
     }
 
+    public void setActive(boolean active) {
+        this.active = active;
+        updateColors();
+    }
+
     protected void updateColors() {
         int index;
-        if (hovered) {
+        if (active) {
+            index = 3;
+        } else if (hovered) {
             if (pressed) {
                 index = 2;
             } else {

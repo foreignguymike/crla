@@ -30,6 +30,7 @@ public class InstructionPane extends Pane {
 
     private final BitmapFont headerFont;
     private final BitmapFont uiFont;
+    private final BitmapFont labelFont;
 
     private final InstructionButton[][] buttons;
 
@@ -46,6 +47,7 @@ public class InstructionPane extends Pane {
         this.controller = controller;
         headerFont = context.getHeaderFont();
         uiFont = context.getUIFont();
+        labelFont = context.getLabelFont();
         armQueueBar = context.getImage("armqueuebar");
         pixel = context.getPixel();
 
@@ -170,12 +172,12 @@ public class InstructionPane extends Pane {
         for (int i = 0; i < cycleCounts.length; i++) {
             if (i >= length) {
                 sb.setColor(Constants.UI3);
-                uiFont.setColor(Constants.UI3);
+                labelFont.setColor(Constants.UI3);
             } else {
                 sb.setColor(Constants.UI5);
-                uiFont.setColor(Constants.UI5);
+                labelFont.setColor(Constants.UI5);
             }
-            uiFont.draw(sb, cycleCounts[i], x + 230 + i * CELL_WIDTH, ys[0] + 60);
+            labelFont.draw(sb, cycleCounts[i], x + 230 + i * CELL_WIDTH, ys[0] + 56);
             sb.draw(pixel, x + 185 + i * CELL_WIDTH, ys[0] + 30, CELL_WIDTH - 10, 4);
         }
 //        if (controller.isExecuting()) {

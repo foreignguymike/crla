@@ -45,23 +45,27 @@ public class Constants {
     public static final Color[] DEFAULT_BORDER_COLORS = new Color[]{
         Constants.UI4,
         Constants.UI5,
-        Constants.UI6
+        Constants.UI6,
+        Constants.UI4
     };
     public static final Color[] DEFAULT_FILL_COLORS = new Color[]{
         Constants.UI1,
         Constants.UI4,
-        Constants.UI4
+        Constants.UI4,
+        Constants.UI1
     };
 
     public static final Color[] LIGHT_BORDER_COLORS = new Color[]{
         Constants.UI4,
         Constants.UI5,
-        Constants.UI6
+        Constants.UI6,
+        Constants.UI4
     };
     public static final Color[] LIGHT_FILL_COLORS = new Color[]{
         Constants.UI3,
         Constants.UI4,
-        Constants.UI5
+        Constants.UI5,
+        Constants.UI3
     };
 
     public static final Color POSITIVE30 = Color.valueOf("55D9F34D");
@@ -69,12 +73,14 @@ public class Constants {
     public static final Color[] TRIAL_BORDER_COLORS = new Color[]{
         Constants.POSITIVE,
         Constants.UI6,
-        Constants.UI6
+        Constants.UI6,
+        Constants.POSITIVE,
     };
     public static final Color[] TRIAL_FILL_COLORS = new Color[]{
         Constants.POSITIVE30,
         Constants.POSITIVE70,
-        Constants.POSITIVE70
+        Constants.POSITIVE70,
+        Constants.POSITIVE30,
     };
 
     public static final Color DANGER30 = Color.valueOf("E66B704D");
@@ -82,21 +88,25 @@ public class Constants {
     public static final Color[] TRIAL_DANGER_BORDER_COLORS = new Color[]{
         Constants.DANGER,
         Constants.DANGER,
+        Constants.DANGER,
         Constants.DANGER
     };
     public static final Color[] TRIAL_DANGER_FILL_COLORS = new Color[]{
         Constants.DANGER30,
         Constants.DANGER70,
-        Constants.DANGER70
+        Constants.DANGER70,
+        Constants.DANGER30,
     };
 
     public static final Color[] ENTRY_BORDER_COLORS = new Color[]{
         Constants.UI2,
         Constants.UI4,
-        Constants.UI4
+        Constants.UI4,
+        Constants.UI5
     };
     public static final Color[] ENTRY_FILL_COLORS = new Color[]{
         Constants.UI2,
+        Constants.UI4,
         Constants.UI4,
         Constants.UI4
     };

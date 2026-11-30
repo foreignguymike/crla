@@ -69,6 +69,7 @@ public class TerminalScreen extends Screen {
             } else if (entry.type == EntryType.CORRESPONDENCE) {
                 manager.completeEntry(entry.id);
             }
+            logEntryPane.setActiveEntry(entry.id);
         }
     }
 

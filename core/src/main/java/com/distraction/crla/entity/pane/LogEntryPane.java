@@ -11,6 +11,7 @@ import com.distraction.crla.utils.LogEntryCallback;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class LogEntryPane extends Pane {
 
@@ -42,6 +43,12 @@ public class LogEntryPane extends Pane {
                     x + w / 2f, y + h - 300 - i * 70, w - 50, 50
                 )
             );
+        }
+    }
+
+    public void setActiveEntry(String id) {
+        for (int i = 0; i < buttons.size(); i++) {
+            buttons.get(i).setActive(Objects.equals(entries[i].id, id));
         }
     }
 
