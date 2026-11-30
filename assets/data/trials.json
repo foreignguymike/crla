@@ -40,9 +40,9 @@
     "id": "tutorial3",
     "title": "Diagnostics-03 // Charge Stations",
     "version": "V1",
-    "targetCycles": 4,
-    "targetInstructions": 4,
-    "targetCost": 16,
+    "targetCycles": 3,
+    "targetInstructions": 3,
+    "targetCost": 12,
     "minCharge": 1,
     "maxCharge": 3,
     "requiredResonance": 0,
@@ -53,7 +53,7 @@
     ],
     "nodes": [
       { "type": "EXIT", "x": -260, "y": 190 },
-      { "type": "POSITIVE", "x": -260, "y": -190 }
+      { "type": "POSITIVE", "x": 260, "y": -190 }
     ]
   },
   {

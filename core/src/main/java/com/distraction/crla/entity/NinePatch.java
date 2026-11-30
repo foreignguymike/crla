@@ -46,6 +46,16 @@ public class NinePatch extends Entity {
         this.fillColor = c;
     }
 
+    @Override
+    public boolean contains(float px, float py) {
+        float w2 = side.getRegionHeight() + w / 2f;
+        float h2 = side.getRegionHeight() + h / 2f;
+        return px >= x - w2 &&
+            px <= x + w2 &&
+            py >= y - h2 &&
+            py <= y + h2;
+    }
+
     public void render(SpriteBatch sb) {
         float w = this.w * scale;
         float h = this.h * scale;

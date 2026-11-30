@@ -106,6 +106,11 @@ public class Button extends Entity {
         return false;
     }
 
+    @Override
+    public boolean contains(float px, float py) {
+        return patch.contains(px, py);
+    }
+
     public void render(SpriteBatch sb) {
         sb.setColor(Color.WHITE);
         patch.render(sb);
