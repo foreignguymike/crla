@@ -1,6 +1,9 @@
 package com.distraction.crla.entity.pane;
 
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
@@ -15,8 +18,15 @@ public class LogEntryPane extends Pane {
     private final List<LogEntryButton> buttons;
     private final ProgressionManager manager;
 
+    private final TextureRegion pixel;
+    private final BitmapFont headerFont;
+    private final BitmapFont titleFont;
+
     public LogEntryPane(Context context, LogEntryCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
+        pixel = context.getPixel();
+        headerFont = context.getHeaderFont();
+        titleFont = context.getUiLargeValueFont();
         manager = context.getManager();
         entries = context.getEntries();
         buttons = new ArrayList<>();
@@ -26,9 +36,10 @@ public class LogEntryPane extends Pane {
                 new LogEntryButton(
                     context,
                     (left) -> callback.callback(entry),
-                    Button.ColorData.DEFAULT,
-                    entry.title,
-                    x + 200, y + h - 100 - i * 64, w, 50
+                    Button.ColorData.LOG_ENTRY,
+                    entry,
+                    manager,
+                    x + w / 2f, y + h - 300 - i * 70, w - 50, 50
                 )
             );
         }
@@ -51,11 +62,21 @@ public class LogEntryPane extends Pane {
 
     @Override
     public void render(SpriteBatch sb) {
-        super.render(sb);
-        for (int i = 0; i < buttons.size(); i++) {
-            LogEntryButton button = buttons.get(i);
-            LogEntry entry = entries[i];
-            button.render(sb, manager.isUnlocked(entry));
+//        super.render(sb);
+        sb.setColor(Constants.UI3);
+        sb.draw(pixel, x + w, y - 6, 3, h + 12);
+
+        float top = y + h;
+        headerFont.setColor(Constants.UI4);
+        headerFont.draw(sb, "CHAPTER 01", x + 20, top -= 20);
+        titleFont.setColor(Constants.UI6);
+        titleFont.draw(sb, "Proof of Concept", x + 20, top -= 40);
+        sb.setColor(Constants.UI4);
+        sb.draw(pixel, x + 20, top -= 60, w - 40, 3);
+        top += 20;
+        for (LogEntryButton button : buttons) {
+            button.sety(top -= 70);
+            button.render(sb);
         }
     }
 }

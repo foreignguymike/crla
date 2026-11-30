@@ -13,7 +13,7 @@ public class Constants {
     public static final int SWIDTH = 1920;
     public static final int SHEIGHT = 1080;
 
-    public static final boolean FULLSCREEN = true;
+    public static final boolean FULLSCREEN = false;
 
     public static final Color ARM_BLUE = Color.valueOf("64B5F6");
     public static final Color ARM_GREEN = Color.valueOf("56D6B0");
@@ -88,6 +88,17 @@ public class Constants {
         Constants.DANGER30,
         Constants.DANGER70,
         Constants.DANGER70
+    };
+
+    public static final Color[] ENTRY_BORDER_COLORS = new Color[]{
+        Constants.UI2,
+        Constants.UI4,
+        Constants.UI4
+    };
+    public static final Color[] ENTRY_FILL_COLORS = new Color[]{
+        Constants.UI2,
+        Constants.UI4,
+        Constants.UI4
     };
 
     public static final Color[] CHARGE_COLORS = {

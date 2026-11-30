@@ -1,27 +1,50 @@
 [
   {
-    "id": "tutorial1",
-    "type": "TRIAL",
-    "title": "trial 1",
+    "id": "intro",
+    "type": "NOTICE",
+    "title": "Welcome to the Project",
+    "subtitle": "PERSONNEL NOTICE",
+    "from": "Office of the Research Director",
+    "to": "Research Personnel",
+    "date": "12 March 2054",
+    "message": "Your assignment to Lattice Research Division has been approved.\n\nYou will be responsible for developing operational programs for our newly commissioned Lattice Manipulation Apparatus.\n\nYour initial diagnostic assignments are available in this terminal.",
+    "signature": "Director of Research",
+    "footer": "Internal distribution only",
     "requirements": []
   },
   {
-    "id": "email1",
-    "type": "EMAIL",
-    "title": "Email 1",
+    "id": "tutorial1",
+    "type": "TRIAL",
+    "title": "Rotation",
+    "subtitle": "TRIAL 01",
     "requirements": [
-      {
-        "id": "trial1",
-        "type": "TRIAL_PASSED"
-      }
+      { "type": "ENTRY_COMPLETED", "id": "intro" }
     ]
   },
   {
     "id": "tutorial2",
     "type": "TRIAL",
-    "title": "trial 2",
+    "title": "Multijoint",
+    "subtitle": "TRIAL 02",
     "requirements": [
       { "type": "TRIAL_PASSED", "id": "tutorial1" }
+    ]
+  },
+  {
+    "id": "tutorial3",
+    "type": "TRIAL",
+    "title": "Positive Induction",
+    "subtitle": "TRIAL 03",
+    "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial2" }
+    ]
+  },
+  {
+    "id": "tutorial4",
+    "type": "TRIAL",
+    "title": "Negative Induction",
+    "subtitle": "TRIAL 04",
+    "requirements": [
     ]
   }
 ]

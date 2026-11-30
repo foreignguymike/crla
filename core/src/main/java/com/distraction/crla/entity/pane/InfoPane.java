@@ -162,7 +162,6 @@ public class InfoPane extends Pane {
         // section divider
         sb.setColor(Constants.UI4);
         sb.draw(pixel, x + 30, top -= 40, w - 60, 3);
-        sb.setColor(Color.WHITE);
 
         // protocol analysis
         int cycles = controller.getTrimmedLength();

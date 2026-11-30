@@ -38,7 +38,6 @@ public class ProgressionManager {
             trialResults.put(id, result);
         }
         result.update(cycles, instructions, cost);
-        System.out.println("new trial result for " + id + ": " + result);
     }
 
     public boolean isUnlocked(LogEntry entry) {
@@ -46,6 +45,25 @@ public class ProgressionManager {
             if (!meetsRequirement(r)) return false;
         }
         return true;
+    }
+
+    public boolean hasDistinction(String id) {
+        TrialResult result = trialResults.get(id);
+        TrialData data = trialData.get(id);
+        if (data == null) return false;
+        return result.hasDistinction(data);
+    }
+
+    public boolean isCertified(String id) {
+        TrialResult result = trialResults.get(id);
+        if (result == null) return false;
+        TrialData data = trialData.get(id);
+        if (data == null) return false;
+        return result.isCertified(data);
+    }
+
+    public TrialResult getTrialResult(String id) {
+        return trialResults.get(id);
     }
 
     private boolean meetsRequirement(Requirement req) {

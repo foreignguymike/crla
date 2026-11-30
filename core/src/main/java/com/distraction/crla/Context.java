@@ -3,7 +3,6 @@ package com.distraction.crla;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.assets.loaders.BitmapFontLoader;
-import com.badlogic.gdx.assets.loaders.TextureLoader;
 import com.badlogic.gdx.graphics.Colors;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -16,6 +15,7 @@ import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
 import com.distraction.crla.screens.ScreenManager;
+import com.distraction.crla.screens.TerminalScreen;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -102,8 +102,8 @@ public class Context {
         audio = new AudioHandler();
 
         sb = new SpriteBatch();
-        sm = new ScreenManager(new com.distraction.crla.screens.TrialScreen(this, trialData[1]));
-//        sm = new ScreenManager(new com.distraction.crla.screens.MainScreen(this));
+//        sm = new ScreenManager(new com.distraction.crla.screens.TrialScreen(this, trialData[1]));
+        sm = new ScreenManager(new TerminalScreen(this));
     }
 
     public TextureRegion getImage(String key) {

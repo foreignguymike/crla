@@ -11,6 +11,16 @@ public class TrialResult {
         bestCost = Math.min(bestCost, cost);
     }
 
+    public boolean isCertified(TrialData data) {
+        return bestCost <= data.targetCost;
+    }
+
+    public boolean hasDistinction(TrialData data) {
+        return bestCycles <= data.targetCycles
+            && bestInstructions <= data.targetInstructions
+            && bestCost <= data.targetCost;
+    }
+
     @Override
     public String toString() {
         return "TrialResult{" +

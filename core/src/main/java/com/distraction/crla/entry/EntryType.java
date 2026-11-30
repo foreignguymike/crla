@@ -1,7 +1,13 @@
 package com.distraction.crla.entry;
 
 public enum EntryType {
-    EMAIL,
-    DIALOGUE,
-    TRIAL
+    TRIAL("icontrial"),
+    NOTICE("iconnotice"),
+    CORRESPONDENCE("iconcorrespondence"),
+    NEWS("iconnews")
+    ;
+    public String fileName;
+    EntryType(String fileName) {
+        this.fileName = fileName;
+    }
 }

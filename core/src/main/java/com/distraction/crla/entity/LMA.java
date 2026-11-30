@@ -35,10 +35,10 @@ public class LMA extends Entity {
 
     private final Crystal crystal;
 
+    public float t;
     private int speed = 1;
-    private float t;
     private boolean playing;
-    private boolean resetting;
+    public boolean resetting;
     private float resetTime;
 
     private final float[] resetStartRads;

@@ -5,21 +5,29 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
+import com.distraction.crla.entity.NinePatch;
 import com.distraction.crla.entity.pane.LogEntryPane;
+import com.distraction.crla.entity.pane.NoticePane;
 import com.distraction.crla.entity.pane.Pane;
 import com.distraction.crla.entry.EntryType;
 import com.distraction.crla.entry.LogEntry;
+import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainScreen extends Screen {
+public class TerminalScreen extends Screen {
 
+    private final ProgressionManager manager;
+
+    private final NinePatch patch;
     private final List<Pane> panes;
     private final LogEntryPane logEntryPane;
+    private Pane contentPane;
+    private Pane newPane;
 
-    public MainScreen(Context context) {
+    public TerminalScreen(Context context) {
         super(context);
 
         ignoreInput = true;
@@ -27,7 +35,22 @@ public class MainScreen extends Screen {
         in.start();
         out = new Transition(context, Transition.Type.FLASH_OUT, 0.5f);
 
-        logEntryPane = new LogEntryPane(context, this::onEntrySelected, 50, 50, 400, Constants.HEIGHT - 100);
+        manager = context.getManager();
+
+        patch = new NinePatch(
+            context.getImage("dialogcorner"),
+            context.getImage("dialogside"),
+            context.getPixel(),
+            Constants.UI3,
+            Constants.UI2,
+            Constants.WIDTH / 2f,
+            Constants.HEIGHT / 2f,
+            (int) (Constants.WIDTH * 0.7f),
+            (int) (Constants.HEIGHT * 0.7f)
+        );
+
+        logEntryPane = new LogEntryPane(context, this::onEntrySelected, 288, 162, 400, 756);
+        contentPane = null;
 
         panes = new ArrayList<>();
         panes.add(logEntryPane);
@@ -39,6 +62,11 @@ public class MainScreen extends Screen {
             ignoreInput = true;
             out.setCallback(() -> context.sm.replace(new TrialScreen(context, trialData)));
             out.start();
+        } else {
+            if (entry.type == EntryType.NOTICE && !(contentPane instanceof NoticePane)) {
+                newPane = new NoticePane(context, entry, 700, 162, 934, 756);
+                manager.completeEntry(entry.id);
+            }
         }
     }
 
@@ -60,6 +88,13 @@ public class MainScreen extends Screen {
     public void update(float dt) {
         in.update(dt);
         out.update(dt);
+
+        if (newPane != null) {
+            panes.remove(contentPane);
+            contentPane = newPane;
+            panes.add(contentPane);
+        }
+        for (Pane pane : panes) pane.update(dt);
     }
 
     @Override
@@ -69,7 +104,9 @@ public class MainScreen extends Screen {
         sb.setColor(Constants.UI1);
         sb.draw(pixel, 0, 0, Constants.WIDTH, Constants.HEIGHT);
 
-        logEntryPane.render(sb);
+        sb.setColor(Color.WHITE);
+        patch.render(sb);
+        for (Pane pane : panes) pane.render(sb);
 
         sb.setColor(Color.WHITE);
         sb.setProjectionMatrix(uiCam.combined);

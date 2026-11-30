@@ -10,7 +10,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.utils.ScissorStack;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
-import com.distraction.crla.Main;import com.distraction.crla.entity.Arm;
+import com.distraction.crla.entity.Arm;
 import com.distraction.crla.entity.LMA;
 import com.distraction.crla.entity.Node;
 import com.distraction.crla.entity.pane.ControlPane;
@@ -41,6 +41,8 @@ public class TrialScreen extends Screen {
     private boolean dragging;
     private final Vector2 pm = new Vector2();
     private final Rectangle panBounds = new Rectangle();
+    private final float initialZoom;
+    private final float maxZoom;
 
     private final TrialController controller;
 
@@ -86,7 +88,11 @@ public class TrialScreen extends Screen {
         fieldBounds.set(lmaPane.x - 6, lmaPane.y - 6, lmaPane.w + 12, lmaPane.h + 12);
         calculatePanBounds(lma.getReach());
         resetCamera();
-        zoomCamera(fieldBounds.x + fieldBounds.width / 2f, fieldBounds.y + fieldBounds.height / 2f, lma.getReach() / 200f);
+        float reach = lma.getReach();
+        float diameter = (reach + 100f) * 2f;
+        initialZoom = Math.max(1f, diameter / Math.min(fieldBounds.width, fieldBounds.height));
+        maxZoom = Math.max(2f, initialZoom * 1.25f);
+        initializeCamera();
 
         // for scroll
         Gdx.input.setInputProcessor(
@@ -104,9 +110,16 @@ public class TrialScreen extends Screen {
         );
     }
 
+    private void initializeCamera() {
+        float diameter = (lma.getReach() + 100f) * 2f;
+        cam.zoom = Math.max(1f, Math.max(diameter / fieldBounds.width, diameter / fieldBounds.height));
+        cam.position.set(-getCameraOffsetX(), -getCameraOffsetY(), 0f);
+        cam.update();
+    }
+
     private void onBack() {
         ignoreInput = true;
-        out.setCallback(() -> context.sm.replace(new MainScreen(context)));
+        out.setCallback(() -> context.sm.replace(new TerminalScreen(context)));
         out.start();
     }
 
@@ -167,7 +180,7 @@ public class TrialScreen extends Screen {
         float oldZoom = cam.zoom;
         float newZoom = MathUtils.clamp(
             oldZoom * (float) Math.pow(ZOOM_STEP, amount),
-            1f, 2f
+            1f, maxZoom
         );
         if (oldZoom == newZoom) return;
         float dx = mx - cam.viewportWidth / 2f;
@@ -188,7 +201,7 @@ public class TrialScreen extends Screen {
     }
 
     private void resetCamera() {
-        cam.zoom = 1f;
+        cam.zoom = initialZoom;
         cam.position.set(
             -getCameraOffsetX(),
             -getCameraOffsetY(),

@@ -11,9 +11,9 @@ public class TrialController {
 
     public enum Mode {
         SIMULATION,
+        PREPARING,
         EXECUTION,
-        EXTRACTION,
-        RESULTS
+        EXTRACTION
     }
 
     private final LMA lma;
@@ -66,7 +66,8 @@ public class TrialController {
     }
 
     public void execute() {
-        if (mode != Mode.SIMULATION) return;
+        if (isExecuting()) return;
+//        if (mode != Mode.SIMULATION) return;
         mode = Mode.EXECUTION;
         lma.jumpTo(0f);
         lma.play();
@@ -84,8 +85,19 @@ public class TrialController {
 
     public void toggleExecution() {
         if (mode == Mode.EXECUTION) stop();
-        else execute();
+        else prepareExecution();
     }
+
+    private void prepareExecution() {
+        lma.pause();
+        if (lma.t > 0f || lma.resetting) {
+            mode = Mode.PREPARING;
+            if (!lma.resetting) lma.reset();
+        } else {
+            execute();
+        }
+    }
+
 
     public void setInstruction(int arm, int cycle, Instruction instruction) {
 //        if (mode != Mode.SIMULATION) return;
@@ -112,7 +124,7 @@ public class TrialController {
     }
 
     public boolean isExecuting() {
-        return mode == Mode.EXECUTION;
+        return mode == Mode.EXECUTION || mode == Mode.PREPARING;
     }
 
     public boolean isExtracting() {
@@ -126,14 +138,21 @@ public class TrialController {
     public void update(float dt) {
         boolean playing = lma.isPlaying();
         lma.update(dt);
-        if (playing && !lma.isPlaying()) onPlaybackFinished();
+        if (mode == Mode.PREPARING) {
+            if (!lma.resetting) {
+                mode = Mode.SIMULATION;
+                execute();
+            }
+        } else if (mode == Mode.EXECUTION) {
+            if (playing && !lma.isPlaying()) onPlaybackFinished();
+        }
     }
 
     private void onPlaybackFinished() {
         if (mode == Mode.EXECUTION) mode = Mode.SIMULATION;
         if (lma.isSuccessful()) {
             mode = Mode.EXTRACTION;
-            int cycles = (int) lma.getEndTime();
+            int cycles = getTrimmedLength();
             int instructions = getInstructionCount();
             int cost = getCost(cycles, instructions);
             manager.completeTrial(trialData.id, cycles, instructions, cost);

@@ -15,6 +15,7 @@ public class Button extends Entity {
         public static final ColorData TRIAL_POSITIVE = new ColorData(Constants.TRIAL_BORDER_COLORS, Constants.TRIAL_FILL_COLORS);
         public static final ColorData TRIAL_NEGATIVE = new ColorData(Constants.TRIAL_DANGER_BORDER_COLORS, Constants.TRIAL_DANGER_FILL_COLORS);
         public static final ColorData LIGHT = new ColorData(Constants.LIGHT_BORDER_COLORS, Constants.LIGHT_FILL_COLORS);
+        public static final ColorData LOG_ENTRY = new ColorData(Constants.ENTRY_BORDER_COLORS, Constants.ENTRY_FILL_COLORS);
 
         public Color[] borderColors;
         public Color[] fillColors;
@@ -52,6 +53,11 @@ public class Button extends Entity {
             x, y, w, h
         );
         updateColors();
+    }
+
+    public void sety(float y) {
+        this.y = y;
+        patch.y = y;
     }
 
     protected void updateColors() {
