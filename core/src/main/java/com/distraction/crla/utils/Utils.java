@@ -6,6 +6,8 @@ import com.badlogic.gdx.math.MathUtils;
 
 public class Utils {
 
+    private Utils() {}
+
     public static void drawRotatedArm(SpriteBatch sb, TextureRegion image, float x, float y, float w, float h, float rad) {
         sb.draw(
             image,

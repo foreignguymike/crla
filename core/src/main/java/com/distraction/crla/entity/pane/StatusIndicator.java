@@ -19,7 +19,7 @@ public class StatusIndicator extends Entity {
 
     public StatusIndicator(Context context, TrialController controller, float x, float y, int w, int h) {
         this.controller = controller;
-        patch = new NinePatch(context.getImage("buttoncorner"), context.getImage("buttonside"), context.getPixel(), Constants.UI4, Constants.UI2, x, y, w, h);
+        patch = new NinePatch(context, 20, 2, Constants.UI4, Constants.UI2, x, y, w, h);
         dot = context.getImage("idle");
         smallLabelFont = context.getLabelFont();
         this.x = x;
@@ -44,7 +44,7 @@ public class StatusIndicator extends Entity {
 
     public void render(SpriteBatch sb) {
         Color c = getColor();
-        patch.setBorderColor(c);
+        patch.setStrokeColor(c);
         patch.render(sb);
         sb.setColor(c);
         Utils.drawCentered(sb, dot, x - w / 2f + 20, y, 10, 10);

@@ -74,9 +74,8 @@ public class LogEntryPane extends Pane {
         window.set(x, y + 73 + 15, w, windowHeight - 73 - 30);
 
         profile = new NinePatch(
-            context.getImage("buttoncorner"),
-            context.getImage("buttonside"),
-            context.getPixel(),
+            context,
+            8, 1,
             Constants.UI3,
             Constants.UI3,
             x + 52,

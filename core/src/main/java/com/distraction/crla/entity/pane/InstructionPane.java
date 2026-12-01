@@ -53,9 +53,8 @@ public class InstructionPane extends Pane {
 
         this.armCount = armCount;
         placeholder = new NinePatch(
-            context.getImage("buttoncorner"),
-            context.getImage("buttonside"),
-            context.getPixel(),
+            context,
+            8, 2,
             Constants.UI3,
             Constants.UI2,
             x + 780, 0, 1180, 36

@@ -48,9 +48,8 @@ public class Button extends Entity {
         this.w = w;
         this.h = h;
         patch = new NinePatch(
-            context.getImage("buttoncorner"),
-            context.getImage("buttonside"),
-            context.getPixel(),
+            context,
+            12, 2,
             x, y, w, h
         );
         updateColors();
@@ -79,7 +78,7 @@ public class Button extends Entity {
         } else {
             index = 0;
         }
-        patch.setBorderColor(colorData.borderColors[index]);
+        patch.setStrokeColor(colorData.borderColors[index]);
         patch.setFillColor(colorData.fillColors[index]);
     }
 

@@ -112,6 +112,34 @@ public class Context {
         return region;
     }
 
+    public TextureRegion getCorner(int radius, int stroke) {
+        String key = "cornerstroke-" + radius + "-" + stroke;
+        TextureRegion region = assets.get(ATLAS, TextureAtlas.class).findRegion(key);
+        if (region == null) throw new IllegalArgumentException("image " + key + " not found");
+        return region;
+    }
+
+    public TextureRegion getCornerFill(int radius) {
+        String key = "cornerfill-" + radius;
+        TextureRegion region = assets.get(ATLAS, TextureAtlas.class).findRegion(key);
+        if (region == null) throw new IllegalArgumentException("image " + key + " not found");
+        return region;
+    }
+
+    public TextureRegion getSide(int stroke) {
+        String key = "sidestroke-" + stroke;
+        TextureRegion region = assets.get(ATLAS, TextureAtlas.class).findRegion(key);
+        if (region == null) throw new IllegalArgumentException("image " + key + " not found");
+        return region;
+    }
+
+    public TextureRegion getSideFill(int stroke) {
+        String key = "sidefill-" + stroke;
+        TextureRegion region = assets.get(ATLAS, TextureAtlas.class).findRegion(key);
+        if (region == null) throw new IllegalArgumentException("image " + key + " not found");
+        return region;
+    }
+
     public TextureRegion getPixel() {
         return getImage("pixel");
     }

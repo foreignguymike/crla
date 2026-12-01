@@ -42,9 +42,8 @@ public class TerminalScreen extends Screen {
         manager = context.getManager();
 
         patch = new NinePatch(
-            context.getImage("dialogcorner"),
-            context.getImage("dialogside"),
-            context.getPixel(),
+            context,
+            20, 3,
             Constants.UI3,
             Constants.UI2,
             Constants.WIDTH / 2f,

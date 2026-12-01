@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
+import com.distraction.crla.entity.NinePatch;
 import com.distraction.crla.utils.MouseCallback;
 
 public class LMAPane extends Pane {
@@ -22,6 +23,11 @@ public class LMAPane extends Pane {
         patch.setFill(context.getImage("lmagradient"));
         patch.setFillColor(Color.WHITE);
         resetButton = new TextButton(context, callback, Button.ColorData.DEFAULT, context.getLabelFont(), Constants.UI5, "Reset Camera", x + w - 100, y + 40, 140, 30);
+    }
+
+    @Override
+    protected NinePatch getPatch(Context context, int w, int h) {
+        return new NinePatch(context, 4, 3, Constants.UI5, Constants.DIALOG_FILL, x + w / 2f, y + h / 2f, w, h);
     }
 
     @Override

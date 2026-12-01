@@ -68,8 +68,10 @@ public class Constants {
         Constants.UI3
     };
 
-    public static final Color POSITIVE30 = Color.valueOf("55D9F34D");
-    public static final Color POSITIVE70 = Color.valueOf("55D9F3B3");
+    public static final Color POSITIVE30 = POSITIVE.cpy().mul(0.3f, 0.3f, 0.3f, 1f);
+    public static final Color POSITIVE70 = POSITIVE.cpy().mul(0.7f, 0.7f, 0.7f, 1f);
+    public static final Color DANGER30 = DANGER.cpy().mul(0.3f, 0.3f, 0.3f, 1f);
+    public static final Color DANGER70 = DANGER.cpy().mul(0.7f, 0.7f, 0.7f, 1f);
     public static final Color[] TRIAL_BORDER_COLORS = new Color[]{
         Constants.POSITIVE,
         Constants.UI6,
@@ -82,9 +84,6 @@ public class Constants {
         Constants.POSITIVE70,
         Constants.POSITIVE30,
     };
-
-    public static final Color DANGER30 = Color.valueOf("E66B704D");
-    public static final Color DANGER70 = Color.valueOf("E66B70B3");
     public static final Color[] TRIAL_DANGER_BORDER_COLORS = new Color[]{
         Constants.DANGER,
         Constants.DANGER,

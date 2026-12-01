@@ -29,9 +29,8 @@ public class ArchiveMessage extends Entity {
         this.x = x + w / 2f + 30;
 
         patch = new NinePatch(
-            context.getImage("buttoncorner"),
-            context.getImage("buttonside"),
-            context.getPixel(),
+            context,
+            12, 1,
             Constants.UI3,
             Constants.UI3,
             x + 60,

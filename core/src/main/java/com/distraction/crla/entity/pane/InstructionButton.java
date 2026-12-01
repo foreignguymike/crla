@@ -93,7 +93,7 @@ public class InstructionButton extends Button {
     @Override
     protected void updateColors() {
         if (locked) {
-            patch.setBorderColor(Constants.UI3);
+            patch.setStrokeColor(Constants.UI3);
             patch.setFillColor(Constants.UI2);
             return;
         }
@@ -105,13 +105,13 @@ public class InstructionButton extends Button {
                 index = 1;
             }
         } else if (instruction != Instruction.IDLE) {
-            patch.setBorderColor(Constants.UI4);
+            patch.setStrokeColor(Constants.UI4);
             patch.setFillColor(Constants.UI3);
             return;
         } else {
             index = 0;
         }
-        patch.setBorderColor(colorData.borderColors[index]);
+        patch.setStrokeColor(colorData.borderColors[index]);
         patch.setFillColor(colorData.fillColors[index]);
     }
 
