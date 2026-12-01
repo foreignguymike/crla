@@ -12,7 +12,6 @@ public class LogEntry {
     public String to;
     public String date;
     public String message;
-    public String signature;
     public String footer;
 
     // correspondence

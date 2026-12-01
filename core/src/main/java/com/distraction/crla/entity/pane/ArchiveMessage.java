@@ -11,7 +11,6 @@ import com.distraction.crla.entity.NinePatch;
 
 public class ArchiveMessage extends Entity {
 
-    private static final int WIDTH = 600;
     private static final float TEXT_HORIZONTAL_PADDING = 90f;
 
     private final GameCharacter character;

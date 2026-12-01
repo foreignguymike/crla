@@ -53,7 +53,7 @@ public class TerminalScreen extends Screen {
             (int) (Constants.HEIGHT * 0.7f)
         );
 
-        logEntryPane = new LogEntryPane(context, this::onEntrySelected, 288, 162, 400, 756);
+        logEntryPane = new LogEntryPane(context, uiCam, this::onEntrySelected, 288, 162, 400, 756);
         contentPane = null;
 
         panes = new ArrayList<>();
@@ -84,7 +84,7 @@ public class TerminalScreen extends Screen {
                 newPane = new NoticePane(context, manager, entry, 700, 162, 934, 756);
             } else if (entry.type == EntryType.CORRESPONDENCE) {
                 addCorrespondence(entry);
-                newPane = new CorrespondencePane(context, manager, entry, cam, 700, 162, 934, 756);
+                newPane = new CorrespondencePane(context, manager, entry, uiCam, 700, 162, 934, 756);
             }
             logEntryPane.setActiveEntry(entry.id);
         }

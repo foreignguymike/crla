@@ -31,7 +31,7 @@ public class NoticePane extends LogEntryContentPane {
         titleFont = context.getUiValueFont();
         labelFont = context.getLabelFont();
 
-        layout.setText(labelFont, entry.message, Constants.UI55, w - 30, Align.left, true);
+        layout.setText(labelFont, entry.message, Constants.UI55, w - 100, Align.left, true);
 
         manager.completeEntry(entry.id);
     }
@@ -76,9 +76,5 @@ public class NoticePane extends LogEntryContentPane {
         sb.draw(pixel, x + 20, top -= 50, w - 40, 3);
 
         labelFont.draw(sb, layout, x + 40, top -= 30);
-//        labelFont.setColor(Constants.UI55);
-//        labelFont.draw(sb, entry.message, x + 40, top -= 30, w - 30, Align.left, true);
-//        labelFont.setColor(Constants.UI55);
-        labelFont.draw(sb, entry.signature, x + 40, top -= layout.height + 40);
     }
 }

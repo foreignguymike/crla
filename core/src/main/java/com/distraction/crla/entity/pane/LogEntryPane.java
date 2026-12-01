@@ -1,10 +1,14 @@
 package com.distraction.crla.entity.pane;
 
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.utils.ScissorStack;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
+import com.distraction.crla.entity.NinePatch;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.utils.LogEntryCallback;
@@ -26,9 +30,17 @@ public class LogEntryPane extends Pane {
     private final Scrollbar scrollbar;
     private final float windowHeight;
     private final float entryHeights;
+    private final Rectangle window = new Rectangle();
+    private final Rectangle scissors = new Rectangle();
+    private final OrthographicCamera cam;
 
-    public LogEntryPane(Context context, LogEntryCallback callback, float x, float y, int w, int h) {
+    private final NinePatch profile;
+    private final BitmapFont smallLabelFont;
+    private final BitmapFont nameFont;
+
+    public LogEntryPane(Context context, OrthographicCamera cam, LogEntryCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
+        this.cam = cam;
         pixel = context.getPixel();
         headerFont = context.getHeaderFont();
         titleFont = context.getUiLargeValueFont();
@@ -49,16 +61,30 @@ public class LogEntryPane extends Pane {
             );
         }
 
-        windowHeight = h - 120;
-        entryHeights = buttons.size() * 70;
+        windowHeight = h - 105;
+        entryHeights = buttons.size() * 70 + 30;
         scrollbar = new Scrollbar(
             pixel,
             x + w - 22,
-            y + 3,
+            y + 3 + 70 + 15,
             8,
-            windowHeight - 20,
+            windowHeight - 20 - 70 - 15,
             entryHeights
         );
+        window.set(x, y + 73 + 15, w, windowHeight - 73 - 30);
+
+        profile = new NinePatch(
+            context.getImage("buttoncorner"),
+            context.getImage("buttonside"),
+            context.getPixel(),
+            Constants.UI3,
+            Constants.UI3,
+            x + 52,
+            y + 40,
+            50, 50
+        );
+        smallLabelFont = context.getSmallLabelFont();
+        nameFont = context.getUiValueFont();
     }
 
     public void setActiveEntry(String id) {
@@ -98,17 +124,33 @@ public class LogEntryPane extends Pane {
         sb.draw(pixel, x + w, y - 6, 3, h + 12);
 
         float top = y + h;
-        headerFont.setColor(Constants.UI4);
+        headerFont.setColor(Constants.UI5);
         headerFont.draw(sb, "CHAPTER 01", x + 20, top -= 20);
         titleFont.setColor(Constants.UI6);
         titleFont.draw(sb, "Proof of Concept", x + 20, top -= 40);
         sb.setColor(Constants.UI4);
         sb.draw(pixel, x + 20, top -= 60, w - 60, 3);
         top += 20 + scrollbar.getScroll();
-        for (LogEntryButton button : buttons) {
-            button.sety(top -= 70);
-            button.render(sb);
+
+        sb.flush();
+        ScissorStack.calculateScissors(cam, sb.getTransformMatrix(), window, scissors);
+        if (ScissorStack.pushScissors(scissors)) {
+            for (LogEntryButton button : buttons) {
+                button.sety(top -= 70);
+                button.render(sb);
+            }
+            sb.flush();
+            ScissorStack.popScissors();
         }
+
         scrollbar.render(sb);
+        sb.setColor(Constants.UI4);
+        sb.draw(pixel, x + 20, y + 85, w - 60, 3);
+
+        profile.render(sb);
+        smallLabelFont.setColor(Constants.UI5);
+        smallLabelFont.draw(sb, "APPARATUS OPERATOR", x + 100, y + 62);
+        nameFont.setColor(Constants.UI6);
+        nameFont.draw(sb, GameCharacter.ALEX.name, x + 100, y + 38);
     }
 }

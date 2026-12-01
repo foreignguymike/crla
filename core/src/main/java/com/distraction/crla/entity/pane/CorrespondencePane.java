@@ -175,7 +175,6 @@ public class CorrespondencePane extends LogEntryContentPane {
         sb.flush();
         ScissorStack.calculateScissors(cam, sb.getTransformMatrix(), window, scissors);
         if (ScissorStack.pushScissors(scissors)) {
-//            sb.setProjectionMatrix(cam.combined);
             for (ArchiveMessage message : messages) {
                 message.render(sb, top -= message.h + 36);
             }
@@ -187,12 +186,6 @@ public class CorrespondencePane extends LogEntryContentPane {
         sb.draw(pixel, x + 30, y + 40, w - 60, 3);
         labelFont.setColor(Constants.UI4);
         labelFont.draw(sb, "STORED CORRESPONDENCE", x + w - 240, y + 22);
-
-        sb.setColor(Constants.UI6);
-        // debug measuring
-//        sb.draw(pixel, x + 30, y + 40, 4, archiveHeight);
-//        sb.draw(pixel, x + 36, y + 40, 4, windowHeight);
         scrollbar.render(sb);
-
     }
 }

@@ -5,11 +5,10 @@
     "title": "Welcome to the Project",
     "requirements": [],
     "subtitle": "PERSONNEL NOTICE",
-    "from": "Office of the Research Director",
-    "to": "Research Personnel",
+    "from": "Research Administration",
+    "to": "Alex - Apparatus Operator",
     "date": "12 March 2054",
-    "message": "Your assignment to Lattice Research Division has been approved.\n\nYou will be responsible for developing operational programs for our newly commissioned Lattice Manipulation Apparatus.\n\nYour initial diagnostic assignments are available in this terminal.",
-    "signature": "Director of Research",
+    "message": "Welcome aboard, Alex. Your terminal access has been provisioned, and your personnel credentials have been registered with the research division.\n\nYou will be responsible for developing operational programs for our newly commissioned Lattice Manipulation Apparatus.\n\nYour initial diagnostic assignments are available in this terminal.",
     "footer": "Internal distribution only"
   },
   {
@@ -25,7 +24,7 @@
     "messages": [
       {
         "speaker": "Sarah",
-        "text": "Hey. Welcome aboard! Name's Sarah. I run crystal research. You settled in yet?"
+        "text": "Hey. Welcome aboard! I'm Sarah. I run crystal research. You settled in yet?"
       },
       {
         "speaker": "Alex",
@@ -138,7 +137,7 @@
         "onTrue": [
           {
             "speaker": "Marco",
-            "text": "You've hit expectations as well. Good work."
+            "text": "You've achieved production cost expectations as well. Good work."
           },
           {
             "speaker": "Alex",
@@ -164,7 +163,7 @@
           },
           {
             "speaker": "Marco",
-            "text": "You can return to this program when you have time."
+            "text": "Admin has given production cost targets. You can return to this program when you have time."
           },
           {
             "speaker": "Sarah",
