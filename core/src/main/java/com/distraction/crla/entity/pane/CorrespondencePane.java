@@ -60,8 +60,8 @@ public class CorrespondencePane extends LogEntryContentPane {
     private final Rectangle scissors = new Rectangle();
     private final OrthographicCamera cam;
 
-    public CorrespondencePane(Context context, ProgressionManager manager, LogEntry entry, OrthographicCamera cam, float x, float y, int w, int h) {
-        super(context, manager, entry, x, y, w, h);
+    public CorrespondencePane(Context context, ProgressionManager manager, LogEntry entry, OrthographicCamera cam) {
+        super(context, manager, entry);
         this.context = context;
         headerFont = context.getHeaderFont();
         titleFont = context.getUiLargeValueFont();

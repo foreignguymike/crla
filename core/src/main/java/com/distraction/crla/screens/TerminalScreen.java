@@ -80,10 +80,10 @@ public class TerminalScreen extends Screen {
             out.start();
         } else {
             if (entry.type == EntryType.NOTICE) {
-                newPane = new NoticePane(context, manager, entry, 695, 160, 940, 760);
+                newPane = new NoticePane(context, manager, entry);
             } else if (entry.type == EntryType.CORRESPONDENCE) {
                 addCorrespondence(entry);
-                newPane = new CorrespondencePane(context, manager, entry, uiCam, 700, 162, 934, 756);
+                newPane = new CorrespondencePane(context, manager, entry, uiCam);
             }
             logEntryPane.setActiveEntry(entry.id);
         }

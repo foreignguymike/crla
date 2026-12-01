@@ -24,8 +24,8 @@ public class NoticePane extends LogEntryContentPane {
 
     private final GlyphLayout layout = new GlyphLayout();
 
-    public NoticePane(Context context, ProgressionManager manager, LogEntry entry, float x, float y, int w, int h) {
-        super(context, manager, entry, x, y, w, h);
+    public NoticePane(Context context, ProgressionManager manager, LogEntry entry) {
+        super(context, manager, entry);
         pixel = context.getPixel();
         logo = context.getImage("logo");
         smallLabelFont = context.getSmallLabelFont();
