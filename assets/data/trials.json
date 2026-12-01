@@ -58,7 +58,7 @@
   },
   {
     "id": "tutorial4",
-    "title": "Diagnostics-04 // Multi-charge",
+    "title": "Diagnostics-04 // Exact Charge",
     "version": "V1",
     "targetCycles": 5,
     "targetInstructions": 5,
@@ -67,9 +67,10 @@
     "maxCharge": -2,
     "requiredResonance": 0,
     "allowedInstructions": ["CW90", "CCW90"],
+    "initialDeg": 0,
     "arms": [
       { "type": "ARM300", "deg": 180 },
-      { "type": "ARM200", "deg": 90 }
+      { "type": "ARM200", "deg": 45 }
     ],
     "nodes": [
       { "type": "EXIT", "x": 500, "y": 0 },
@@ -87,6 +88,7 @@
     "maxCharge": 3,
     "requiredResonance": 0,
     "allowedInstructions": ["CW90", "CCW90"],
+    "initialDeg": 26,
     "arms": [
       { "type": "ARM300", "deg": 0 },
       { "type": "ARM200", "deg": 0 }

@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Json;
 import com.distraction.crla.audio.AudioHandler;
 import com.distraction.crla.entry.LogEntry;
@@ -96,7 +97,10 @@ public class Context {
         trialData = json.fromJson(TrialData[].class, Gdx.files.internal(TRIALS));
 
         Map<String, TrialData> trialDataMap = new HashMap<>(trialData.length);
-        for (TrialData item : trialData) trialDataMap.put(item.id, item);
+        for (TrialData item : trialData) {
+            initialize(item);
+            trialDataMap.put(item.id, item);
+        }
         manager = new ProgressionManager(trialDataMap);
 
         audio = new AudioHandler();
@@ -142,13 +146,6 @@ public class Context {
 
     public TextureRegion getPixel() {
         return getImage("pixel");
-    }
-
-    private void configureFont(BitmapFont font) {
-        for (TextureRegion region : font.getRegions()) {
-            region.getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-        }
-        font.setUseIntegerPositions(false);
     }
 
     public BitmapFont getSmallLabelFont() {
@@ -207,6 +204,27 @@ public class Context {
         sb.dispose();
         audio.dispose();
         assets.dispose();
+    }
+
+    private void configureFont(BitmapFont font) {
+        for (TextureRegion region : font.getRegions()) {
+            region.getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        }
+        font.setUseIntegerPositions(false);
+    }
+
+    private void initialize(TrialData data) {
+        if (data.initialDeg == 0) return;
+        data.arms[0].deg += data.initialDeg;
+        float cos = MathUtils.cosDeg(data.initialDeg);
+        float sin = MathUtils.sinDeg(data.initialDeg);
+        // Rotate all nodes around the origin.
+        for (TrialData.NodeData node : data.nodes) {
+            float x = node.x;
+            float y = node.y;
+            node.x = x * cos - y * sin;
+            node.y = x * sin + y * cos;
+        }
     }
 
 }

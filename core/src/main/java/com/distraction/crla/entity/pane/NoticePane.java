@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Align;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
+import com.distraction.crla.entity.NinePatch;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.utils.Utils;
@@ -34,6 +35,10 @@ public class NoticePane extends LogEntryContentPane {
         layout.setText(labelFont, entry.message, Constants.UI55, w - 100, Align.left, true);
 
         manager.completeEntry(entry.id);
+    }
+
+    protected NinePatch getPatch(Context context, int w, int h) {
+        return new NinePatch(context, 16, 3, Constants.UI6, Constants.DIALOG_FILL, x + w / 2f, y + h / 2f, w, h);
     }
 
     @Override

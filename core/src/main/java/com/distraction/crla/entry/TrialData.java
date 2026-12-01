@@ -16,6 +16,7 @@ public class TrialData {
     public int maxCharge;
     public int requiredResonance;
     public Instruction[] allowedInstructions;
+    public int initialDeg;
     public ArmData[] arms;
     public NodeData[] nodes;
 

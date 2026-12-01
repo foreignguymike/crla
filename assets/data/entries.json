@@ -190,7 +190,6 @@
     "title": "Hazards",
     "subtitle": "TRIAL 05",
     "requirements": [
-      { "type": "TRIAL_PASSED", "id": "tutorial4" }
     ]
   }
 ]
