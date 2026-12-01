@@ -48,11 +48,11 @@
       },
       {
         "speaker": "Alex",
-        "text": "Got it. Anything in particular I have to watch out for?"
+        "text": "Got it. Anything I should be particularly careful about?"
       },
       {
         "speaker": "Marco",
-        "text": "No. It's difficult to break anything at this stage."
+        "text": "No. It's quite difficult to break anything at this stage."
       },
       {
         "speaker": "Sarah",
@@ -77,6 +77,7 @@
     "id": "cor2",
     "type": "CORRESPONDENCE",
     "title": "Great Work!",
+    "date": "13 March 2054",
     "requirements": [
       { "type": "TRIAL_PASSED", "id": "tutorial1" }
     ],
@@ -119,6 +120,7 @@
     "id": "cor3",
     "type": "CORRESPONDENCE",
     "title": "Charge passed",
+    "date": "22 March 2054",
     "requirements": [
       { "type": "TRIAL_PASSED", "id": "tutorial3" }
     ],
