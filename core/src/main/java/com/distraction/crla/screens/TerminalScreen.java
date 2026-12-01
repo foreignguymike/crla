@@ -2,11 +2,13 @@ package com.distraction.crla.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entity.NinePatch;
 import com.distraction.crla.entity.pane.CorrespondencePane;
+import com.distraction.crla.entity.pane.LogEntryContentPane;
 import com.distraction.crla.entity.pane.LogEntryPane;
 import com.distraction.crla.entity.pane.NoticePane;
 import com.distraction.crla.entity.pane.Pane;
@@ -17,6 +19,7 @@ import com.distraction.crla.entry.TrialData;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class TerminalScreen extends Screen {
 
@@ -25,8 +28,8 @@ public class TerminalScreen extends Screen {
     private final NinePatch patch;
     private final List<Pane> panes;
     private final LogEntryPane logEntryPane;
-    private Pane contentPane;
-    private Pane newPane;
+    private LogEntryContentPane contentPane;
+    private LogEntryContentPane newPane;
 
     public TerminalScreen(Context context) {
         super(context);
@@ -55,27 +58,46 @@ public class TerminalScreen extends Screen {
 
         panes = new ArrayList<>();
         panes.add(logEntryPane);
+
+        // for scroll
+        Gdx.input.setInputProcessor(
+            new InputAdapter() {
+                @Override
+                public boolean scrolled(float amountX, float amountY) {
+                    if (ignoreInput) return false;
+                    for (Pane pane : panes) pane.onScrolled(amountY);
+                    return true;
+                }
+            }
+        );
     }
 
     private void onEntrySelected(LogEntry entry) {
+        if (contentPane != null && Objects.equals(contentPane.entry.id, entry.id)) return;
         if (entry.type == EntryType.TRIAL) {
             TrialData trialData = context.getTrialData(entry);
             ignoreInput = true;
             out.setCallback(() -> context.sm.replace(new TrialScreen(context, trialData)));
             out.start();
         } else {
-            if (entry.type == EntryType.NOTICE && !(contentPane instanceof NoticePane)) {
-                newPane = new NoticePane(context, entry, 700, 162, 934, 756);
-                manager.completeEntry(entry.id);
-            } else if (entry.type == EntryType.CORRESPONDENCE && !(contentPane instanceof CorrespondencePane)) {
-                newPane = new CorrespondencePane(context, entry, () -> onEntryCompleted(entry), 700, 162, 934, 756);
+            if (entry.type == EntryType.NOTICE) {
+                newPane = new NoticePane(context, manager, entry, 700, 162, 934, 756);
+            } else if (entry.type == EntryType.CORRESPONDENCE) {
+                addCorrespondence(entry);
+                newPane = new CorrespondencePane(context, manager, entry, cam, 700, 162, 934, 756);
             }
             logEntryPane.setActiveEntry(entry.id);
         }
     }
 
-    private void onEntryCompleted(LogEntry entry) {
-        manager.completeEntry(entry.id);
+    private void addCorrespondence(LogEntry entry) {
+        List<Boolean> b = new ArrayList<>();
+        for (LogEntry.Message message : entry.messages) {
+            if (message.condition != null) {
+                b.add(manager.meetsRequirement(message.condition));
+            }
+        }
+        manager.addCorrespondenceHistory(entry.id, b);
     }
 
     @Override
@@ -101,6 +123,7 @@ public class TerminalScreen extends Screen {
             panes.remove(contentPane);
             contentPane = newPane;
             panes.add(contentPane);
+            newPane = null;
         }
         for (Pane pane : panes) pane.update(dt);
     }

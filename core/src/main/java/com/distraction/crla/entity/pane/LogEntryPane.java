@@ -23,6 +23,10 @@ public class LogEntryPane extends Pane {
     private final BitmapFont headerFont;
     private final BitmapFont titleFont;
 
+    private final Scrollbar scrollbar;
+    private final float windowHeight;
+    private final float entryHeights;
+
     public LogEntryPane(Context context, LogEntryCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
         pixel = context.getPixel();
@@ -40,10 +44,21 @@ public class LogEntryPane extends Pane {
                     Button.ColorData.LOG_ENTRY,
                     entry,
                     manager,
-                    x + w / 2f, y + h - 300 - i * 70, w - 50, 50
+                    x + w / 2f - 10, y + h - 300 - i * 70, w - 70, 50
                 )
             );
         }
+
+        windowHeight = h - 120;
+        entryHeights = buttons.size() * 70;
+        scrollbar = new Scrollbar(
+            pixel,
+            x + w - 22,
+            y + 3,
+            8,
+            windowHeight - 20,
+            entryHeights
+        );
     }
 
     public void setActiveEntry(String id) {
@@ -58,13 +73,22 @@ public class LogEntryPane extends Pane {
             Button button = buttons.get(i);
             if (manager.isUnlocked(entries[i])) button.onMouseMoved(mx, my);
         }
+        m.set(mx, my);
     }
 
     @Override
     public boolean onMousePressed(boolean pressed) {
         boolean handled = false;
         for (Button button : buttons) handled |= button.onMousePressed(pressed);
+        handled |= scrollbar.input(m.x, m.y, pressed);
         return handled;
+    }
+
+    @Override
+    public void onScrolled(float amount) {
+        if (m.x > x && m.x < x + w && m.y > y + 40 && m.y < y + 40 + windowHeight) {
+            scrollbar.scroll(amount);
+        }
     }
 
     @Override
@@ -79,11 +103,12 @@ public class LogEntryPane extends Pane {
         titleFont.setColor(Constants.UI6);
         titleFont.draw(sb, "Proof of Concept", x + 20, top -= 40);
         sb.setColor(Constants.UI4);
-        sb.draw(pixel, x + 20, top -= 60, w - 40, 3);
-        top += 20;
+        sb.draw(pixel, x + 20, top -= 60, w - 60, 3);
+        top += 20 + scrollbar.getScroll();
         for (LogEntryButton button : buttons) {
             button.sety(top -= 70);
             button.render(sb);
         }
+        scrollbar.render(sb);
     }
 }

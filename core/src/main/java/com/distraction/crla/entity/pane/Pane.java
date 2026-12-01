@@ -2,6 +2,7 @@ package com.distraction.crla.entity.pane;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Vector2;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entity.Entity;
@@ -16,6 +17,7 @@ public class Pane extends Entity {
     protected final TextureRegion side;
     protected final TextureRegion pixel;
     protected final NinePatch patch;
+    protected final Vector2 m = new Vector2();
 
     public Pane(Context context, float x, float y, int w, int h) {
         corner = context.getImage("dialogcorner");
@@ -38,6 +40,9 @@ public class Pane extends Entity {
 
     public boolean onMouseRightPressed(boolean pressed) {
         return false;
+    }
+
+    public void onScrolled(float amount) {
     }
 
     public void update(float dt) {}

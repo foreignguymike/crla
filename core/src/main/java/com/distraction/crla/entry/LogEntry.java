@@ -16,6 +16,7 @@ public class LogEntry {
     public String footer;
 
     // correspondence
+    public boolean live;
     public String playerName;
     public Message[] messages;
 
@@ -24,13 +25,8 @@ public class LogEntry {
         public String text;
 
         // conditional
-        public Condition condition;
+        public Requirement condition;
         public Message[] onTrue;
         public Message[] onFalse;
-
-        public static class Condition {
-            public RequirementType type;
-            public String id;
-        }
     }
 }

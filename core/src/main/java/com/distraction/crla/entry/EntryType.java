@@ -6,7 +6,7 @@ public enum EntryType {
     CORRESPONDENCE("iconcorrespondence"),
     NEWS("iconnews")
     ;
-    public String fileName;
+    public final String fileName;
     EntryType(String fileName) {
         this.fileName = fileName;
     }

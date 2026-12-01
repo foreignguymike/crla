@@ -8,13 +8,13 @@ import com.badlogic.gdx.utils.Align;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entry.LogEntry;
+import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.utils.Utils;
 
-public class NoticePane extends Pane {
+public class NoticePane extends LogEntryContentPane {
 
     private static final float SENDERX = 130;
 
-    private final LogEntry entry;
     private final TextureRegion pixel;
     private final TextureRegion logo;
     private final BitmapFont labelFont;
@@ -23,9 +23,8 @@ public class NoticePane extends Pane {
 
     private final GlyphLayout layout = new GlyphLayout();
 
-    public NoticePane(Context context, LogEntry entry, float x, float y, int w, int h) {
-        super(context, x, y, w, h);
-        this.entry = entry;
+    public NoticePane(Context context, ProgressionManager manager, LogEntry entry, float x, float y, int w, int h) {
+        super(context, manager, entry, x, y, w, h);
         pixel = context.getPixel();
         logo = context.getImage("logo");
         smallLabelFont = context.getSmallLabelFont();
@@ -33,6 +32,8 @@ public class NoticePane extends Pane {
         labelFont = context.getLabelFont();
 
         layout.setText(labelFont, entry.message, Constants.UI55, w - 30, Align.left, true);
+
+        manager.completeEntry(entry.id);
     }
 
     @Override

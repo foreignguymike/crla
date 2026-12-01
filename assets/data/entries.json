@@ -19,14 +19,16 @@
     "requirements": [
       { "type": "ENTRY_COMPLETED", "id": "intro" }
     ],
-    "playerName": "Guy",
+    "live": true,
+    "playerName": "Alex",
+    "date": "12 March 2054",
     "messages": [
       {
         "speaker": "Sarah",
         "text": "Hey. Welcome aboard! Name's Sarah. I run crystal research. You settled in yet?"
       },
       {
-        "speaker": "Guy",
+        "speaker": "Alex",
         "text": "Yeah, I just finished the onboarding documents."
       },
       {
@@ -38,7 +40,7 @@
         "text": "Have you had a chance to try the LMA?"
       },
       {
-        "speaker": "Guy",
+        "speaker": "Alex",
         "text": "Not yet, but I'm excited to check it out."
       },
       {
@@ -46,7 +48,7 @@
         "text": "I've disabled the second actuator for your first trial. Familiarize yourself with the LMA basic controls before proceeding."
       },
       {
-        "speaker": "Guy",
+        "speaker": "Alex",
         "text": "Got it. Anything in particular I have to watch out for?"
       },
       {
@@ -58,7 +60,7 @@
         "text": "That's his way of saying good luck!"
       },
       {
-        "speaker": "Guy",
+        "speaker": "Alex",
         "text": "Thanks. I'll get started."
       }
     ]
@@ -79,14 +81,15 @@
     "requirements": [
       { "type": "TRIAL_PASSED", "id": "tutorial1" }
     ],
-    "playerName": "Guy",
+    "live": true,
+    "playerName": "Alex",
     "messages": [
       {
         "speaker": "Sarah",
         "text": "I saw your first trial. You're a natural."
       },
       {
-        "speaker": "Guy",
+        "speaker": "Alex",
         "text": "Thanks, though it's just a standard initial diagnostics."
       },
       {
@@ -120,11 +123,15 @@
     "requirements": [
       { "type": "TRIAL_PASSED", "id": "tutorial3" }
     ],
-    "playerName": "Guy",
+    "playerName": "Alex",
     "messages": [
       {
-        "speaker": "Guy",
+        "speaker": "Alex",
         "text": "I finished the first charge diagnostics."
+      },
+      {
+        "speaker": "Sarah",
+        "text": "Excellent! The crystal looks stable."
       },
       {
         "condition": { "type": "PRODUCTION_COST", "id": "tutorial3" },
@@ -132,18 +139,38 @@
           {
             "speaker": "Marco",
             "text": "You've hit expectations as well. Good work."
+          },
+          {
+            "speaker": "Alex",
+            "text": "Really? Wasn't sure how well I did."
+          },
+          {
+            "speaker": "Marco",
+            "text": "Maintain that standard going forward."
+          },
+          {
+            "speaker": "Sarah",
+            "text": "We have what we need for the next trial."
           }
         ],
         "onFalse": [
           {
             "speaker": "Marco",
-            "text": "Functional, but not yet economical."
+            "text": "I've reviewed your program. Functional, but not yet economical."
+          },
+          {
+            "speaker": "Alex",
+            "text": "I think there's still room for improvement."
+          },
+          {
+            "speaker": "Marco",
+            "text": "You can return to this program when you have time."
+          },
+          {
+            "speaker": "Sarah",
+            "text": "Still, we have what we need for the next trial."
           }
         ]
-      },
-      {
-        "speaker": "Sarah",
-        "text": "We have what we need for the next trial."
       }
     ]
   },
@@ -153,7 +180,7 @@
     "title": "Negative Induction",
     "subtitle": "TRIAL 04",
     "requirements": [
-      { "type": "TRIAL_PASSED", "id": "tutorial3" }
+      { "type": "ENTRY_COMPLETED", "id": "cor3" }
     ]
   },
   {

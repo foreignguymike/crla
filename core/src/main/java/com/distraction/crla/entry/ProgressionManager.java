@@ -2,6 +2,7 @@ package com.distraction.crla.entry;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -13,6 +14,8 @@ public class ProgressionManager {
     private final Set<String> productionCycles = new HashSet<>();
     private final Set<String> productionInstructions = new HashSet<>();
     private final Set<String> productionEfficiency = new HashSet<>();
+
+    private final Map<String, CorrespondenceHistory> correspondenceHistories = new HashMap<>();
 
     public ProgressionManager(Map<String, TrialData> trialData) {
         this.trialData = trialData;
@@ -40,6 +43,20 @@ public class ProgressionManager {
         result.update(cycles, instructions, cost);
     }
 
+    public void addCorrespondenceHistory(String id, List<Boolean> b) {
+        if (correspondenceHistories.containsKey(id)) return;
+        correspondenceHistories.put(id, new CorrespondenceHistory(b));
+    }
+
+    public void updateCorrespondenceIndex(String id, int index) {
+        if (!correspondenceHistories.containsKey(id)) return;
+        correspondenceHistories.get(id).index = index;
+    }
+
+    public CorrespondenceHistory getCorrespondenceHistory(String id) {
+        return correspondenceHistories.get(id);
+    }
+
     public boolean isUnlocked(LogEntry entry) {
         for (Requirement r : entry.requirements) {
             if (!meetsRequirement(r)) return false;
@@ -62,11 +79,7 @@ public class ProgressionManager {
         return result.isCertified(data);
     }
 
-    public TrialResult getTrialResult(String id) {
-        return trialResults.get(id);
-    }
-
-    private boolean meetsRequirement(Requirement req) {
+    public boolean meetsRequirement(Requirement req) {
         if (req.type == RequirementType.ENTRY_COMPLETED) return completedEntries.contains(req.id);
         if (req.type == RequirementType.TRIAL_PASSED) return trialResults.containsKey(req.id);
         if (req.type == RequirementType.PRODUCTION_CYCLES) return meetsCycleTarget(req.id, trialData.get(req.id));
