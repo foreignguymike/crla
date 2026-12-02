@@ -67,33 +67,6 @@ public class NinePatch extends Entity {
         render(sb, x, y);
     }
 
-    public void renderold(SpriteBatch sb, float x, float y) {
-        float w = this.w * scale;
-        float h = this.h * scale;
-        float right = w / 2f + corner.getRegionWidth() / 2f;
-        float up = h / 2f + corner.getRegionHeight() / 2f;
-
-        sb.setColor(fillColor);
-        Utils.drawCentered(sb, fill, x, y, w + corner.getRegionWidth() + 1, h + corner.getRegionHeight() + 1);
-        Utils.drawCenteredRotated(sb, cornerFill, x - right, y + up, 0); // tl
-        Utils.drawCenteredRotated(sb, cornerFill, x - right, y - up, 90); // bl
-        Utils.drawCenteredRotated(sb, cornerFill, x + right, y - up, 180); // br
-        Utils.drawCenteredRotated(sb, cornerFill, x + right, y + up, -90); // tr
-
-        if (renderBorder) {
-            sb.setColor(strokeColor);
-            Utils.drawCenteredRotated(sb, corner, x - right, y + up, 0); // tl
-            Utils.drawCenteredRotated(sb, corner, x - right, y - up, 90); // bl
-            Utils.drawCenteredRotated(sb, corner, x + right, y - up, 180); // br
-            Utils.drawCenteredRotated(sb, corner, x + right, y + up, -90); // tr
-
-            Utils.drawCenteredRotated(sb, side, x, y + up + corner.getRegionHeight() / 2f, w, side.getRegionHeight(), 0); // up
-            Utils.drawCenteredRotated(sb, side, x, y - up - corner.getRegionHeight() / 2f, w, side.getRegionHeight(), 180); // down
-            Utils.drawCenteredRotated(sb, side, x - right - corner.getRegionWidth() / 2f, y, h, side.getRegionHeight(), 90);   // left
-            Utils.drawCenteredRotated(sb, side, x + right + corner.getRegionWidth() / 2f, y, h, side.getRegionHeight(), -90);  // right
-        }
-    }
-
     public void render(SpriteBatch sb, float x, float y) {
         float w = this.w * scale;
         float h = this.h * scale;

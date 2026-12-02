@@ -18,9 +18,9 @@ public class NoticePane extends LogEntryContentPane {
 
     private final TextureRegion pixel;
     private final TextureRegion logo;
-    private final BitmapFont labelFont;
     private final BitmapFont smallLabelFont;
     private final BitmapFont titleFont;
+    private final BitmapFont labelFont;
 
     private final GlyphLayout layout = new GlyphLayout();
 
@@ -43,7 +43,6 @@ public class NoticePane extends LogEntryContentPane {
 
     @Override
     public void render(SpriteBatch sb) {
-//        super.render(sb);
         float top = y + h;
         sb.setColor(Constants.UI6);
         Utils.drawCentered(sb, logo, x + 70, top -= 70, 60, 60);

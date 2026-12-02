@@ -26,6 +26,14 @@ public class ProgressionManager {
         this.trialResults.putAll(trialResults);
     }
 
+    public TrialData getTrialData(String id) {
+        return trialData.get(id);
+    }
+
+    public TrialResult getTrialResult(String id) {
+        return trialResults.get(id);
+    }
+
     public boolean isCompleted(String id) {
         return completedEntries.contains(id) || trialResults.containsKey(id);
     }
@@ -66,6 +74,7 @@ public class ProgressionManager {
 
     public boolean hasDistinction(String id) {
         TrialResult result = trialResults.get(id);
+        if (result == null) return false;
         TrialData data = trialData.get(id);
         if (data == null) return false;
         return result.hasDistinction(data);

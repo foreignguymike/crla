@@ -9,6 +9,7 @@ public class TrialData {
     public String id;
     public String title;
     public LMAType version;
+    public String briefing;
     public int targetCycles;
     public int targetInstructions;
     public int targetCost;

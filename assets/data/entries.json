@@ -108,6 +108,15 @@
     ]
   },
   {
+    "id": "newsblackoutincreasing",
+    "type": "NEWS",
+    "title": "Blackouts Increasing",
+    "date": "18 March 2054",
+    "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial2" }
+    ]
+  },
+  {
     "id": "tutorial3",
     "type": "TRIAL",
     "title": "Positive Induction",

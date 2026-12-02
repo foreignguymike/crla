@@ -10,8 +10,10 @@ import com.distraction.crla.entity.NinePatch;
 import com.distraction.crla.entity.pane.CorrespondencePane;
 import com.distraction.crla.entity.pane.LogEntryContentPane;
 import com.distraction.crla.entity.pane.LogEntryPane;
+import com.distraction.crla.entity.pane.NewsPane;
 import com.distraction.crla.entity.pane.NoticePane;
 import com.distraction.crla.entity.pane.Pane;
+import com.distraction.crla.entity.pane.TrialPane;
 import com.distraction.crla.entry.EntryType;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
@@ -74,19 +76,20 @@ public class TerminalScreen extends Screen {
     private void onEntrySelected(LogEntry entry) {
         if (contentPane != null && Objects.equals(contentPane.entry.id, entry.id)) return;
         if (entry.type == EntryType.TRIAL) {
-            TrialData trialData = context.getTrialData(entry);
-            ignoreInput = true;
-            out.setCallback(() -> context.sm.replace(new TrialScreen(context, trialData)));
-            out.start();
-        } else {
-            if (entry.type == EntryType.NOTICE) {
-                newPane = new NoticePane(context, manager, entry);
-            } else if (entry.type == EntryType.CORRESPONDENCE) {
-                addCorrespondence(entry);
-                newPane = new CorrespondencePane(context, manager, entry, uiCam);
-            }
-            logEntryPane.setActiveEntry(entry.id);
+//            TrialData trialData = context.getTrialData(entry);
+//            ignoreInput = true;
+//            out.setCallback(() -> context.sm.replace(new TrialScreen(context, trialData)));
+//            out.start();
+            newPane = new TrialPane(context, manager, entry);
+        } else if (entry.type == EntryType.NOTICE) {
+            newPane = new NoticePane(context, manager, entry);
+        } else if (entry.type == EntryType.CORRESPONDENCE) {
+            addCorrespondence(entry);
+            newPane = new CorrespondencePane(context, manager, entry, uiCam);
+        } else if (entry.type == EntryType.NEWS) {
+            newPane = new NewsPane(context, manager, entry);
         }
+        logEntryPane.setActiveEntry(entry.id);
     }
 
     private void addCorrespondence(LogEntry entry) {
