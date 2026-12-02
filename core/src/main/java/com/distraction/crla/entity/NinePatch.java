@@ -53,16 +53,6 @@ public class NinePatch extends Entity {
         this.fillColor = c;
     }
 
-    @Override
-    public boolean contains(float px, float py) {
-        float w2 = side.getRegionHeight() + w / 2f;
-        float h2 = side.getRegionHeight() + h / 2f;
-        return px >= x - w2 &&
-            px <= x + w2 &&
-            py >= y - h2 &&
-            py <= y + h2;
-    }
-
     public void render(SpriteBatch sb) {
         render(sb, x, y);
     }
@@ -74,36 +64,38 @@ public class NinePatch extends Entity {
         float ch = corner.getRegionHeight();
         float cw2 = corner.getRegionWidth() / 2f;
         float ch2 = corner.getRegionHeight() / 2f;
-        float right = w / 2f + cw2;
-        float up = h / 2f + ch2;
         float sh = side.getRegionHeight();
         float sh2 = side.getRegionHeight() / 2f;
+        float right = w / 2f;
+        float up = h / 2f;
+        float iw = w - cw * 2;
+        float ih = h - ch * 2;
 
         sb.setColor(fillColor);
-        Utils.drawCentered(sb, fill, x, y, w, h);
         if (!customFill) {
-            Utils.drawCenteredRotated(sb, cornerFill, x - right + cw2, y + up - ch2, 0); // tl
-            Utils.drawCenteredRotated(sb, cornerFill, x - right + cw2, y - up + ch2, 90); // bl
-            Utils.drawCenteredRotated(sb, cornerFill, x + right - cw2, y - up + ch2, 180); // br
-            Utils.drawCenteredRotated(sb, cornerFill, x + right - cw2, y + up - ch2, -90); // tr
-
-            Utils.drawCenteredRotated(sb, sideFill, x, y + up - ch2, w - cw + 0.5f, ch, 0); // up
-            Utils.drawCenteredRotated(sb, sideFill, x, y - up + ch2, w - cw + 0.5f, ch, 180); // down
-            Utils.drawCenteredRotated(sb, sideFill, x - right + cw2, y, h - cw + 0.5f, cw, 90);   // left
-            Utils.drawCenteredRotated(sb, sideFill, x + right - cw2, y, h - cw + 0.5f, cw, -90);  // right
+            Utils.drawCentered(sb, fill, x, y, iw + 1, ih + 1);
+            Utils.drawCenteredRotated(sb, cornerFill, x - right + cw2, y + up - ch2, 0);
+            Utils.drawCenteredRotated(sb, cornerFill, x - right + cw2, y - up + ch2, 90);
+            Utils.drawCenteredRotated(sb, cornerFill, x + right - cw2, y - up + ch2, 180);
+            Utils.drawCenteredRotated(sb, cornerFill, x + right - cw2, y + up - ch2, -90);
+            Utils.drawCenteredRotated(sb, sideFill, x, y + up - ch2, iw + 0.5f, ch, 0);
+            Utils.drawCenteredRotated(sb, sideFill, x, y - up + ch2, iw + 0.5f, ch, 180);
+            Utils.drawCenteredRotated(sb, sideFill, x - right + cw2, y, ih + 0.5f, cw, 90);
+            Utils.drawCenteredRotated(sb, sideFill, x + right - cw2, y, ih + 0.5f, cw, -90);
+        } else {
+            Utils.drawCentered(sb, fill, x, y, w - cw, h - ch);
         }
 
         if (renderBorder) {
             sb.setColor(strokeColor);
-            Utils.drawCenteredRotated(sb, corner, x - right + cw2, y + up - ch2, 0); // tl
-            Utils.drawCenteredRotated(sb, corner, x - right + cw2, y - up + ch2, 90); // bl
-            Utils.drawCenteredRotated(sb, corner, x + right - cw2, y - up + ch2, 180); // br
-            Utils.drawCenteredRotated(sb, corner, x + right - cw2, y + up - ch2, -90); // tr
-
-            Utils.drawCenteredRotated(sb, side, x, y + up - sh2, w - cw + 0.5f, sh, 0); // up
-            Utils.drawCenteredRotated(sb, side, x, y - up + sh2, w - cw + 0.5f, sh, 180); // down
-            Utils.drawCenteredRotated(sb, side, x - right + sh2, y, h - cw + 0.5f, sh, 90);   // left
-            Utils.drawCenteredRotated(sb, side, x + right - sh2, y, h - cw + 0.5f, sh, -90);  // right
+            Utils.drawCenteredRotated(sb, corner, x - right + cw2, y + up - ch2, 0);
+            Utils.drawCenteredRotated(sb, corner, x - right + cw2, y - up + ch2, 90);
+            Utils.drawCenteredRotated(sb, corner, x + right - cw2, y - up + ch2, 180);
+            Utils.drawCenteredRotated(sb, corner, x + right - cw2, y + up - ch2, -90);
+            Utils.drawCenteredRotated(sb, side, x, y + up - sh2, iw + 0.5f, sh, 0);
+            Utils.drawCenteredRotated(sb, side, x, y - up + sh2, iw + 0.5f, sh, 180);
+            Utils.drawCenteredRotated(sb, side, x - right + sh2, y, ih + 0.5f, sh, 90);
+            Utils.drawCenteredRotated(sb, side, x + right - sh2, y, ih + 0.5f, sh, -90);
         }
     }
 }

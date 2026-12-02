@@ -44,7 +44,7 @@
       },
       {
         "speaker": "Marco",
-        "text": "I've disabled the second actuator for your first trial. Familiarize yourself with the LMA basic controls before proceeding."
+        "text": "I've disabled the second actuator for your first trial. You'll learn the basic controls along the way."
       },
       {
         "speaker": "Alex",
@@ -90,7 +90,7 @@
       },
       {
         "speaker": "Alex",
-        "text": "Thanks, though it's just a standard initial diagnostics."
+        "text": "Thanks, though it wasn't exactly difficult."
       },
       {
         "speaker": "Sarah",
@@ -137,7 +137,7 @@
     "messages": [
       {
         "speaker": "Alex",
-        "text": "I finished the first charge diagnostics."
+        "text": "Finished the first charge diagnostic."
       },
       {
         "speaker": "Sarah",
@@ -148,7 +148,7 @@
         "onTrue": [
           {
             "speaker": "Marco",
-            "text": "You've achieved production cost expectations as well. Good work."
+            "text": "Your program meets production cost target as well. Good work. Let's keep things moving."
           },
           {
             "speaker": "Alex",
@@ -156,7 +156,7 @@
           },
           {
             "speaker": "Marco",
-            "text": "Maintain that standard going forward."
+            "text": "You're getting the hang of it. Ready for the next trial?"
           },
           {
             "speaker": "Sarah",
@@ -166,7 +166,7 @@
         "onFalse": [
           {
             "speaker": "Marco",
-            "text": "I've reviewed your program. Functional, but not yet economical."
+            "text": "I've reviewed your program. It works, but we're still over the production cost target."
           },
           {
             "speaker": "Alex",
@@ -174,7 +174,7 @@
           },
           {
             "speaker": "Marco",
-            "text": "Admin has given production cost targets. You can return to this program when you have time."
+            "text": "We'll get it there. We can refine things as we go."
           },
           {
             "speaker": "Sarah",

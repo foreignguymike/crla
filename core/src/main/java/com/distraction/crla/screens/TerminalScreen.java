@@ -50,8 +50,8 @@ public class TerminalScreen extends Screen {
             Constants.UI2,
             Constants.WIDTH / 2f,
             Constants.HEIGHT / 2f,
-            (int) (Constants.WIDTH * 0.7f),
-            (int) (Constants.HEIGHT * 0.7f)
+            (int) (Constants.WIDTH * 0.7f) + 19,
+            (int) (Constants.HEIGHT * 0.7f) + 19
         );
 
         logEntryPane = new LogEntryPane(context, uiCam, this::onEntrySelected, 288, 162, 400, 756);
@@ -76,11 +76,11 @@ public class TerminalScreen extends Screen {
     private void onEntrySelected(LogEntry entry) {
         if (contentPane != null && Objects.equals(contentPane.entry.id, entry.id)) return;
         if (entry.type == EntryType.TRIAL) {
-//            TrialData trialData = context.getTrialData(entry);
-//            ignoreInput = true;
-//            out.setCallback(() -> context.sm.replace(new TrialScreen(context, trialData)));
-//            out.start();
-            newPane = new TrialPane(context, manager, entry);
+            TrialData trialData = context.getTrialData(entry);
+            ignoreInput = true;
+            out.setCallback(() -> context.sm.replace(new TrialScreen(context, trialData)));
+            out.start();
+//            newPane = new TrialPane(context, manager, entry);
         } else if (entry.type == EntryType.NOTICE) {
             newPane = new NoticePane(context, manager, entry);
         } else if (entry.type == EntryType.CORRESPONDENCE) {

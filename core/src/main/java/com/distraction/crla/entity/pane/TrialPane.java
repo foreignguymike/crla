@@ -43,7 +43,7 @@ public class TrialPane extends LogEntryContentPane {
         int pw = (int) (w - 60 - 40) / 3;
         productionTargets = new ProductionTargetItem[3];
         for (int i = 0; i < productionTargets.length; i++) {
-            productionTargets[i] = new ProductionTargetItem(context, titles[i], best[i], targets[i], x + 30 + 20 * i + pw * i + pw / 2f, y + h - 466, pw, 70);
+            productionTargets[i] = new ProductionTargetItem(context, titles[i], best[i], targets[i], x + 30 + 20 * i + pw * i + pw / 2f, y + h - 466, pw + 4, 74);
         }
     }
 

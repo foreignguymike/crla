@@ -19,7 +19,7 @@ public class TrialHeaderPane extends Pane {
         this.trialData = trialData;
         smallFont = context.getHeaderFont();
         largeFont = context.getUiValueFont();
-        backButton = new TerminalBackButton(context, callback, Button.ColorData.LIGHT, x + 140, y + 35, 200, 40);
+        backButton = new TerminalBackButton(context, callback, Button.ColorData.LIGHT, x + 140, y + 43, 212, 52);
     }
 
     @Override
@@ -37,8 +37,8 @@ public class TrialHeaderPane extends Pane {
         super.render(sb);
         backButton.render(sb);
         largeFont.setColor(Constants.UI6);
-        largeFont.draw(sb, trialData.title, x + 300, y + 46);
+        largeFont.draw(sb, trialData.title, x + 300, y + 54);
         smallFont.setColor(Constants.UI4);
-        smallFont.draw(sb, "LATTICE MANIPULATION APPARATUS", x + w - 600, y + 44);
+        smallFont.draw(sb, "LATTICE MANIPULATION APPARATUS", x + w - 600, y + 52);
     }
 }

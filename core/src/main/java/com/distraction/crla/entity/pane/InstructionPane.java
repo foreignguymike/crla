@@ -57,7 +57,7 @@ public class InstructionPane extends Pane {
             8, 2,
             Constants.UI3,
             Constants.UI2,
-            x + 780, 0, 1180, 36
+            x + 788, 0, 1188, 44
         );
 
         maxSimultaneous = version.simul;
@@ -79,10 +79,10 @@ public class InstructionPane extends Pane {
                         else buttons[r][c].removeInstruction();
                         controller.setInstruction(r, c, buttons[r][c].getInstruction());
                     },
-                    x + 240 + col * CELL_WIDTH,
-                    ys[0] - 5 - row * ARM_GAP,
-                    CELL_WIDTH - 20,
-                    36
+                    x + 248 + col * CELL_WIDTH,
+                    ys[0] - 5 - row * ARM_GAP - 8,
+                    CELL_WIDTH - 8,
+                    48
                 );
                 buttons[row][col].enabled = enabled;
             }
@@ -149,7 +149,23 @@ public class InstructionPane extends Pane {
     public void render(SpriteBatch sb) {
         super.render(sb);
         headerFont.setColor(Constants.UI5);
-        headerFont.draw(sb, "INSTRUCTION QUEUE", x + 20, y + h - 15);
+        headerFont.draw(sb, "INSTRUCTION QUEUE", x + 28, y + h - 23);
+
+        int length = controller.getTrimmedLength();
+        for (int i = 0; i < cycleCounts.length; i++) {
+            if (i >= length) {
+                sb.setColor(Constants.UI3);
+                labelFont.setColor(Constants.UI3);
+            } else {
+                sb.setColor(Constants.UI5);
+                labelFont.setColor(Constants.UI5);
+            }
+            labelFont.draw(sb, cycleCounts[i], x + 238 + i * CELL_WIDTH, ys[0] + 48);
+            sb.draw(pixel, x + 193 + i * CELL_WIDTH, ys[0] + 22, CELL_WIDTH - 10, 4);
+        }
+        sb.setColor(Constants.POSITIVE);
+        sb.draw(pixel, cursor - 1, y + h - 95, 3, 10);
+
         for (int arm = 0; arm < buttons.length; arm++) {
             float ax = x + 24;
             float ay = ys[arm];
@@ -163,25 +179,9 @@ public class InstructionPane extends Pane {
                     buttons[arm][col].render(sb);
                 }
             } else {
-                placeholder.y = ys[arm] - 5;
+                placeholder.y = ys[arm] - 13;
                 placeholder.render(sb);
             }
         }
-        int length = controller.getTrimmedLength();
-        for (int i = 0; i < cycleCounts.length; i++) {
-            if (i >= length) {
-                sb.setColor(Constants.UI3);
-                labelFont.setColor(Constants.UI3);
-            } else {
-                sb.setColor(Constants.UI5);
-                labelFont.setColor(Constants.UI5);
-            }
-            labelFont.draw(sb, cycleCounts[i], x + 230 + i * CELL_WIDTH, ys[0] + 56);
-            sb.draw(pixel, x + 185 + i * CELL_WIDTH, ys[0] + 30, CELL_WIDTH - 10, 4);
-        }
-//        if (controller.isExecuting()) {
-            sb.setColor(Constants.POSITIVE);
-            sb.draw(pixel, cursor - 1, y + h - 87, 3, 10);
-//        }
     }
 }

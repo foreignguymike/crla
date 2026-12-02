@@ -18,9 +18,9 @@ public class ControlPane extends Pane {
         super(context, x, y, w, h);
         this.controller = controller;
         headerFont = context.getHeaderFont();
-        restartButton = new TextButton(context, (left) -> controller.reset(), Button.ColorData.DEFAULT, context.getUIFont(), Constants.UI5, "Restart", x + 115, y + 120, 190, 50);
-        clearButton = new TextButton(context, (left) -> controller.clear(), Button.ColorData.DEFAULT, context.getUIFont(), Constants.UI5, "Clear queue", x + 325, y + 120, 190, 50);
-        startButton = new PlayButton(context, (left) -> controller.toggleExecution(), x + 220, y + 40, 400, 50);
+        restartButton = new TextButton(context, (left) -> controller.reset(), Button.ColorData.DEFAULT, context.getUIFont(), Constants.UI5, "Restart", x + 123, y + 128, 202, 62);
+        clearButton = new TextButton(context, (left) -> controller.clear(), Button.ColorData.DEFAULT, context.getUIFont(), Constants.UI5, "Clear queue", x + 333, y + 128, 202, 62);
+        startButton = new PlayButton(context, (left) -> controller.toggleExecution(), x + 228, y + 48, 412, 62);
     }
 
     @Override
@@ -48,7 +48,7 @@ public class ControlPane extends Pane {
     public void render(SpriteBatch sb) {
         super.render(sb);
         headerFont.setColor(Constants.UI5);
-        headerFont.draw(sb, "CONTROLS", x + 20, y + h - 15);
+        headerFont.draw(sb, "CONTROLS", x + 28, y + h - 23);
         startButton.render(sb);
         restartButton.render(sb);
         clearButton.render(sb);

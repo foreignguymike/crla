@@ -56,7 +56,10 @@ public class LogEntryPane extends Pane {
                     Button.ColorData.LOG_ENTRY,
                     entry,
                     manager,
-                    x + w / 2f - 10, y + h - 300 - i * 70, w - 70, 50
+                    x + w / 2f - 10,
+                    y + h - 300 - i * 70,
+                    w - 58,
+                    62
                 )
             );
         }
@@ -80,7 +83,7 @@ public class LogEntryPane extends Pane {
             Constants.UI3,
             x + 52,
             y + 40,
-            50, 50
+            58, 58
         );
         smallLabelFont = context.getSmallLabelFont();
         nameFont = context.getUiValueFont();

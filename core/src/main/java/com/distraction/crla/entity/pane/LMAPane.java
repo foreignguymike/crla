@@ -22,7 +22,7 @@ public class LMAPane extends Pane {
         labelFont = context.getLabelFont();
         patch.setFill(context.getImage("lmagradient"));
         patch.setFillColor(Color.WHITE);
-        resetButton = new TextButton(context, callback, Button.ColorData.DEFAULT, context.getLabelFont(), Constants.UI5, "Reset Camera", x + w - 100, y + 40, 140, 30);
+        resetButton = new TextButton(context, callback, Button.ColorData.DEFAULT, context.getLabelFont(), Constants.UI5, "Reset Camera", x + w - 100, y + 44, 152, 42);
     }
 
     @Override
@@ -44,7 +44,7 @@ public class LMAPane extends Pane {
     public void render(SpriteBatch sb) {
         super.render(sb);
         headerFont.setColor(Constants.UI5);
-        headerFont.draw(sb, "LMA-01 | CONTAINMENT FIELD", x + 20, y + h - 15);
+        headerFont.draw(sb, "LMA-01 | CONTAINMENT FIELD", x + 24, y + h - 19);
         resetButton.render(sb);
     }
 }

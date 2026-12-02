@@ -35,12 +35,12 @@ public class ArchiveMessage extends Entity {
             Constants.UI3,
             x + 60,
             y + h - 30,
-            50, 50
+            62, 62
         );
     }
 
     public void render(SpriteBatch sb, float y) {
-        patch.render(sb, patch.x + 2, y + h - patch.h / 2f - 6);
+        patch.render(sb, patch.x + 2, y + h - patch.h / 2f);
         messageFont.setColor(character.nameColor);
         messageFont.draw(sb, character.name, x - w / 2f + TEXT_HORIZONTAL_PADDING, y + h);
         messageFont.draw(sb, layout, x - w / 2f + TEXT_HORIZONTAL_PADDING, y + h - 24);

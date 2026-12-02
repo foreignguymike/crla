@@ -12,6 +12,7 @@ import com.distraction.crla.entry.TrialData;
 
 public class InfoPane extends Pane {
 
+    private static final float PADDING = 28;
     private static final float BAR_PADDING = 20f;
     private static final float BAR_GAP = 10f;
     private static final float BAR_HEIGHT = 15;
@@ -39,7 +40,7 @@ public class InfoPane extends Pane {
         uiValueFont = context.getUiValueFont();
         uiLargeValueFont = context.getUiLargeValueFont();
         pixel = context.getPixel();
-        status = new StatusIndicator(context, controller, x + w / 2f, y + 40, w - 50, 50);
+        status = new StatusIndicator(context, controller, x + w / 2f, y + 48, w - 30, 70);
     }
 
     private String getChargeText(int charge) {
@@ -151,11 +152,11 @@ public class InfoPane extends Pane {
         uiFont.setColor(Constants.UI55);
 
         // crystal telemetry
-        headerFont.draw(sb, "CRYSTAL TELEMETRY", x + 20, top -= 15);
-        uiFont.draw(sb, "Charge", x + 20, top -= 60);
+        headerFont.draw(sb, "CRYSTAL TELEMETRY", x + PADDING, top -= 23);
+        uiFont.draw(sb, "Charge", x + PADDING, top -= 60);
         uiLargeValueFont.draw(sb, getChargeText(controller.getCharge()), x, top + 10, w - 40, Align.right, false);
         renderCharge(sb, top -= 60);
-        uiFont.draw(sb, "Resonance", x + 20, top -= 40);
+        uiFont.draw(sb, "Resonance", x + PADDING, top -= 40);
         uiLargeValueFont.draw(sb, getResonanceText(controller.getResonance()), x, top + 10, w - 40, Align.right, false);
         renderResonance(sb, top -= 60);
 
@@ -167,21 +168,21 @@ public class InfoPane extends Pane {
         int cycles = controller.getTrimmedLength();
         int instructions = controller.getInstructionCount();
         int cost = controller.getCost(cycles, instructions);
-        headerFont.draw(sb, "PROGRAM ANALYSIS", x + 20, top -= 40);
+        headerFont.draw(sb, "PROGRAM ANALYSIS", x + PADDING, top -= 40);
         labelFont.draw(sb, "CURRENT", x, top -= 50, w - 140, Align.right, false);
         labelFont.draw(sb, "TARGET", x, top, w - 40, Align.right, false);
         uiValueFont.setColor(Constants.UI5);
-        uiFont.draw(sb, "Cycles", x + 20, top -= 40);
+        uiFont.draw(sb, "Cycles", x + PADDING, top -= 40);
         uiValueFont.setColor(Constants.UI6);
         uiValueFont.draw(sb, cycles + "", x, top + 4, w - 140, Align.right, false);
         uiValueFont.setColor(Constants.UI5);
         uiValueFont.draw(sb, trialData.targetCycles + "", x, top + 4, w - 40, Align.right, false);
-        uiFont.draw(sb, "Instructions", x + 20, top -= 45);
+        uiFont.draw(sb, "Instructions", x + PADDING, top -= 45);
         uiValueFont.setColor(Constants.UI6);
         uiValueFont.draw(sb, instructions + "", x, top + 4, w - 140, Align.right, false);
         uiValueFont.setColor(Constants.UI5);
         uiValueFont.draw(sb, trialData.targetInstructions + "", x, top + 4, w - 40, Align.right, false);
-        uiFont.draw(sb, "Production Cost", x + 20, top -= 45);
+        uiFont.draw(sb, "Production Cost", x + PADDING, top -= 45);
         uiValueFont.setColor(Constants.UI6);
         uiValueFont.draw(sb, cost + "", x, top + 4, w - 140, Align.right, false);
         uiValueFont.setColor(Constants.UI5);
