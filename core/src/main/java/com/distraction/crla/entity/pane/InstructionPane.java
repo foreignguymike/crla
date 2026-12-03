@@ -3,6 +3,7 @@ package com.distraction.crla.entity.pane;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.utils.Align;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entity.Instruction;
@@ -151,6 +152,8 @@ public class InstructionPane extends Pane {
         super.render(sb);
         headerFont.setColor(Constants.UI5);
         headerFont.draw(sb, "INSTRUCTION QUEUE", x + 28, y + h - 23);
+        labelFont.setColor(Constants.UI5);
+        labelFont.draw(sb, "2 Cost / Cycle", x - 20, y + h - 23, w, Align.right, false);
 
         int length = controller.getTrimmedLength();
         for (int i = 0; i < cycleCounts.length; i++) {
@@ -172,9 +175,11 @@ public class InstructionPane extends Pane {
             float ay = ys[arm];
             if (arm < armCount) {
                 uiFont.setColor(Constants.ARM_COLORS[arm]);
-                uiFont.draw(sb, armNames[arm], ax + 30, ay);
+                uiFont.draw(sb, armNames[arm], ax + 30, ay + 6);
+                labelFont.setColor(Constants.UI5);
+                labelFont.draw(sb, (arm + 1) + " Cost / Op", ax + 30, ay - 16);
                 sb.setColor(Constants.ARM_COLORS[arm]);
-                Utils.drawCentered(sb, armQueueBar, ax, ay - 8, 5, 30);
+                Utils.drawCentered(sb, armQueueBar, ax, ay - 12, 5, 30);
                 for (int col = 0; col < buttons[0].length; col++) {
                     buttons[arm][col].setInstruction(controller.getInstruction(arm, col));
                     buttons[arm][col].render(sb);

@@ -12,7 +12,6 @@ import com.distraction.crla.entity.NinePatch;
 public class ProductionTargetItem extends Entity {
 
     private final String title;
-    private final int best;
     private final int target;
 
     private final NinePatch patch;
@@ -23,9 +22,8 @@ public class ProductionTargetItem extends Entity {
 
     public ProductionTargetItem(Context context, String title, int best, int target, float x, float y, int w, int h) {
         this.title = title;
-        this.best = best;
         this.target = target;
-        patch = new NinePatch(context, 4, 1, Constants.UI3, Constants.UI3, x, y, w, h);
+        patch = new NinePatch(context, 8, 1, Constants.UI3, Constants.UI3, x, y, w, h);
         patch.renderBorder = false;
         smallLabelFont = context.getSmallLabelFont();
         valueFont = context.getUiValueFont();

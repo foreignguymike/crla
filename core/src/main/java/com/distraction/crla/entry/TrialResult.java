@@ -4,7 +4,6 @@ public class TrialResult {
     public int bestCycles = Integer.MAX_VALUE;
     public int bestInstructions = Integer.MAX_VALUE;
     public int bestCost = Integer.MAX_VALUE;
-    public boolean validated;
 
     public TrialProgram[] programs = new TrialProgram[4];
 

@@ -50,10 +50,8 @@ public class TrialController {
     }
 
     public void saveProgram() {
-        int cycles = getTrimmedLength();
-        int instructions = getInstructionCount();
-        int cost = getCost(cycles, instructions);
-        manager.saveProgram(trialData.id, programSlot, queue, cycles, instructions, cost);
+        ProgramAnalysis analysis = calculateProgramAnalysis();
+        manager.saveProgram(trialData.id, programSlot, queue,analysis.cycles, analysis.instructions, analysis.cost);
     }
 
     public int getArmCount() {
@@ -64,6 +62,14 @@ public class TrialController {
         return lma.solver.cycleCount;
     }
 
+    public int getInstructionCount(int arm) {
+        int sum = 0;
+        for (int col = queue[0].length - 1; col >= 0; col--) {
+            if (queue[arm][col] != Instruction.IDLE) sum++;
+        }
+        return sum;
+    }
+
     public int getInstructionCount() {
         int sum = 0;
         for (int col = queue[0].length - 1; col >= 0; col--) {
@@ -72,10 +78,6 @@ public class TrialController {
             }
         }
         return sum;
-    }
-
-    public int getCost(int cycles, int instructions) {
-        return 3 * cycles + instructions;
     }
 
     public void clear() {
@@ -177,10 +179,8 @@ public class TrialController {
         if (outcome == TrialOutcome.SUCCESS) {
             mode = Mode.EXTRACTION;
             // animate extraction here
-            int cycles = getTrimmedLength();
-            int instructions = getInstructionCount();
-            int cost = getCost(cycles, instructions);
-            manager.completeTrial(trialData.id, cycles, instructions, cost);
+            ProgramAnalysis analysis = calculateProgramAnalysis();
+            manager.completeTrial(trialData.id, analysis.cycles, analysis.instructions, analysis.cost);
             manager.completeProgram(trialData.id, programSlot);
         } else if (outcome == TrialOutcome.FAILURE) {
             mode = Mode.FAILURE;
@@ -188,5 +188,25 @@ public class TrialController {
         } else {
             mode = Mode.SIMULATION;
         }
+    }
+
+    private ProgramAnalysis calculateProgramAnalysis() {
+        ProgramAnalysis analysis = new ProgramAnalysis();
+        calculateProgramAnalysis(analysis);
+        return analysis;
+    }
+
+    public void calculateProgramAnalysis(ProgramAnalysis analysis) {
+        int cycles = getTrimmedLength();
+        int instructions = 0;
+        int cost = 2 * cycles;
+        for (int arm = 0; arm < queue.length; arm++) {
+            int i = getInstructionCount(arm);
+            instructions += i;
+            cost += i * (arm + 1);
+        }
+        analysis.cycles = cycles;
+        analysis.instructions = instructions;
+        analysis.cost = cost;
     }
 }

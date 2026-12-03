@@ -14,7 +14,7 @@ public class Arm extends Entity {
     private final TextureRegion armJointMask;
     private final Color color;
 
-    int deg;
+    public int deg;
 
     public Arm(Context context, ArmType type, Color color, int deg) {
         armBar = context.getImage("armbar");

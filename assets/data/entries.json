@@ -108,6 +108,20 @@
     ]
   },
   {
+    "id": "crystaldiscovery",
+    "type": "NOTICE",
+    "title": "Crystal Discovery",
+    "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial2" }
+    ],
+    "subtitle": "ARCHIVED RESEARCH DOCUMENT",
+    "from": "Research Administration",
+    "to": "All Employees",
+    "date": "12 March 2054????",
+    "message": "something that can introduce charge induction and resonance",
+    "footer": "Internal distribution only"
+  },
+  {
     "id": "newsblackoutincreasing",
     "type": "NEWS",
     "title": "Blackouts Increasing",
@@ -194,11 +208,44 @@
     ]
   },
   {
+    "id": "hazardwarning",
+    "type": "NOTICE",
+    "title": "Containment Protocol",
+    "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial4" }
+    ],
+    "subtitle": "ENGINEERING DIRECTIVE",
+    "from": "Marco",
+    "to": "All Employees",
+    "date": "12 March 2054????",
+    "message": "explain why red bad",
+    "footer": "Internal distribution only"
+  },
+  {
     "id": "tutorial5",
     "type": "TRIAL",
     "title": "Hazards",
     "subtitle": "TRIAL 05",
     "requirements": [
+
+    ]
+  },
+  {
+    "id": "tutorial6",
+    "type": "TRIAL",
+    "title": "Resonance",
+    "subtitle": "TRIAL 06",
+    "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial5" }
+    ]
+  },
+  {
+    "id": "energyallocation",
+    "type": "NEWS",
+    "title": "Revised Energy Allocation",
+    "date": "18 March 2054",
+    "requirements": [
+      { "type": "TRIAL_PASSED", "id": "tutorial6" }
     ]
   }
 ]

@@ -28,6 +28,7 @@ public class InfoPane extends Pane {
     private final BitmapFont uiValueFont;
     private final BitmapFont uiLargeValueFont;
 
+    private final ProgramAnalysis analysis;
     private final StatusIndicator status;
 
     public InfoPane(Context context, TrialController controller, TrialData trialData, float x, float y, int w, int h) {
@@ -40,6 +41,7 @@ public class InfoPane extends Pane {
         uiValueFont = context.getUiValueFont();
         uiLargeValueFont = context.getUiLargeValueFont();
         pixel = context.getPixel();
+        analysis = new ProgramAnalysis();
         status = new StatusIndicator(context, controller, x + w / 2f, y + 48, w - 30, 70);
     }
 
@@ -165,26 +167,24 @@ public class InfoPane extends Pane {
         sb.draw(pixel, x + 30, top -= 40, w - 60, 3);
 
         // protocol analysis
-        int cycles = controller.getTrimmedLength();
-        int instructions = controller.getInstructionCount();
-        int cost = controller.getCost(cycles, instructions);
+        controller.calculateProgramAnalysis(analysis);
         headerFont.draw(sb, "PROGRAM ANALYSIS", x + PADDING, top -= 40);
         labelFont.draw(sb, "CURRENT", x, top -= 50, w - 140, Align.right, false);
         labelFont.draw(sb, "TARGET", x, top, w - 40, Align.right, false);
         uiValueFont.setColor(Constants.UI5);
         uiFont.draw(sb, "Cycles", x + PADDING, top -= 40);
         uiValueFont.setColor(Constants.UI6);
-        uiValueFont.draw(sb, cycles + "", x, top + 4, w - 140, Align.right, false);
+        uiValueFont.draw(sb, analysis.cycles + "", x, top + 4, w - 140, Align.right, false);
         uiValueFont.setColor(Constants.UI5);
         uiValueFont.draw(sb, trialData.targetCycles + "", x, top + 4, w - 40, Align.right, false);
         uiFont.draw(sb, "Instructions", x + PADDING, top -= 45);
         uiValueFont.setColor(Constants.UI6);
-        uiValueFont.draw(sb, instructions + "", x, top + 4, w - 140, Align.right, false);
+        uiValueFont.draw(sb, analysis.instructions + "", x, top + 4, w - 140, Align.right, false);
         uiValueFont.setColor(Constants.UI5);
         uiValueFont.draw(sb, trialData.targetInstructions + "", x, top + 4, w - 40, Align.right, false);
         uiFont.draw(sb, "Production Cost", x + PADDING, top -= 45);
         uiValueFont.setColor(Constants.UI6);
-        uiValueFont.draw(sb, cost + "", x, top + 4, w - 140, Align.right, false);
+        uiValueFont.draw(sb, analysis.cost + "", x, top + 4, w - 140, Align.right, false);
         uiValueFont.setColor(Constants.UI5);
         uiValueFont.draw(sb, trialData.targetCost + "", x, top + 4, w - 40, Align.right, false);
 

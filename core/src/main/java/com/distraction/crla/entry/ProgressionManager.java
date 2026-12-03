@@ -122,11 +122,15 @@ public class ProgressionManager {
 
     public boolean meetsRequirement(Requirement req) {
         if (req.type == RequirementType.ENTRY_COMPLETED) return completedEntries.contains(req.id);
-        if (req.type == RequirementType.TRIAL_PASSED) return trialResults.containsKey(req.id);
+        if (req.type == RequirementType.TRIAL_PASSED) return isTrialPassed(req.id, trialData.get(req.id));
         if (req.type == RequirementType.PRODUCTION_CYCLES) return meetsCycleTarget(req.id, trialData.get(req.id));
         if (req.type == RequirementType.PRODUCTION_INSTRUCTIONS) return meetsInstructionTarget(req.id, trialData.get(req.id));
         if (req.type == RequirementType.PRODUCTION_COST) return meetsCostTarget(req.id, trialData.get(req.id));
         return false;
+    }
+
+    private boolean isTrialPassed(String id, TrialData data) {
+        return data != null && trialResults.containsKey(id) && trialResults.get(id).getBestCycles() != 0;
     }
 
     private boolean meetsCycleTarget(String id, TrialData data) {

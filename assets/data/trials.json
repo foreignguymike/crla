@@ -6,7 +6,7 @@
     "briefing": "Perform initial calibrations.\n\nTransfer the crystal to the extraction zone by programming the LMA.",
     "targetCycles": 2,
     "targetInstructions": 2,
-    "targetCost": 8,
+    "targetCost": 6,
     "minCharge": -3,
     "maxCharge": 3,
     "requiredResonance": 0,
@@ -25,7 +25,7 @@
     "briefing": "Assess multijoint operations. Make sure multiple actuators are working as intended.",
     "targetCycles": 3,
     "targetInstructions": 3,
-    "targetCost": 12,
+    "targetCost": 10,
     "minCharge": -3,
     "maxCharge": 3,
     "requiredResonance": 0,
@@ -45,7 +45,7 @@
     "briefing": "Evaluate the apparatus's ability to induce a positive charge in the crystal prior to extraction.\n\nTransfer the crystal with at least a charge of +1.",
     "targetCycles": 3,
     "targetInstructions": 3,
-    "targetCost": 12,
+    "targetCost": 10,
     "minCharge": 1,
     "maxCharge": 3,
     "requiredResonance": 0,
@@ -66,7 +66,7 @@
     "briefing": "Apply negative charge to the crystal. You may use the same charging station multiple times.",
     "targetCycles": 5,
     "targetInstructions": 5,
-    "targetCost": 20,
+    "targetCost": 15,
     "minCharge": -2,
     "maxCharge": -2,
     "requiredResonance": 0,
@@ -88,7 +88,7 @@
     "briefing": "Watch out for strong, localized electrical fields.\n\nPath the crystal away from these hazards.",
     "targetCycles": 4,
     "targetInstructions": 4,
-    "targetCost": 16,
+    "targetCost": 10,
     "minCharge": -3,
     "maxCharge": 3,
     "requiredResonance": 0,
@@ -99,10 +99,31 @@
       { "type": "ARM200", "deg": 0 }
     ],
     "nodes": [
-      { "type": "EXIT", "x": -500, "y": 0 },
+      { "type": "EXIT", "x": -420, "y": 0 },
       { "type": "DANGER", "x": 0, "y": -500 },
       { "type": "DANGER", "x": 0, "y": -330 },
       { "type": "DANGER", "x": 0, "y": 500 }
+    ]
+  },
+  {
+    "id": "tutorial6",
+    "title": "Diagnostics-06 // Resonance",
+    "version": "V1",
+    "briefing": "",
+    "targetCycles": 4,
+    "targetInstructions": 4,
+    "targetCost": 10,
+    "minCharge": -3,
+    "maxCharge": 3,
+    "requiredResonance": 0,
+    "allowedInstructions": ["CW90", "CCW90"],
+    "initialDeg": 67,
+    "arms": [
+      { "type": "ARM300", "deg": 0 },
+      { "type": "ARM200", "deg": 45 }
+    ],
+    "nodes": [
+      { "type": "EXIT", "x": 500, "y": 0 }
     ]
   }
 ]

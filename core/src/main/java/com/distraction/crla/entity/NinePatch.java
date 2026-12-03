@@ -50,6 +50,7 @@ public class NinePatch extends Entity {
 
     public void setFill(TextureRegion fill) {
         this.fill = fill;
+        this.fillColor = Color.WHITE;
         customFill = true;
     }
 

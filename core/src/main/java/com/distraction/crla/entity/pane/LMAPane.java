@@ -11,17 +11,12 @@ import com.distraction.crla.utils.MouseCallback;
 public class LMAPane extends Pane {
 
     private final BitmapFont headerFont;
-    private final BitmapFont labelFont;
-    private final TrialController controller;
     private final TextButton resetButton;
 
-    public LMAPane(Context context, TrialController controller, MouseCallback callback, float x, float y, int w, int h) {
+    public LMAPane(Context context, MouseCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
-        this.controller = controller;
         headerFont = context.getHeaderFont();
-        labelFont = context.getLabelFont();
         patch.setFill(context.getImage("lmagradient"));
-        patch.setFillColor(Color.WHITE);
         resetButton = new TextButton(context, callback, Button.ColorData.DEFAULT, context.getLabelFont(), Constants.UI5, "Reset Camera", x + w - 100, y + 44, 152, 42);
     }
 

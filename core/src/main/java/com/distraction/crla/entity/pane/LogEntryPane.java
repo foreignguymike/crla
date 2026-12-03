@@ -29,7 +29,6 @@ public class LogEntryPane extends Pane {
 
     private final Scrollbar scrollbar;
     private final float windowHeight;
-    private final float entryHeights;
     private final Rectangle window = new Rectangle();
     private final Rectangle scissors = new Rectangle();
     private final OrthographicCamera cam;
@@ -65,7 +64,7 @@ public class LogEntryPane extends Pane {
         }
 
         windowHeight = h - 105;
-        entryHeights = buttons.size() * 70 + 30;
+        float entryHeights = buttons.size() * 70 + 30;
         scrollbar = new Scrollbar(
             pixel,
             x + w - 22,
@@ -91,8 +90,25 @@ public class LogEntryPane extends Pane {
 
     public void setActiveEntry(String id) {
         for (int i = 0; i < buttons.size(); i++) {
-            buttons.get(i).setActive(Objects.equals(entries[i].id, id));
+            boolean active = Objects.equals(entries[i].id, id);
+            buttons.get(i).setActive(active);
+            if (active) scrollToEntry(i);
         }
+    }
+
+    private void scrollToEntry(int index) {
+        float scroll = scrollbar.getScroll();
+        float center = y + h - 170 - index * 70 + scroll;
+        float bottom = center - 31;
+        float top = center + 31;
+        float windowBottom = window.y;
+        float windowTop = window.y + window.height;
+        if (bottom < windowBottom) {
+            scroll += windowBottom - bottom;
+        } else if (top > windowTop) {
+            scroll -= top - windowTop;
+        }
+        scrollbar.setScroll(scroll);
     }
 
     @Override
@@ -121,7 +137,6 @@ public class LogEntryPane extends Pane {
 
     @Override
     public void render(SpriteBatch sb) {
-//        super.render(sb);
         sb.setColor(Constants.UI3);
         sb.draw(pixel, x + w, y - 6, 3, h + 12);
 
@@ -129,7 +144,7 @@ public class LogEntryPane extends Pane {
         headerFont.setColor(Constants.UI5);
         headerFont.draw(sb, "CHAPTER 01", x + 20, top -= 20);
         titleFont.setColor(Constants.UI6);
-        titleFont.draw(sb, "Proof of Concept", x + 20, top -= 40);
+        titleFont.draw(sb, "Cold Start", x + 20, top -= 40);
         sb.setColor(Constants.UI4);
         sb.draw(pixel, x + 20, top -= 60, w - 60, 3);
         top += 20 + scrollbar.getScroll();
