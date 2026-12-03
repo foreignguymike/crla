@@ -203,7 +203,7 @@ public class TrialController {
         for (int arm = 0; arm < queue.length; arm++) {
             int i = getInstructionCount(arm);
             instructions += i;
-            cost += i * (arm + 1);
+            cost += i * (queue.length - arm);
         }
         analysis.cycles = cycles;
         analysis.instructions = instructions;

@@ -40,7 +40,6 @@ public class TrialPane extends LogEntryContentPane {
     private final ProductionTargetItem[] productionTargets;
 
     private final TrialProgramItem[] programs;
-    private final TrialCallback callback;
 
     private final NinePatch lmaPatch;
     private final LMA lma;
@@ -55,7 +54,6 @@ public class TrialPane extends LogEntryContentPane {
         smallLabelFont = context.getSmallLabelFont();
         titleFont = context.getUiValueFont();
         labelFont = context.getLabelFont();
-        this.callback = callback;
 
         TrialData data = manager.getTrialData(entry.id);
         TrialResult result = manager.getTrialResult(entry.id);
@@ -71,7 +69,7 @@ public class TrialPane extends LogEntryContentPane {
             productionTargets[i] = new ProductionTargetItem(context, titles[i], best[i], targets[i], x + 30 + 20 * i + pw * i + pw / 2f, y + h - 466, pw + 4, 74);
         }
 
-        layout = new GlyphLayout(labelFont, data.briefing, Constants.UI55, w / 2f - 60, Align.left, true);
+        layout = new GlyphLayout(labelFont, data.briefing, Constants.UI55, w / 2f - 80, Align.left, true);
 
         pw = (int) (w - 60 - 20) / 2;
         programs = new TrialProgramItem[4];

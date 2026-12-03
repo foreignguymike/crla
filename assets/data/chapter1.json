@@ -10,7 +10,7 @@
       "from": "Research Administration",
       "to": "Alex - Apparatus Operator",
       "date": "12 March 2054",
-      "message": "Welcome aboard, Alex. Your terminal access has been provisioned, and your personnel credentials have been registered with the research division.\n\nYou will be responsible for developing operational programs for our newly commissioned Lattice Manipulation Apparatus.\n\nYour initial diagnostic assignments are available in this terminal.",
+      "message": "Welcome aboard, Alex.\n\nYour terminal access has been provisioned, and your personnel credentials have been registered with the research division.\n\nYou will be responsible for developing operational programs for our newly commissioned Lattice Manipulation Apparatus.\n\nYour initial diagnostic assignments are available in this terminal.",
       "footer": "Internal distribution only"
     },
     {
@@ -96,7 +96,7 @@
         },
         {
           "speaker": "Sarah",
-          "text": "Well let me know if the crystal starts acting up."
+          "text": "Well let me know if the crystals start acting up."
         }
       ]
     },
@@ -110,20 +110,6 @@
       ]
     },
     {
-      "id": "crystaldiscovery",
-      "type": "NOTICE",
-      "title": "Crystal Discovery",
-      "requirements": [
-        { "type": "TRIAL_PASSED", "id": "tutorial2" }
-      ],
-      "subtitle": "ARCHIVED RESEARCH DOCUMENT",
-      "from": "Research Administration",
-      "to": "All Employees",
-      "date": "12 March 2054????",
-      "message": "something that can introduce charge induction and resonance",
-      "footer": "Internal distribution only"
-    },
-    {
       "id": "newsblackoutincreasing",
       "type": "NEWS",
       "title": "Blackouts Increasing",
@@ -131,6 +117,20 @@
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial2" }
       ]
+    },
+    {
+      "id": "crystaldiscovery",
+      "type": "NOTICE",
+      "title": "Crystal Behavior",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "tutorial2" }
+      ],
+      "subtitle": "PERSONNEL NOTICE",
+      "from": "Research Administration",
+      "to": "All Employees",
+      "date": "20 March 2054",
+      "message": "Hello everyone,\n\nI wanted to share a brief update on our ongoing work with the crystal material.\n\nAs you all know, the material was discovered several years ago and initial observations showed it to be a promising source of energy. Recently we've seen the crystal exhibiting unusual behavior with charge induction. We believe the next phase of research should focus on exposing the crystal to a wider range of field configurations.\n\nI'd like to thank everyone for their continued work. We'll share further updates as things develop.",
+      "footer": "Internal distribution only"
     },
     {
       "id": "tutorial3",
@@ -210,6 +210,47 @@
       ]
     },
     {
+      "id": "cor4",
+      "type": "CORRESPONDENCE",
+      "title": "Lab power",
+      "date": "24 March 2054",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "tutorial4" }
+      ],
+      "live": true,
+      "playerName": "Alex",
+      "messages": [
+        {
+          "speaker": "Alex",
+          "text": "I've been wondering, does the lab have its own power supply?"
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Backup generators. Why?"
+        },
+        {
+          "speaker": "Alex",
+          "text": "My apartment lost power again last night. Was curious how this place manages to stay running."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Research facilities get priority when it comes to power. We're pretty lucky here."
+        },
+        {
+          "speaker": "Marco",
+          "text": "Until the next fuel allocation review."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Don't listen to him. He's been saying that since I started here."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Guess I can charge my phone here."
+        }
+      ]
+    },
+    {
       "id": "hazardwarning",
       "type": "NOTICE",
       "title": "Containment Protocol",
@@ -219,8 +260,8 @@
       "subtitle": "ENGINEERING DIRECTIVE",
       "from": "Marco",
       "to": "All Employees",
-      "date": "12 March 2054????",
-      "message": "explain why red bad",
+      "date": "28 March 2054????",
+      "message": "Following the latest induction trials, we've identified a field condition that appears to disrupt the crystal's stability. The effects are still being investigated. Until we have a better understanding of their behavior, I strong advise against allowing the crystal to come into contact with them during testing.\n\n- LMA Engineering",
       "footer": "Internal distribution only"
     },
     {
@@ -229,7 +270,7 @@
       "title": "Hazards",
       "subtitle": "TRIAL 05",
       "requirements": [
-        { "type": "TRIAL_PASSED", "id": "tutorial4" }
+        { "type": "ENTRY_COMPLETED", "id": "hazardwarning" }
       ]
     },
     {
@@ -244,7 +285,7 @@
     {
       "id": "energyallocation",
       "type": "NEWS",
-      "title": "Revised Energy Allocation",
+      "title": "Revised Energy Restrictions",
       "date": "18 March 2054",
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial6" }

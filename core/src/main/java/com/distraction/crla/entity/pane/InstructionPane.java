@@ -177,7 +177,7 @@ public class InstructionPane extends Pane {
                 uiFont.setColor(Constants.ARM_COLORS[arm]);
                 uiFont.draw(sb, armNames[arm], ax + 30, ay + 6);
                 labelFont.setColor(Constants.UI5);
-                labelFont.draw(sb, (arm + 1) + " Cost / Op", ax + 30, ay - 16);
+                labelFont.draw(sb, (armCount - arm) + " Cost / Op", ax + 30, ay - 16);
                 sb.setColor(Constants.ARM_COLORS[arm]);
                 Utils.drawCentered(sb, armQueueBar, ax, ay - 12, 5, 30);
                 for (int col = 0; col < buttons[0].length; col++) {
