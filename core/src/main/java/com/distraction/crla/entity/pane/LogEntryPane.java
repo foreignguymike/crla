@@ -19,6 +19,8 @@ import java.util.Objects;
 
 public class LogEntryPane extends Pane {
 
+    private final String chapterTitle;
+    private final String chapterSubtitle;
     private final LogEntry[] entries;
     private final List<LogEntryButton> buttons;
     private final ProgressionManager manager;
@@ -37,14 +39,16 @@ public class LogEntryPane extends Pane {
     private final BitmapFont smallLabelFont;
     private final BitmapFont nameFont;
 
-    public LogEntryPane(Context context, OrthographicCamera cam, LogEntryCallback callback, float x, float y, int w, int h) {
+    public LogEntryPane(Context context, int chapter, OrthographicCamera cam, LogEntryCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
+        chapterTitle = context.getChapterTitle(chapter);
+        chapterSubtitle = "CHAPTER 0" + chapter;
         this.cam = cam;
         pixel = context.getPixel();
         headerFont = context.getHeaderFont();
         titleFont = context.getUiLargeValueFont();
         manager = context.getManager();
-        entries = context.getEntries();
+        entries = context.getEntries(chapter);
         buttons = new ArrayList<>();
         for (int i = 0; i < entries.length; i++) {
             LogEntry entry = entries[i];
@@ -142,9 +146,9 @@ public class LogEntryPane extends Pane {
 
         float top = y + h;
         headerFont.setColor(Constants.UI5);
-        headerFont.draw(sb, "CHAPTER 01", x + 20, top -= 20);
+        headerFont.draw(sb, chapterSubtitle, x + 20, top -= 20);
         titleFont.setColor(Constants.UI6);
-        titleFont.draw(sb, "Cold Start", x + 20, top -= 40);
+        titleFont.draw(sb, chapterTitle, x + 20, top -= 40);
         sb.setColor(Constants.UI4);
         sb.draw(pixel, x + 20, top -= 60, w - 60, 3);
         top += 20 + scrollbar.getScroll();

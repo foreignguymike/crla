@@ -33,7 +33,7 @@ public class TerminalScreen extends Screen {
     private LogEntryContentPane contentPane;
     private LogEntryContentPane newPane;
 
-    public TerminalScreen(Context context) {
+    public TerminalScreen(Context context, int chapter) {
         super(context);
 
         ignoreInput = true;
@@ -54,7 +54,7 @@ public class TerminalScreen extends Screen {
             (int) (Constants.HEIGHT * 0.7f) + 19
         );
 
-        logEntryPane = new LogEntryPane(context, uiCam, this::onEntrySelected, 288, 162, 400, 756);
+        logEntryPane = new LogEntryPane(context, chapter, uiCam, this::onEntrySelected, 288, 162, 400, 756);
         contentPane = null;
 
         panes = new ArrayList<>();

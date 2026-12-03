@@ -1,0 +1,17 @@
+{
+  "title": "RAMPING",
+  "entries": [
+    {
+      "id": "ch2",
+      "type": "NOTICE",
+      "title": "Welcome to the Project",
+      "requirements": [],
+      "subtitle": "PERSONNEL NOTICE",
+      "from": "Research Administration",
+      "to": "Alex - Apparatus Operator",
+      "date": "12 March 2054",
+      "message": "Welcome aboard, Alex. Your terminal access has been provisioned, and your personnel credentials have been registered with the research division.\n\nYou will be responsible for developing operational programs for our newly commissioned Lattice Manipulation Apparatus.\n\nYour initial diagnostic assignments are available in this terminal.",
+      "footer": "Internal distribution only"
+    }
+  ]
+}

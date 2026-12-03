@@ -118,7 +118,7 @@ public class TrialScreen extends Screen {
 
     private void onBack() {
         ignoreInput = true;
-        out.setCallback(() -> context.sm.replace(new TerminalScreen(context)));
+        out.setCallback(() -> context.sm.replace(new TerminalScreen(context, 1)));
         out.start();
     }
 

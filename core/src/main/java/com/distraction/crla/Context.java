@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Json;
 import com.distraction.crla.audio.AudioHandler;
+import com.distraction.crla.entry.Chapter;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
@@ -48,7 +49,7 @@ public class Context {
     private final BitmapFont uiValueFont;
     private final BitmapFont uiLargeValueFont;
 
-    private final LogEntry[] entries;
+    private final Chapter[] chapters;
     private final TrialData[] trialData;
     private final ProgressionManager manager;
 
@@ -95,7 +96,9 @@ public class Context {
         }
 
         Json json = new Json();
-        entries = json.fromJson(LogEntry[].class, Gdx.files.internal(ENTRIES));
+        chapters = new Chapter[2];
+        for (int i = 0; i < chapters.length; i++) chapters[i] = json.fromJson(Chapter.class, Gdx.files.internal("data/chapter" + (i + 1) + ".json"));
+//        entries = json.fromJson(LogEntry[].class, Gdx.files.internal(ENTRIES));
         trialData = json.fromJson(TrialData[].class, Gdx.files.internal(TRIALS));
 
         Map<String, TrialData> trialDataMap = new HashMap<>(trialData.length);
@@ -108,8 +111,7 @@ public class Context {
         audio = new AudioHandler();
 
         sb = new SpriteBatch();
-//        sm = new ScreenManager(new com.distraction.crla.screens.TrialScreen(this, trialData[1]));
-        sm = new ScreenManager(new TerminalScreen(this));
+        sm = new ScreenManager(new TerminalScreen(this, 1));
     }
 
     public TextureRegion getImage(String key) {
@@ -194,8 +196,12 @@ public class Context {
         throw new IllegalArgumentException("Trial not found: " + entry.id);
     }
 
-    public LogEntry[] getEntries() {
-        return entries;
+    public String getChapterTitle(int chapter) {
+        return chapters[chapter - 1].title;
+    }
+
+    public LogEntry[] getEntries(int chapter) {
+        return chapters[chapter - 1].entries;
     }
 
     public ProgressionManager getManager() {
