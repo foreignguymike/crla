@@ -1,5 +1,7 @@
 package com.distraction.crla.entry;
 
+import com.distraction.crla.entity.Instruction;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -32,6 +34,36 @@ public class ProgressionManager {
 
     public TrialResult getTrialResult(String id) {
         return trialResults.get(id);
+    }
+
+    public TrialProgram getProgram(String id, int slot) {
+        TrialResult result = trialResults.get(id);
+        return result == null ? null : result.programs[slot];
+    }
+
+    public void createProgram(String id, int slot) {
+        TrialResult result = trialResults.get(id);
+        if (result == null) {
+            result = new TrialResult();
+            trialResults.put(id, result);
+        }
+        if (result.programs[slot] == null) {
+            result.programs[slot] = new TrialProgram(slot);
+        }
+    }
+
+    public void saveProgram(String id, int slot, Instruction[][] queue, int cycles, int instructions, int cost) {
+        TrialResult result = getTrialResult(id);
+        if (result.programs[slot] == null) {
+            result.programs[slot] = new TrialProgram(slot);
+        }
+        result.programs[slot].update(queue, cycles, instructions, cost);
+    }
+
+    public void completeProgram(String id, int slot) {
+        TrialResult result = getTrialResult(id);
+        if (result.programs[slot] == null) return;
+        result.programs[slot].complete();
     }
 
     public boolean isCompleted(String id) {

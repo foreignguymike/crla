@@ -71,16 +71,19 @@ public class TerminalScreen extends Screen {
                 }
             }
         );
+
+        if (context.lastSelectedEntry != null) onEntrySelected(context.lastSelectedEntry);
     }
 
     private void onEntrySelected(LogEntry entry) {
         if (contentPane != null && Objects.equals(contentPane.entry.id, entry.id)) return;
         if (entry.type == EntryType.TRIAL) {
-            TrialData trialData = context.getTrialData(entry);
-            ignoreInput = true;
-            out.setCallback(() -> context.sm.replace(new TrialScreen(context, trialData)));
-            out.start();
-//            newPane = new TrialPane(context, manager, entry);
+            newPane = new TrialPane(context, manager, entry, (slot) -> {
+                TrialData trialData = context.getTrialData(entry);
+                ignoreInput = true;
+                out.setCallback(() -> context.sm.replace(new TrialScreen(context, trialData, slot)));
+                out.start();
+            });
         } else if (entry.type == EntryType.NOTICE) {
             newPane = new NoticePane(context, manager, entry);
         } else if (entry.type == EntryType.CORRESPONDENCE) {
@@ -90,6 +93,7 @@ public class TerminalScreen extends Screen {
             newPane = new NewsPane(context, manager, entry);
         }
         logEntryPane.setActiveEntry(entry.id);
+        context.lastSelectedEntry = entry;
     }
 
     private void addCorrespondence(LogEntry entry) {

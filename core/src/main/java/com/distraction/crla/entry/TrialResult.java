@@ -4,6 +4,9 @@ public class TrialResult {
     public int bestCycles = Integer.MAX_VALUE;
     public int bestInstructions = Integer.MAX_VALUE;
     public int bestCost = Integer.MAX_VALUE;
+    public boolean validated;
+
+    public TrialProgram[] programs = new TrialProgram[4];
 
     public void update(int cycles, int instructions, int cost) {
         bestCycles = Math.min(bestCycles, cycles);
@@ -21,12 +24,15 @@ public class TrialResult {
             && bestCost <= data.targetCost;
     }
 
-    @Override
-    public String toString() {
-        return "TrialResult{" +
-            "bestCycles=" + bestCycles +
-            ", bestInstructions=" + bestInstructions +
-            ", bestCost=" + bestCost +
-            '}';
+    public int getBestCycles() {
+        return bestCycles == Integer.MAX_VALUE ? 0 : bestCycles;
+    }
+
+    public int getBestInstructions() {
+        return bestInstructions == Integer.MAX_VALUE ? 0 : bestInstructions;
+    }
+
+    public int getBestCost() {
+        return bestCost == Integer.MAX_VALUE ? 0 : bestCost;
     }
 }

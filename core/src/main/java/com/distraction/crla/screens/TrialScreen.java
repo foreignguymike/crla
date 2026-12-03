@@ -46,8 +46,11 @@ public class TrialScreen extends Screen {
 
     private final TrialController controller;
 
-    public TrialScreen(Context context, TrialData trialData) {
+    private final int programSlot;
+
+    public TrialScreen(Context context, TrialData trialData, int programSlot) {
         super(context);
+        this.programSlot = programSlot;
 
         ignoreInput = true;
         in = new Transition(context, Transition.Type.FLASH_IN, 0.5f, () -> ignoreInput = false);
@@ -66,7 +69,7 @@ public class TrialScreen extends Screen {
         }
 
         lma = new LMA(context, arms, nodes, trialData);
-        controller = new TrialController(lma, trialData, context.getManager());
+        controller = new TrialController(lma, trialData, context.getManager(), programSlot);
 
         TrialHeaderPane trialHeaderPane = new TrialHeaderPane(context, trialData, (left) -> onBack(), -10, Constants.HEIGHT - 88, 2000, 100);
         LMAPane lmaPane = new LMAPane(context, controller, (left) -> resetCamera(), 18, 368, 1404, 604);

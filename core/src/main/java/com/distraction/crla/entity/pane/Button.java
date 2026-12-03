@@ -16,6 +16,8 @@ public class Button extends Entity {
         public static final ColorData TRIAL_NEGATIVE = new ColorData(Constants.TRIAL_DANGER_BORDER_COLORS, Constants.TRIAL_DANGER_FILL_COLORS);
         public static final ColorData LIGHT = new ColorData(Constants.LIGHT_BORDER_COLORS, Constants.LIGHT_FILL_COLORS);
         public static final ColorData LOG_ENTRY = new ColorData(Constants.ENTRY_BORDER_COLORS, Constants.ENTRY_FILL_COLORS);
+        public static final ColorData PROGRAM = new ColorData(Constants.PROGRAM_BORDER_COLORS, Constants.PROGRAM_FILL_COLORS);
+        public static final ColorData PROGRAM_NULL = new ColorData(Constants.PROGRAM_NULL_BORDER_COLORS, Constants.PROGRAM_NULL_FILL_COLORS);
 
         public Color[] borderColors;
         public Color[] fillColors;
@@ -111,7 +113,6 @@ public class Button extends Entity {
     }
 
     public void render(SpriteBatch sb) {
-        sb.setColor(Color.WHITE);
         patch.render(sb);
     }
 

@@ -52,6 +52,8 @@ public class Context {
     private final TrialData[] trialData;
     private final ProgressionManager manager;
 
+    public LogEntry lastSelectedEntry = null;
+
     public Context() {
         BitmapFontLoader.BitmapFontParameter params = new BitmapFontLoader.BitmapFontParameter();
         params.genMipMaps = true;

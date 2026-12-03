@@ -5,6 +5,7 @@ import com.distraction.crla.entity.LMA;
 import com.distraction.crla.entity.TrialOutcome;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
+import com.distraction.crla.entry.TrialProgram;
 
 import java.util.Arrays;
 
@@ -22,21 +23,37 @@ public class TrialController {
     private final TrialData trialData;
     private final ProgressionManager manager;
     private final Instruction[][] queue;
+    private final int programSlot;
 
     private Mode mode = Mode.SIMULATION;
 
-    public TrialController(LMA lma, TrialData trialData, ProgressionManager manager) {
+    public TrialController(LMA lma, TrialData trialData, ProgressionManager manager, int programSlot) {
         this.lma = lma;
         this.trialData = trialData;
         this.manager = manager;
-        queue = new Instruction[trialData.arms.length][LMA.MAX_CYCLES];
-        for (Instruction[] row : queue) Arrays.fill(row, Instruction.IDLE);
-        lma.calculate(queue);
+        this.programSlot = programSlot;
+        TrialProgram program = manager.getProgram(trialData.id, programSlot);
+        Instruction[][] queue = program == null ? null : program.queue;
+        if (queue == null) {
+            this.queue = new Instruction[trialData.arms.length][LMA.MAX_CYCLES];
+            for (Instruction[] row : this.queue) Arrays.fill(row, Instruction.IDLE);
+        } else {
+            this.queue = new Instruction[queue.length][];
+            for (int i = 0; i < queue.length; i++) this.queue[i] = Arrays.copyOf(queue[i], queue[i].length);
+        }
+        lma.calculate(this.queue);
     }
 
     public void reset() {
         mode = Mode.SIMULATION;
         lma.reset();
+    }
+
+    public void saveProgram() {
+        int cycles = getTrimmedLength();
+        int instructions = getInstructionCount();
+        int cost = getCost(cycles, instructions);
+        manager.saveProgram(trialData.id, programSlot, queue, cycles, instructions, cost);
     }
 
     public int getArmCount() {
@@ -164,6 +181,7 @@ public class TrialController {
             int instructions = getInstructionCount();
             int cost = getCost(cycles, instructions);
             manager.completeTrial(trialData.id, cycles, instructions, cost);
+            manager.completeProgram(trialData.id, programSlot);
         } else if (outcome == TrialOutcome.FAILURE) {
             mode = Mode.FAILURE;
             // animation failure here

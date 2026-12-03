@@ -78,6 +78,7 @@ public class InstructionPane extends Pane {
                         if (left) buttons[r][c].cycleInstruction();
                         else buttons[r][c].removeInstruction();
                         controller.setInstruction(r, c, buttons[r][c].getInstruction());
+                        controller.saveProgram();
                     },
                     x + 248 + col * CELL_WIDTH,
                     ys[0] - 5 - row * ARM_GAP - 8,
