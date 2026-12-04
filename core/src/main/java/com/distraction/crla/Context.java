@@ -56,7 +56,7 @@ public class Context {
     private final ProgressionManager manager;
 
     public int unlockedChapter = 1;
-    public int currentChapter;
+    public int activeChapter = 1;
     public LogEntry lastSelectedEntry = null;
 
     public Context() {
@@ -121,12 +121,12 @@ public class Context {
             initialize(item);
             trialDataMap.put(item.id, item);
         }
-        manager = new ProgressionManager(trialDataMap);
+        manager = new ProgressionManager(this, trialDataMap);
+        manager.load();
 
         audio = new AudioHandler();
 
         sb = new SpriteBatch();
-        currentChapter = 1;
         sm = new ScreenManager(new TerminalScreen(this));
     }
 

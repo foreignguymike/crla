@@ -11,6 +11,8 @@ import java.util.Arrays;
 
 public class TrialController {
 
+    private static final float SAVE_INTERVAL = 3;
+
     public enum Mode {
         SIMULATION,
         PREPARING,
@@ -24,6 +26,8 @@ public class TrialController {
     private final ProgressionManager manager;
     private final Instruction[][] queue;
     private final int programSlot;
+
+    private float saveTime = -1;
 
     private Mode mode = Mode.SIMULATION;
 
@@ -52,6 +56,11 @@ public class TrialController {
     public void saveProgram() {
         ProgramAnalysis analysis = calculateProgramAnalysis();
         manager.saveProgram(trialData.id, programSlot, queue,analysis.cycles, analysis.instructions, analysis.cost);
+        scheduleSave();
+    }
+
+    private void scheduleSave() {
+        saveTime = SAVE_INTERVAL;
     }
 
     public int getArmCount() {
@@ -171,6 +180,11 @@ public class TrialController {
         } else if (mode == Mode.EXECUTION) {
             if (playing && !lma.isPlaying()) onPlaybackFinished();
         }
+
+        saveTime -= dt;
+        if (saveTime < 0 && saveTime + dt > 0) {
+            manager.save();
+        }
     }
 
     private void onPlaybackFinished() {
@@ -182,6 +196,8 @@ public class TrialController {
             ProgramAnalysis analysis = calculateProgramAnalysis();
             manager.completeTrial(trialData.id, analysis.cycles, analysis.instructions, analysis.cost);
             manager.completeProgram(trialData.id, programSlot);
+            manager.save();
+            saveTime = -1;
         } else if (outcome == TrialOutcome.FAILURE) {
             mode = Mode.FAILURE;
             // animation failure here

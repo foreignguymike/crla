@@ -40,6 +40,10 @@ public class ChapterScreen extends Screen {
         in = new Transition(context, Transition.Type.FLASH_IN, 1f, () -> ignoreInput = false);
         in.start();
         out = new Transition(context, Transition.Type.FLASH_OUT, 1f);
+
+        context.activeChapter = chapter;
+        context.unlockedChapter = chapter;
+        context.getManager().save();
     }
 
     private String getRomanNumeral(int chapter) {
@@ -68,8 +72,6 @@ public class ChapterScreen extends Screen {
 
         if (t > 7 && !out.started()) {
             ignoreInput = true;
-            context.currentChapter = chapter;
-            context.unlockedChapter = chapter;
             out.setCallback(() -> context.sm.replace(new TerminalScreen(context, chapter)));
             out.start();
         }

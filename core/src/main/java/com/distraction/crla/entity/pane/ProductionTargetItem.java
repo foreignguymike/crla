@@ -85,6 +85,7 @@ public class ProductionTargetItem extends Entity {
     }
 
     public void onMouseMoved(float mx, float my) {
+        if (min == -1) return;
         this.mx = mx;
         this.my = my;
         if (my > y - h / 2f && my < y + h / 2f - 30 && mx > barsStart && mx < barsEnd) {

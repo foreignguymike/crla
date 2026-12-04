@@ -11,6 +11,8 @@ public class TrialProgram {
 
     public boolean validated;
 
+    public TrialProgram() {}
+
     public TrialProgram(int slot) {
         this.slot = slot;
         queue = null;

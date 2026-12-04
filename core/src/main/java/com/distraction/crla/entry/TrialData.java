@@ -20,18 +20,19 @@ public class TrialData {
     public int initialDeg;
     public ArmData[] arms;
     public NodeData[] nodes;
-
-    public Benchmarks benchmarks;
+    public Benchmarks benchmarks = new Benchmarks();
 
     public static class Benchmarks {
         public int searchedThrough;
         public boolean includeIdle;
-        public Histogram cycles, instructions, cost;
+        public Histogram cycles = new Histogram();
+        public Histogram instructions = new Histogram();
+        public Histogram cost = new Histogram();
     }
 
     public static class Histogram {
-        public int min;
-        public int[] counts;
+        public int min = -1;
+        public int[] counts = new int[0];
     }
 
     public static class ArmData {

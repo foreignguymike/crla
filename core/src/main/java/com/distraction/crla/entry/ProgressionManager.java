@@ -1,5 +1,9 @@
 package com.distraction.crla.entry;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
+import com.badlogic.gdx.utils.Json;
+import com.distraction.crla.Context;
 import com.distraction.crla.entity.Instruction;
 
 import java.util.HashMap;
@@ -9,23 +13,53 @@ import java.util.Map;
 import java.util.Set;
 
 public class ProgressionManager {
+
+    private final Preferences prefs = Gdx.app.getPreferences("critical_lattice");
+    private final Json json = new Json();
+
+    private final Context context;
     private final Map<String, TrialData> trialData;
 
     private final Set<String> completedEntries = new HashSet<>();
     private final Map<String, TrialResult> trialResults = new HashMap<>();
-    private final Set<String> productionCycles = new HashSet<>();
-    private final Set<String> productionInstructions = new HashSet<>();
-    private final Set<String> productionEfficiency = new HashSet<>();
-
     private final Map<String, CorrespondenceHistory> correspondenceHistories = new HashMap<>();
 
-    public ProgressionManager(Map<String, TrialData> trialData) {
+    public ProgressionManager(Context context, Map<String, TrialData> trialData) {
+        this.context = context;
         this.trialData = trialData;
     }
 
-    public void loadResults(Map<String, TrialResult> trialResults) {
-        this.trialResults.clear();
-        this.trialResults.putAll(trialResults);
+    public void clearSave() {
+        prefs.clear();
+        prefs.flush();
+    }
+
+    public void load() {
+        if (!prefs.contains("save")) return;
+        System.out.println(prefs.getString("save"));
+        SaveData data = json.fromJson(SaveData.class, prefs.getString("save"));
+        completedEntries.clear();
+        completedEntries.addAll(data.completedEntries);
+        trialResults.clear();
+        trialResults.putAll(data.trialResults);
+        correspondenceHistories.clear();
+        correspondenceHistories.putAll(data.correspondenceHistories);
+        context.unlockedChapter = data.unlockedChapter;
+        context.activeChapter = data.unlockedChapter;
+        System.out.println("loaded: " + context.unlockedChapter + "," + context.activeChapter);
+    }
+
+    public void save() {
+        long t = System.nanoTime();
+        SaveData data = new SaveData();
+        data.completedEntries.addAll(completedEntries);
+        data.trialResults.putAll(trialResults);
+        data.correspondenceHistories.putAll(correspondenceHistories);
+        data.unlockedChapter = context.unlockedChapter;
+        data.activeChapter = context.activeChapter;
+        prefs.putString("save", json.toJson(data));
+        prefs.flush();
+        System.out.println("saved: " + (System.nanoTime() - t));
     }
 
     public TrialData getTrialData(String id) {
@@ -67,7 +101,7 @@ public class ProgressionManager {
     }
 
     public boolean isCompleted(String id) {
-        return completedEntries.contains(id) || trialResults.containsKey(id);
+        return completedEntries.contains(id) || isTrialPassed(id, trialData.get(id));
     }
 
     public void completeEntry(String id) {
