@@ -10,12 +10,22 @@
     "minCharge": -3,
     "maxCharge": 3,
     "requiredResonance": 0,
-    "allowedInstructions": ["CW90", "CCW90"],
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
     "arms": [
-      { "type": "ARM300", "deg": 180 }
+      {
+        "type": "ARM300",
+        "deg": 180
+      }
     ],
     "nodes": [
-      { "type": "EXIT", "x": 300, "y": 0 }
+      {
+        "type": "EXIT",
+        "x": 300,
+        "y": 0
+      }
     ]
   },
   {
@@ -29,13 +39,26 @@
     "minCharge": -3,
     "maxCharge": 3,
     "requiredResonance": 0,
-    "allowedInstructions": ["CW90", "CCW90"],
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
     "arms": [
-      { "type": "ARM300", "deg": 180 },
-      { "type": "ARM200", "deg": 0 }
+      {
+        "type": "ARM300",
+        "deg": 180
+      },
+      {
+        "type": "ARM200",
+        "deg": 0
+      }
     ],
     "nodes": [
-      { "type": "EXIT", "x": 260, "y": -190 }
+      {
+        "type": "EXIT",
+        "x": 260,
+        "y": -190
+      }
     ]
   },
   {
@@ -49,14 +72,31 @@
     "minCharge": 1,
     "maxCharge": 3,
     "requiredResonance": 0,
-    "allowedInstructions": ["CW90", "CCW90"],
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
     "arms": [
-      { "type": "ARM300", "deg": 0 },
-      { "type": "ARM200", "deg": 0 }
+      {
+        "type": "ARM300",
+        "deg": 0
+      },
+      {
+        "type": "ARM200",
+        "deg": 0
+      }
     ],
     "nodes": [
-      { "type": "EXIT", "x": -260, "y": 190 },
-      { "type": "POSITIVE", "x": 260, "y": -190 }
+      {
+        "type": "EXIT",
+        "x": -260,
+        "y": 190
+      },
+      {
+        "type": "POSITIVE",
+        "x": 260,
+        "y": -190
+      }
     ]
   },
   {
@@ -70,15 +110,33 @@
     "minCharge": 0,
     "maxCharge": 0,
     "requiredResonance": 0,
-    "allowedInstructions": ["CW90", "CCW90"],
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
     "initialDeg": 135,
     "arms": [
-      { "type": "ARM300", "deg": 0 }
+      {
+        "type": "ARM300",
+        "deg": 0
+      }
     ],
     "nodes": [
-      { "type": "EXIT", "x": -300, "y": 0 },
-      { "type": "POSITIVE", "x": 0, "y": -300 },
-      { "type": "NEGATIVE", "x": 0, "y": 300 }
+      {
+        "type": "EXIT",
+        "x": -300,
+        "y": 0
+      },
+      {
+        "type": "POSITIVE",
+        "x": 0,
+        "y": -300
+      },
+      {
+        "type": "NEGATIVE",
+        "x": 0,
+        "y": 300
+      }
     ]
   },
   {
@@ -92,17 +150,42 @@
     "minCharge": -3,
     "maxCharge": 3,
     "requiredResonance": 0,
-    "allowedInstructions": ["CW90", "CCW90"],
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
     "initialDeg": 26,
     "arms": [
-      { "type": "ARM300", "deg": 0 },
-      { "type": "ARM200", "deg": 0 }
+      {
+        "type": "ARM300",
+        "deg": 0
+      },
+      {
+        "type": "ARM200",
+        "deg": 0
+      }
     ],
     "nodes": [
-      { "type": "EXIT", "x": -420, "y": 0 },
-      { "type": "DANGER", "x": 0, "y": -500 },
-      { "type": "DANGER", "x": 0, "y": -330 },
-      { "type": "DANGER", "x": 0, "y": 500 }
+      {
+        "type": "EXIT",
+        "x": -420,
+        "y": 0
+      },
+      {
+        "type": "DANGER",
+        "x": 0,
+        "y": -500
+      },
+      {
+        "type": "DANGER",
+        "x": 0,
+        "y": -330
+      },
+      {
+        "type": "DANGER",
+        "x": 0,
+        "y": 500
+      }
     ]
   },
   {
@@ -116,16 +199,37 @@
     "minCharge": -3,
     "maxCharge": 3,
     "requiredResonance": 2,
-    "allowedInstructions": ["CW90", "CCW90"],
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
     "initialDeg": 0,
     "arms": [
-      { "type": "ARM300", "deg": 0 },
-      { "type": "ARM200", "deg": 0 }
+      {
+        "type": "ARM300",
+        "deg": 0
+      },
+      {
+        "type": "ARM200",
+        "deg": 0
+      }
     ],
     "nodes": [
-      { "type": "EXIT", "x": 500, "y": 0 },
-      { "type": "RES1", "x": -350, "y": 150 },
-      { "type": "RES2", "x": 0, "y": -500 }
+      {
+        "type": "EXIT",
+        "x": 500,
+        "y": 0
+      },
+      {
+        "type": "RES1",
+        "x": -350,
+        "y": 150
+      },
+      {
+        "type": "RES2",
+        "x": 0,
+        "y": -500
+      }
     ]
   },
   {
@@ -139,20 +243,43 @@
     "minCharge": -3,
     "maxCharge": -1,
     "requiredResonance": 1,
-    "allowedInstructions": ["CW90", "CCW90"],
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
     "initialDeg": 90,
     "arms": [
-      { "type": "ARM300", "deg": 0 },
-      { "type": "ARM200", "deg": 90 },
-      { "type": "ARM200", "deg": -90 }
+      {
+        "type": "ARM300",
+        "deg": 0
+      },
+      {
+        "type": "ARM200",
+        "deg": 90
+      },
+      {
+        "type": "ARM200",
+        "deg": -90
+      }
     ],
     "nodes": [
-      { "type": "EXIT", "x": 420, "y": -300 },
-      { "type": "RES1", "x": 100, "y": 200 },
-      { "type": "NEGATIVE", "x": -500, "y": -200 }
+      {
+        "type": "EXIT",
+        "x": 420,
+        "y": -300
+      },
+      {
+        "type": "RES1",
+        "x": 100,
+        "y": 200
+      },
+      {
+        "type": "NEGATIVE",
+        "x": -500,
+        "y": -200
+      }
     ]
   },
-
   {
     "id": "ch2t1",
     "title": "Trial 01 // Parallel Actuation",
@@ -164,15 +291,72 @@
     "minCharge": 1,
     "maxCharge": 3,
     "requiredResonance": 0,
-    "allowedInstructions": ["CW90", "CCW90"],
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
     "initialDeg": 180,
     "arms": [
-      { "type": "ARM400", "deg": 0 },
-      { "type": "ARM200", "deg": 0 }
+      {
+        "type": "ARM400",
+        "deg": 0
+      },
+      {
+        "type": "ARM200",
+        "deg": 0
+      }
     ],
     "nodes": [
-      { "type": "EXIT", "x": -600, "y": 0 },
-      { "type": "POSITIVE", "x": 200, "y": -400 }
+      {
+        "type": "EXIT",
+        "x": -600,
+        "y": 0
+      },
+      {
+        "type": "POSITIVE",
+        "x": 200,
+        "y": -400
+      }
+    ]
+  },
+  {
+    "id": "ch2t2",
+    "title": "Trial 02 // Finding Efficiency",
+    "version": "V2",
+    "briefing": "",
+    "targetCycles": 5,
+    "targetInstructions": 7,
+    "targetCost": 22,
+    "minCharge": 2,
+    "maxCharge": 2,
+    "requiredResonance": 0,
+    "allowedInstructions": [
+      "IDLE",
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM300",
+        "deg": 0
+      },
+      {
+        "type": "ARM200",
+        "deg": 45
+      }
+    ],
+    "nodes": [
+      {
+        "type": "EXIT",
+        "x": -400,
+        "y": 0
+      },
+      {
+        "type": "POSITIVE",
+        "x": 0,
+        "y": -100
+      }
     ]
   }
 ]

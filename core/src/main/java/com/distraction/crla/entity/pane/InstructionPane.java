@@ -96,7 +96,9 @@ public class InstructionPane extends Pane {
         }
         cycleCounts = new String[buttons[0].length];
         for (int i = 0; i < cycleCounts.length; i++) {
-            cycleCounts[i] = String.format(Locale.ROOT, "%02d", i + 1);
+            int s = i + 1;
+            if (s == 10) cycleCounts[i] = "10";
+            else cycleCounts[i] = "0" + s;
         }
     }
 

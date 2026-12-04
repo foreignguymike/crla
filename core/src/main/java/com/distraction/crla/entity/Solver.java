@@ -160,11 +160,45 @@ public class Solver {
         overlaps[sample] = currentOverlap;
     }
 
+    // Debug search: use the exact gameplay sampling and collision code.
+    // This Solver instance is private to the analyzer, never the preview LMA.
+    void analyzeInitial() {
+        for (int i = 0; i < armCount; i++) {
+            startDegs[i] = arms.get(i).deg;
+            lengths[i] = arms.get(i).w;
+            deltaDegs[i] = 0;
+        }
+        seedAnalysis(0, 0, 0L);
+        calculateSample(0, 0f);
+    }
+
+    void analyzeCycle(int[] angles, int charge, int resonance, long overlap,
+                      Instruction[] instructions) {
+        seedAnalysis(charge, resonance, overlap);
+        for (int i = 0; i < armCount; i++) {
+            startDegs[i] = angles[i];
+            deltaDegs[i] = getDeltaDeg(instructions[i]);
+        }
+        for (int s = 1; s <= LMA.SAMPLES_PER_CYCLE; s++) {
+            calculateSample(s, 1f * s / LMA.SAMPLES_PER_CYCLE);
+            if (terminalSample != -1) break;
+        }
+    }
+
+    private void seedAnalysis(int charge, int resonance, long overlap) {
+        this.charge = charge;
+        this.resonance = resonance;
+        this.previousOverlap = overlap;
+        terminalSample = -1;
+        terminalNode = null;
+        outcome = TrialOutcome.NONE;
+    }
+
     private boolean meetsRequirements(int charge, int resonance) {
         return charge >= trialData.minCharge && charge <= trialData.maxCharge && resonance >= trialData.requiredResonance;
     }
 
-    private int getDeltaDeg(Instruction instruction) {
+    static int getDeltaDeg(Instruction instruction) {
         if (instruction == Instruction.CW90) return -90;
         if (instruction == Instruction.CCW90) return 90;
         return 0;

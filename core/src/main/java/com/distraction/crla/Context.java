@@ -33,7 +33,6 @@ public class Context {
     public static final String INTER_28 = "fonts/Inter28.fnt";
     public static final String INTER_38 = "fonts/Inter38.fnt";
 
-    public static final String ENTRIES = "data/entries.json";
     public static final String TRIALS = "data/trials.json";
 
     public final AssetManager assets;
@@ -112,7 +111,7 @@ public class Context {
         audio = new AudioHandler();
 
         sb = new SpriteBatch();
-        currentChapter = 2;
+        currentChapter = 1;
         sm = new ScreenManager(new TerminalScreen(this));
     }
 

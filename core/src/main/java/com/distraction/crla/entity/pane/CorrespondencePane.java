@@ -1,6 +1,5 @@
 package com.distraction.crla.entity.pane;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -51,7 +50,6 @@ public class CorrespondencePane extends LogEntryContentPane {
     private final BitmapFont titleFont;
     private final BitmapFont labelFont;
 
-    private final float archiveHeight;
     private final float windowHeight;
     private final TextureRegion pixel;
 
@@ -72,9 +70,8 @@ public class CorrespondencePane extends LogEntryContentPane {
         messages = parseMessages();
         dateString = entry.date + " - " + String.join(", ", names);
 
-        float sum = 0;
-        for (ArchiveMessage message : messages) sum += message.h + 36;
-        archiveHeight = sum;
+        float archiveHeight = 0;
+        for (ArchiveMessage message : messages) archiveHeight += message.h + 36;
         windowHeight = h - 190;
         pixel = context.getPixel();
         scrollbar = new Scrollbar(
