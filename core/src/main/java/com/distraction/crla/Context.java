@@ -196,6 +196,10 @@ public class Context {
         throw new IllegalArgumentException("Trial not found: " + entry.id);
     }
 
+    public Chapter getChapter(int chapter) {
+        return chapters[chapter - 1];
+    }
+
     public String getChapterTitle(int chapter) {
         return chapters[chapter - 1].title;
     }

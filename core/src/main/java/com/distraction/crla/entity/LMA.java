@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entry.TrialData;
 import com.distraction.crla.utils.Utils;
@@ -25,7 +26,9 @@ public class LMA extends Entity {
     public static final int MIN_CHARGE = -3;
     public static final int MAX_CHARGE = 3;
     public static final int CHARGE_COUNT = 1 + MAX_CHARGE - MIN_CHARGE;
-    public static final int MAX_RESONANCE = 3;
+
+    private static final float PATH_SPACING = 36f;
+    private static final float PATH_DOT_SIZE = 8f;
 
     private final TextureRegion root;
 
@@ -37,13 +40,14 @@ public class LMA extends Entity {
     private final Crystal crystal;
 
     public float t;
-    private int speed = 1;
+    private float speed = 2f;
     private boolean playing;
     public boolean resetting;
     private float resetTime;
 
     private final float[] resetStartRads;
     private final float[] resetDeltaRads;
+    private final TextureRegion dot;
 
     public LMA(Context context, List<Arm> arms, List<Node> nodes, TrialData trialData) {
         root = context.getImage("root");
@@ -56,6 +60,8 @@ public class LMA extends Entity {
 
         resetStartRads = new float[arms.size()];
         resetDeltaRads = new float[arms.size()];
+
+        dot = context.getImage("dot");
     }
 
     public boolean isPlaying() {
@@ -211,6 +217,7 @@ public class LMA extends Entity {
             MAX_SAMPLES - 1
         );
         renderNodes(sb, sample);
+        renderPath(sb, sample);
         if (resetting) renderReset(sb);
         else renderArms(sb);
     }
@@ -282,5 +289,35 @@ public class LMA extends Entity {
             alpha
         );
         crystal.render(sb, cx, cy, solver.charges[a], solver.resonances[a]);
+    }
+
+    private void renderPath(SpriteBatch sb, int sample) {
+        int jointCount = arms.size() + 1;
+
+        float px = solver.jx[jointCount - 1];
+        float py = solver.jy[jointCount - 1];
+
+        float remaining = PATH_SPACING;
+
+        sb.setColor(Constants.UI5);
+        for (int i = 1; i <= sample; i++) {
+            int index = i * jointCount + jointCount - 1;
+            float x = solver.jx[index];
+            float y = solver.jy[index];
+            float dx = x - px;
+            float dy = y - py;
+            float dist = (float) Math.sqrt(dx * dx + dy * dy);
+            while (dist >= remaining) {
+                float t = remaining / dist;
+                px += (x - px) * t;
+                py += (y - py) * t;
+                sb.draw(dot, px - PATH_DOT_SIZE / 2, py - PATH_DOT_SIZE / 2, PATH_DOT_SIZE, PATH_DOT_SIZE);
+                dist -= remaining;
+                remaining = PATH_SPACING;
+            }
+            remaining -= dist;
+            px = x;
+            py = y;
+        }
     }
 }

@@ -188,6 +188,7 @@ public class TrialPane extends LogEntryContentPane {
         sb.setColor(Constants.UI4);
         sb.draw(pixel, x + 30, top - 100, w - 60, 3);
 
+        smallLabelFont.setColor(Constants.UI5);
         smallLabelFont.draw(sb, "EXPERIMENT BRIEFING", x + 30, top - 126);
         labelFont.draw(sb, layout, x + 30, top - 160);
 
@@ -196,6 +197,7 @@ public class TrialPane extends LogEntryContentPane {
         lmaPatch.render(sb);
         renderLMAPreview(sb);
 
+        smallLabelFont.setColor(Constants.UI5);
         smallLabelFont.draw(sb, "PRODUCTION TARGETS", x + 30, top - 401);
 
         sb.setColor(Constants.UI4);
@@ -203,6 +205,7 @@ public class TrialPane extends LogEntryContentPane {
 
         for (ProductionTargetItem item : productionTargets) item.render(sb);
 
+        smallLabelFont.setColor(Constants.UI5);
         smallLabelFont.draw(sb, "OPERATIONAL PROGRAMS", x + 30, top - 552);
 
         for (TrialProgramItem item : programs) item.render(sb);

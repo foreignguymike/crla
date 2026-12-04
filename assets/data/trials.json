@@ -63,22 +63,22 @@
     "id": "tutorial4",
     "title": "Diagnostics-04 // Exact Charge",
     "version": "V1",
-    "briefing": "Apply negative charge to the crystal. You may use the same charging station multiple times.",
+    "briefing": "You need to neutralize the crystal's charge before extraction.\n\nUse the negative charge fields.",
     "targetCycles": 4,
     "targetInstructions": 4,
-    "targetCost": 14,
-    "minCharge": -2,
-    "maxCharge": -2,
+    "targetCost": 12,
+    "minCharge": 0,
+    "maxCharge": 0,
     "requiredResonance": 0,
     "allowedInstructions": ["CW90", "CCW90"],
-    "initialDeg": 0,
+    "initialDeg": 135,
     "arms": [
-      { "type": "ARM300", "deg": 180 },
-      { "type": "ARM200", "deg": 0 }
+      { "type": "ARM300", "deg": 0 }
     ],
     "nodes": [
-      { "type": "EXIT", "x": 500, "y": 0 },
-      { "type": "NEGATIVE", "x": 0, "y": -500 }
+      { "type": "EXIT", "x": -300, "y": 0 },
+      { "type": "POSITIVE", "x": 0, "y": -300 },
+      { "type": "NEGATIVE", "x": 0, "y": 300 }
     ]
   },
   {
@@ -126,6 +126,30 @@
       { "type": "EXIT", "x": 500, "y": 0 },
       { "type": "RES1", "x": -350, "y": 150 },
       { "type": "RES2", "x": 0, "y": -500 }
+    ]
+  },
+  {
+    "id": "tutorial7",
+    "title": "Diagnostics-07 // Final",
+    "version": "V1",
+    "briefing": "Stabilize the crystal into the required state before extraction. Use the results from the previous diagnostics to ensure operational efficiency.",
+    "targetCycles": 6,
+    "targetInstructions": 6,
+    "targetCost": 26,
+    "minCharge": -3,
+    "maxCharge": -1,
+    "requiredResonance": 1,
+    "allowedInstructions": ["CW90", "CCW90"],
+    "initialDeg": 90,
+    "arms": [
+      { "type": "ARM300", "deg": 0 },
+      { "type": "ARM200", "deg": 90 },
+      { "type": "ARM200", "deg": -90 }
+    ],
+    "nodes": [
+      { "type": "EXIT", "x": 420, "y": -300 },
+      { "type": "RES1", "x": 100, "y": 200 },
+      { "type": "NEGATIVE", "x": -500, "y": -200 }
     ]
   }
 ]

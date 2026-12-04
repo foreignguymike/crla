@@ -1,5 +1,7 @@
 package com.distraction.crla.utils;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
@@ -69,6 +71,14 @@ public class Utils {
     public static <T extends Enum<T>> T next(T current) {
         T[] values = current.getDeclaringClass().getEnumConstants();
         return values[(current.ordinal() + 1) % values.length];
+    }
+
+    public static void setColorAlpha(SpriteBatch sb, Color color, float alpha) {
+        sb.setColor(color.r, color.g, color.b, alpha);
+    }
+
+    public static void setColorAlpha(BitmapFont font, Color color, float alpha) {
+        font.setColor(color.r, color.g, color.b, alpha);
     }
 
 }

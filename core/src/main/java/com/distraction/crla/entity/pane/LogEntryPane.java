@@ -41,7 +41,7 @@ public class LogEntryPane extends Pane {
 
     public LogEntryPane(Context context, int chapter, OrthographicCamera cam, LogEntryCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
-        chapterTitle = context.getChapterTitle(chapter);
+        chapterTitle = context.getChapter(chapter).title;
         chapterSubtitle = "CHAPTER 0" + chapter;
         this.cam = cam;
         pixel = context.getPixel();

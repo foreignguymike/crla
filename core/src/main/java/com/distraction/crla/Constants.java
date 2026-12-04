@@ -135,6 +135,19 @@ public class Constants {
         Constants.UI3
     };
 
+    public static final Color[] CHAPTER_UNLOCK_BORDER_COLORS = new Color[]{
+        Constants.UI4,
+        Constants.UI5,
+        Constants.UI5,
+        Constants.UI5
+    };
+    public static final Color[] CHAPTER_UNLOCK_FILL_COLORS = new Color[]{
+        Constants.UI4,
+        Constants.UI5,
+        Constants.UI5,
+        Constants.UI5
+    };
+
     public static final Color[] CHARGE_COLORS = {
         Color.valueOf("C18AF5"), // -3
         Color.valueOf("A17BC5"), // -2

@@ -13,6 +13,7 @@ public class LogEntry {
     public String date;
     public String message;
     public String footer;
+    public int chapterUnlock;
 
     // correspondence
     public boolean live;

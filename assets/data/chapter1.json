@@ -1,5 +1,6 @@
 {
   "title": "Cold Start",
+  "date": "March 2054",
   "entries": [
     {
       "id": "intro",
@@ -10,7 +11,7 @@
       "from": "Research Administration",
       "to": "Alex - Apparatus Operator",
       "date": "12 March 2054",
-      "message": "Welcome aboard, Alex.\n\nYour terminal access has been provisioned, and your personnel credentials have been registered with the research division.\n\nYou will be responsible for developing operational programs for our newly commissioned Lattice Manipulation Apparatus.\n\nYour initial diagnostic assignments are available in this terminal.",
+      "message": "Welcome aboard, Alex.\n\nYour terminal account is now active, and your personnel credentials have been registered with the research division.\n\nYou have been assigned to develop and maintain operational programs for the newly commissioned Lattice Manipulation Apparatus.\n\nYour first diagnostic trials are ready. You may begin at any time.",
       "footer": "Internal distribution only"
     },
     {
@@ -30,7 +31,7 @@
         },
         {
           "speaker": "Alex",
-          "text": "Yeah, I just finished the onboarding documents."
+          "text": "Yeah, just finished the onboarding paperwork."
         },
         {
           "speaker": "Sarah",
@@ -78,7 +79,7 @@
     {
       "id": "cor2",
       "type": "CORRESPONDENCE",
-      "title": "Great Work!",
+      "title": "First Results",
       "date": "13 March 2054",
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial1" }
@@ -88,7 +89,7 @@
       "messages": [
         {
           "speaker": "Sarah",
-          "text": "I saw your first trial. You're a natural."
+          "text": "Saw the results of your first trial. Everything looks good."
         },
         {
           "speaker": "Alex",
@@ -96,7 +97,7 @@
         },
         {
           "speaker": "Sarah",
-          "text": "Well let me know if the crystals start acting up."
+          "text": "Give it some time. Crystals have a way of surprising people."
         }
       ]
     },
@@ -116,7 +117,8 @@
       "date": "18 March 2054",
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial2" }
-      ]
+      ],
+      "message": "placeholder article about rolling blackouts"
     },
     {
       "id": "crystaldiscovery",
@@ -126,10 +128,10 @@
         { "type": "TRIAL_PASSED", "id": "tutorial2" }
       ],
       "subtitle": "PERSONNEL NOTICE",
-      "from": "Research Administration",
-      "to": "All Employees",
+      "from": "Sarah",
+      "to": "All",
       "date": "20 March 2054",
-      "message": "Hello everyone,\n\nI wanted to share a brief update on our ongoing work with the crystal material.\n\nAs you all know, the material was discovered several years ago and initial observations showed it to be a promising source of energy. Recently we've seen the crystal exhibiting unusual behavior with charge induction. We believe the next phase of research should focus on exposing the crystal to a wider range of field configurations.\n\nI'd like to thank everyone for their continued work. We'll share further updates as things develop.",
+      "message": "We've observed some unexpected behavior during recent charge induction tests.\n\nThe crystal was initially studied as a potential energy source, but its response to electrical fields has proven more complex than our early results suggested. In some configurations, the material appears to retain a charge well beyond the expected discharge period.\n\nThe research team will expand its induction tests over the coming weeks to better understand this behavior.\n\nFurther instructions will be issued as new results become available.",
       "footer": "Internal distribution only"
     },
     {
@@ -144,11 +146,12 @@
     {
       "id": "cor3",
       "type": "CORRESPONDENCE",
-      "title": "Charge passed",
+      "title": "Induction Results",
       "date": "22 March 2054",
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial3" }
       ],
+      "live": true,
       "playerName": "Alex",
       "messages": [
         {
@@ -164,7 +167,7 @@
           "onTrue": [
             {
               "speaker": "Marco",
-              "text": "Your program meets production cost target as well. Good work. Let's keep things moving."
+              "text": "Your program meets the production cost target as well. Good work. Let's keep things moving."
             },
             {
               "speaker": "Alex",
@@ -173,10 +176,6 @@
             {
               "speaker": "Marco",
               "text": "You're getting the hang of it. Ready for the next trial?"
-            },
-            {
-              "speaker": "Sarah",
-              "text": "We have what we need for the next trial."
             }
           ],
           "onFalse": [
@@ -212,7 +211,7 @@
     {
       "id": "cor4",
       "type": "CORRESPONDENCE",
-      "title": "Lab power",
+      "title": "Lab Power",
       "date": "24 March 2054",
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial4" }
@@ -222,7 +221,7 @@
       "messages": [
         {
           "speaker": "Alex",
-          "text": "I've been wondering, does the lab have its own power supply?"
+          "text": "Random question. Does the lab have its own power supply?"
         },
         {
           "speaker": "Sarah",
@@ -230,11 +229,11 @@
         },
         {
           "speaker": "Alex",
-          "text": "My apartment lost power again last night. Was curious how this place manages to stay running."
+          "text": "My apartment lost power again last night. Was wondering how this place manages to stay running."
         },
         {
           "speaker": "Sarah",
-          "text": "Research facilities get priority when it comes to power. We're pretty lucky here."
+          "text": "Research facilities get priority. We're pretty lucky here."
         },
         {
           "speaker": "Marco",
@@ -255,13 +254,13 @@
       "type": "NOTICE",
       "title": "Containment Protocol",
       "requirements": [
-        { "type": "TRIAL_PASSED", "id": "tutorial4" }
+        { "type": "ENTRY_COMPLETED", "id": "cor4" }
       ],
       "subtitle": "ENGINEERING DIRECTIVE",
       "from": "Marco",
-      "to": "All Employees",
-      "date": "28 March 2054????",
-      "message": "Following the latest induction trials, we've identified a field condition that appears to disrupt the crystal's stability. The effects are still being investigated. Until we have a better understanding of their behavior, I strong advise against allowing the crystal to come into contact with them during testing.\n\n- LMA Engineering",
+      "to": "All",
+      "date": "28 March 2054",
+      "message": "Recent induction trials have identified a field configuration that destabilizes the crystal.\n\nThe exact cause is still under investigation. Until we better understand this interaction, do not allow the crystal to come into contact with these fields during testing.\n\nFurther trials will be conducted under controlled conditions.",
       "footer": "Internal distribution only"
     },
     {
@@ -283,13 +282,86 @@
       ]
     },
     {
-      "id": "energyallocation",
+      "id": "newsenergyallocation",
       "type": "NEWS",
       "title": "Revised Energy Restrictions",
-      "date": "18 March 2054",
+      "date": "4 April 2054",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "tutorial6" }
+      ],
+      "message": "placeholder article about government restricting energy consumption: public transportation, residential quotas"
+    },
+    {
+      "id": "tutorial7",
+      "type": "TRIAL",
+      "title": "Proof of Concept",
+      "subtitle": "TRIAL 07",
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial6" }
       ]
+    },
+    {
+      "id": "corch1final",
+      "type": "CORRESPONDENCE",
+      "title": "Stabilized",
+      "date": "14 April 2054",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "tutorial7" }
+      ],
+      "live": true,
+      "playerName": "Alex",
+      "messages": [
+        {
+          "speaker": "Sarah",
+          "text": "Marco, have you seen the readings?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "I'm looking at them now."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "It's stable!"
+        },
+        {
+          "speaker": "Alex",
+          "text": "Is that unusual?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "Alex, we've been trying to achieve this for two years."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Oh."
+        },
+        {
+          "speaker": "Marco",
+          "text": "We will need to reproduce the results independently."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Yes, but can we enjoy this for five minutes?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "...Five minutes."
+        }
+      ]
+    },
+    {
+      "id": "noticephase2",
+      "type": "NOTICE",
+      "title": "Phase 2 Authorization",
+      "requirements": [
+      ],
+      "subtitle": "PROJECT DIRECTIVE",
+      "from": "Research Administration",
+      "to": "All",
+      "date": "20 April 2054",
+      "message": "The LMA team has successfully demonstrated stable crystal behavior under controlled conditions.\n\nResearch Administration has approved the start of Phase 2 testing. The next stage will focus on maintaining stability across more complex field arrangements while working within reduced energy allocations. Operators should expect tighter limits on power consumption, program execution, and material usage.\n\nUpdated trial assignments will be issued shortly.",
+      "footer": "Internal distribution only",
+      "chapterUnlock": 2
     }
   ]
 }

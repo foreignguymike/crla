@@ -85,7 +85,7 @@ public class TerminalScreen extends Screen {
                 out.start();
             });
         } else if (entry.type == EntryType.NOTICE) {
-            newPane = new NoticePane(context, manager, entry);
+            newPane = new NoticePane(context, manager, entry, () -> onNewChapter(entry.chapterUnlock));
         } else if (entry.type == EntryType.CORRESPONDENCE) {
             addCorrespondence(entry);
             newPane = new CorrespondencePane(context, manager, entry, uiCam);
@@ -94,6 +94,14 @@ public class TerminalScreen extends Screen {
         }
         logEntryPane.setActiveEntry(entry.id);
         context.lastSelectedEntry = entry;
+    }
+
+    private void onNewChapter(int chapter) {
+        context.lastSelectedEntry = null;
+        ignoreInput = true;
+        out = new Transition(context, Transition.Type.FLASH_OUT, 1f);
+        out.setCallback(() -> context.sm.replace(new ChapterScreen(context, chapter)));
+        out.start();
     }
 
     private void addCorrespondence(LogEntry entry) {

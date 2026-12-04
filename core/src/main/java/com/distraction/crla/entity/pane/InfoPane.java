@@ -52,7 +52,7 @@ public class InfoPane extends Pane {
     }
 
     private String getResonanceText(int resonance) {
-        if (trialData.requiredResonance == 0) return "" + resonance;
+        if (trialData.requiredResonance == 0) return "-";
         else return "[RESONANCE]" + resonance + " / " + trialData.requiredResonance;
     }
 
@@ -126,18 +126,17 @@ public class InfoPane extends Pane {
 
     private void renderResonance(SpriteBatch sb, float by) {
         int resonance = controller.getResonance();
-        int required = trialData.requiredResonance;
+        int count = trialData.requiredResonance;
+        float barw = getBarWidth(Math.max(1, count));
 
-        int count = LMA.MAX_RESONANCE;
-        float barw = getBarWidth(count);
-
-        for (int i = 0; i < count; i++) {
-            sb.setColor(resonance > i ? Constants.RESONANCE : Constants.UI3);
-            sb.draw(pixel, getBarX(i, barw), by, barw, BAR_HEIGHT);
-        }
-
-        if (required > 0) {
-            renderRangeBand(sb, by, count, 0, required - 1, resonance >= required ? Constants.ACCEPT : Constants.UI5);
+        if (count == 0) {
+            sb.setColor(Constants.UI3);
+            sb.draw(pixel, getBarX(0, barw), by, barw, BAR_HEIGHT);
+        } else {
+            for (int i = 0; i < count; i++) {
+                sb.setColor(resonance > i ? Constants.RESONANCE : Constants.UI3);
+                sb.draw(pixel, getBarX(i, barw), by, barw, BAR_HEIGHT);
+            }
         }
     }
 

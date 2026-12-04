@@ -135,10 +135,10 @@ public class Transition {
                 }
             }
         } else if (type == Type.FLASH_IN) {
-            sb.setColor(1, 1, 1, 1f - (time / duration));
+            sb.setColor(color.r, color.g, color.b, 1f - (time / duration));
             sb.draw(pixel, 0, 0, Constants.WIDTH, Constants.HEIGHT);
         } else if (type == Type.FLASH_OUT) {
-            sb.setColor(1, 1, 1, time / duration);
+            sb.setColor(color.r, color.g, color.b, time / duration);
             sb.draw(pixel, 0, 0, Constants.WIDTH, Constants.HEIGHT);
         }
     }
