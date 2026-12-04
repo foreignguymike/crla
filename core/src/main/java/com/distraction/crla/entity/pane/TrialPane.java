@@ -63,10 +63,11 @@ public class TrialPane extends LogEntryContentPane {
         String[] titles = {"CYCLES", "INSTRUCTIONS", "COST"};
         int[] best = {cycles, instructions, cost};
         int[] targets = {data.targetCycles, data.targetInstructions, data.targetCost};
+        TrialData.Histogram[] histograms = {data.benchmarks.cycles, data.benchmarks.instructions, data.benchmarks.cost};
         int pw = (int) (w - 60 - 40) / 3;
         productionTargets = new ProductionTargetItem[3];
         for (int i = 0; i < productionTargets.length; i++) {
-            productionTargets[i] = new ProductionTargetItem(context, titles[i], best[i], targets[i], x + 30 + 20 * i + pw * i + pw / 2f, y + h - 466, pw + 4, 74);
+            productionTargets[i] = new ProductionTargetItem(context, titles[i], best[i], targets[i], histograms[i].min, histograms[i].counts, x + 30 + 20 * i + pw * i + pw / 2f, y + h - 466, pw + 4, 74);
         }
 
         layout = new GlyphLayout(labelFont, data.briefing, Constants.UI55, w / 2f - 80, Align.left, true);
@@ -167,6 +168,7 @@ public class TrialPane extends LogEntryContentPane {
     @Override
     public void onMouseMoved(float mx, float my) {
         for (TrialProgramItem item : programs) item.onMouseMoved(mx, my);
+        for (ProductionTargetItem item : productionTargets) item.onMouseMoved(mx, my);
     }
 
     @Override

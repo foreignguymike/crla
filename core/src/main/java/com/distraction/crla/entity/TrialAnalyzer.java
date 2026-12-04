@@ -21,10 +21,14 @@ public final class TrialAnalyzer {
 
     public static final class Row {
         public final BigInteger[] costs;
+        public final BigInteger[] instructionCounts;
         public BigInteger total = ZERO;
         public int minCost = -1, minInstructions = -1;
         private Path cheapest;
-        Row(int maxCost) { costs = new BigInteger[maxCost + 1]; }
+        Row(int maxCost, int maxInstructions) {
+            costs = new BigInteger[maxCost + 1];
+            instructionCounts = new BigInteger[maxInstructions + 1];
+        }
         public BigInteger atCost(int cost) {
             return cost < 0 || cost >= costs.length || costs[cost] == null ? ZERO : costs[cost];
         }
@@ -60,7 +64,7 @@ public final class TrialAnalyzer {
         final int[] delta;
         final int count, cost;
         Action(Instruction[] instructions) {
-            this.instructions = Arrays.copyOf(instructions, instructions.length);
+            this.instructions = instructions.clone();
             delta = new int[instructions.length];
             int n = 0, c = 2;
             for (int i = 0; i < instructions.length; i++) {
@@ -83,10 +87,14 @@ public final class TrialAnalyzer {
 
     private static final class Bucket {
         final BigInteger[] counts;
+        final BigInteger[] instructionCounts;
         int minCost = Integer.MAX_VALUE, minInstructions = Integer.MAX_VALUE;
         int maxCost;
         Path cheapest;
-        Bucket(int maxCost) { counts = new BigInteger[maxCost + 1]; }
+        Bucket(int maxCost, int maxInstructions) {
+            counts = new BigInteger[maxCost + 1];
+            instructionCounts = new BigInteger[maxInstructions + 1];
+        }
     }
 
     private final Solver solver;
@@ -110,14 +118,14 @@ public final class TrialAnalyzer {
         int maxActive = data.version.simul < 0 ? armCount : Math.min(armCount, data.version.simul);
         costPerCycleMax = 2 + maxActive * (2 * armCount - maxActive + 1) / 2;
         rows = new Row[this.depthLimit + 1];
-        for (int d = 0; d < rows.length; d++) rows[d] = new Row(d * costPerCycleMax);
+        for (int d = 0; d < rows.length; d++) rows[d] = new Row(d * costPerCycleMax, d * armCount);
         // The current game only supports +/-90 and IDLE. InstructionPane does not
         // currently consult allowedInstructions, so mirror its actual legal input.
         buildActions(new Instruction[armCount], 0, 0, maxActive, includeIdle);
         solver = new Solver(data, arms, nodes, crystalRadius);
         solver.analyzeInitial();
         if (solver.outcome == TrialOutcome.SUCCESS) {
-            rows[0].total = ONE; rows[0].costs[0] = ONE;
+            rows[0].total = ONE; rows[0].costs[0] = ONE; rows[0].instructionCounts[0] = ONE;
             rows[0].minCost = rows[0].minInstructions = 0;
             completedDepth = this.depthLimit; stop("Complete: exit reached at sample 0");
         } else if (solver.outcome == TrialOutcome.FAILURE) {
@@ -125,8 +133,8 @@ public final class TrialAnalyzer {
         } else {
             int[] angles = new int[armCount];
             for (int i = 0; i < armCount; i++) angles[i] = arms.get(i).deg;
-            Bucket start = new Bucket(0);
-            start.counts[0] = ONE; start.minCost = start.minInstructions = 0;
+            Bucket start = new Bucket(0, 0);
+            start.counts[0] = ONE; start.instructionCounts[0] = ONE; start.minCost = start.minInstructions = 0;
             frontier.put(new State(angles, solver.charges[0], solver.resonances[0], solver.overlaps[0]), start);
             iterator = frontier.entrySet().iterator();
         }
@@ -177,6 +185,7 @@ public final class TrialAnalyzer {
         int instructions = source.minInstructions + action.count;
         if (solver.outcome == TrialOutcome.SUCCESS) {
             Row row = rows[depth];
+            shiftInstructions(source.instructionCounts, row.instructionCounts, action.count);
             for (int c = source.minCost; c <= source.maxCost; c++) {
                 BigInteger count = source.counts[c];
                 if (count == null) continue;
@@ -189,22 +198,28 @@ public final class TrialAnalyzer {
             }
             if (row.minInstructions < 0 || instructions < row.minInstructions) row.minInstructions = instructions;
         } else if (depth < depthLimit) {
-            int[] angles = Arrays.copyOf(state.angles, state.angles.length);
+            int[] angles = state.angles.clone();
             // Keep unwrapped integer angles: identical to Solver's trig inputs,
             // including floating-point differences around grazing contacts.
             for (int i = 0; i < armCount; i++) angles[i] += action.delta[i];
             int end = LMA.SAMPLES_PER_CYCLE;
             State key = new State(angles, solver.charges[end], solver.resonances[end], solver.overlaps[end]);
             Bucket target = next.get(key);
-            if (target == null) { target = new Bucket(depth * costPerCycleMax); next.put(key, target); }
+            if (target == null) { target = new Bucket(depth * costPerCycleMax, depth * armCount); next.put(key, target); }
             for (int c = source.minCost; c <= source.maxCost; c++) {
                 BigInteger count = source.counts[c];
                 if (count != null) target.counts[c + action.cost] = add(target.counts[c + action.cost], count);
             }
+            shiftInstructions(source.instructionCounts, target.instructionCounts, action.count);
             target.maxCost = Math.max(target.maxCost, source.maxCost + action.cost);
             if (cost < target.minCost) { target.minCost = cost; target.cheapest = new Path(source.cheapest, action); }
             target.minInstructions = Math.min(target.minInstructions, instructions);
         }
+    }
+
+    private static void shiftInstructions(BigInteger[] source, BigInteger[] target, int shift) {
+        for (int i = 0; i < source.length; i++)
+            if (source[i] != null) target[i + shift] = add(target[i + shift], source[i]);
     }
 
     private static BigInteger add(BigInteger a, BigInteger b) { return a == null ? b : a.add(b); }

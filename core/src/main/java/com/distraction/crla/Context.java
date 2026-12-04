@@ -111,7 +111,7 @@ public class Context {
         audio = new AudioHandler();
 
         sb = new SpriteBatch();
-        currentChapter = 1;
+        currentChapter = 2;
         sm = new ScreenManager(new TerminalScreen(this));
     }
 

@@ -8,7 +8,8 @@ import com.badlogic.gdx.math.MathUtils;
 
 public class Utils {
 
-    private Utils() {}
+    private Utils() {
+    }
 
     public static void drawRotatedArm(SpriteBatch sb, TextureRegion image, float x, float y, float w, float h, float rad) {
         sb.draw(
@@ -79,6 +80,21 @@ public class Utils {
 
     public static void setColorAlpha(BitmapFont font, Color color, float alpha) {
         font.setColor(color.r, color.g, color.b, alpha);
+    }
+
+    public static String format(float value, int precision) {
+        long scale = 1L;
+        for (int i = 0; i < precision; i++) scale *= 10L;
+        long rounded = Math.round(Math.abs((double) value) * scale);
+        long whole = rounded / scale;
+        String sign = (value < 0 && rounded > 0) ? "-" : "";
+        if (precision == 0) return sign + whole;
+        long decimal = rounded % scale;
+        String decStr = Long.toString(decimal);
+        StringBuilder padded = new StringBuilder(precision);
+        for (int i = decStr.length(); i < precision; i++) padded.append('0');
+        padded.append(decStr);
+        return sign + whole + "." + padded;
     }
 
 }

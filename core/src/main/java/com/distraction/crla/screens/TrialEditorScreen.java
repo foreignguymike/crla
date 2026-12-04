@@ -121,14 +121,16 @@ public final class TrialEditorScreen extends Screen {
         }
         // Context already applied initialDeg to loaded trials. Export baked coordinates.
         d.initialDeg = 0;
+        TrialData.Benchmarks importedBenchmarks = d.benchmarks;
         data = d; selectedNode = -1; placeType = null; dragNode = false;
-        invalidate(); rebuild(true); fit();
+        invalidate(); data.benchmarks = importedBenchmarks; rebuild(true); fit();
     }
 
     private static boolean finite(float x) { return !Float.isNaN(x) && !Float.isInfinite(x) && Math.abs(x)<=100000f; }
     private void invalidate() {
         if (analyzer != null) analyzer.cancel();
         analyzer = null;
+        if (data != null) data.benchmarks = null;
     }
     private void changed(boolean clearQueue) { invalidate(); rebuild(clearQueue); message = "Draft changed. Calculate to refresh analysis."; }
     private void rebuild(boolean clearQueue) {
@@ -310,8 +312,53 @@ public final class TrialEditorScreen extends Screen {
     private void promptInt(String title,int value,int low,int high,TextAction action) {
         prompt(title,String.valueOf(value),s->{int v=Integer.parseInt(s.trim());if(v<low||v>high)throw new IllegalArgumentException("Expected "+low+" to "+high);action.apply(String.valueOf(v));});
     }
+    /** Export raw aggregated histograms from fully searched rows, with square-root display compression. */
+    private String exportJson() {
+        if (analyzer != null) data.benchmarks = buildBenchmarks();
+        return json.prettyPrint(data);
+    }
+
+    private TrialData.Benchmarks buildBenchmarks() {
+        int last = analyzer.getCompletedDepth(), first = -1;
+        for (int d = 0; d <= last; d++) {
+            if (analyzer.getRow(d).total.signum() > 0) { first = d; break; }
+        }
+        if (first < 0) return null;
+        double[] cycles = new double[last + 1];
+        double[] instructions = new double[last * arms.size() + 1];
+        double[] cost = new double[analyzer.getRow(last).costs.length];
+        for (int d = first; d <= last; d++) {
+            TrialAnalyzer.Row row = analyzer.getRow(d);
+            cycles[d] = row.total.doubleValue();
+            for (int i = 0; i < row.instructionCounts.length; i++)
+                if (row.instructionCounts[i] != null)
+                    instructions[i] += row.instructionCounts[i].doubleValue();
+            for (int i = 0; i < row.costs.length; i++)
+                cost[i] += row.atCost(i).doubleValue();
+        }
+        TrialData.Benchmarks b = new TrialData.Benchmarks();
+        b.searchedThrough = last; b.includeIdle = includeIdle;
+        b.cycles = benchmarkHistogram(cycles);
+        b.instructions = benchmarkHistogram(instructions);
+        b.cost = benchmarkHistogram(cost);
+        return b;
+    }
+
+    private TrialData.Histogram benchmarkHistogram(double[] weights) {
+        int first = 0, last = weights.length - 1;
+        while (first < last && weights[first] == 0) first++;
+        while (last > first && weights[last] == 0) last--;
+        double peak = 0;
+        for (double w : weights) peak = Math.max(peak, w);
+        TrialData.Histogram h = new TrialData.Histogram();
+        h.min = first; h.counts = new int[last - first + 1];
+        for (int i = first; i <= last; i++)
+            if (weights[i] > 0) h.counts[i - first] = Math.max(1, (int)Math.round(1000 * Math.sqrt(weights[i] / peak)));
+        return h;
+    }
+
     private void copyJson() {
-        try{Gdx.app.getClipboard().setContents(json.prettyPrint(data));message="Trial JSON copied. Paste object into trials.json.";}
+        try{Gdx.app.getClipboard().setContents(exportJson());message="Trial JSON copied. Paste object into trials.json.";}
         catch(Exception ex){message="Clipboard unavailable: "+ex.getMessage();}
     }
     private void pasteJson() {
@@ -323,7 +370,7 @@ public final class TrialEditorScreen extends Screen {
     }
     private void saveFile() {
         try{
-            String path=draftPath(data.id);Gdx.files.local(path).writeString(json.prettyPrint(data),false,"UTF-8");message="Saved local "+path;
+            String path=draftPath(data.id);Gdx.files.local(path).writeString(exportJson(),false,"UTF-8");message="Saved local "+path;
         }catch(Exception ex){message="File save failed: "+ex.getMessage()+"; use Copy JSON.";}
     }
 
@@ -510,6 +557,7 @@ public final class TrialEditorScreen extends Screen {
             text(small,"Share: "+(Math.round(pct*100)/100.0)+"%   |   Cheapest count: "+histogram.atCost(histogram.minCost),1248,270,Constants.UI55);
         }else text(small,histogram==null?"Select a fully searched depth.":totalCostHistogram?"No successful programs in completed depths.":"No successful programs at this depth.",1248,294,Constants.UI5);
         text(font,"Production targets",1248,231,Constants.UI6);
+        renderDifficulty(minC, minI);
         button(1248,176,196,38,"Cycles: "+data.targetCycles,()->promptInt("Target cycles",data.targetCycles,0,10,s->data.targetCycles=Integer.parseInt(s)));
         button(1452,176,216,38,"Instructions: "+data.targetInstructions,()->promptInt("Target instructions",data.targetInstructions,0,40,s->data.targetInstructions=Integer.parseInt(s)));
         button(1676,176,216,38,"Cost: "+data.targetCost,()->promptInt("Target cost",data.targetCost,0,120,s->data.targetCost=Integer.parseInt(s)));
@@ -597,4 +645,67 @@ public final class TrialEditorScreen extends Screen {
     }
     private static String shorten(String s,int max){if(s==null)return "";return s.length()<=max?s:s.substring(0,max-3)+"...";}
     private static String coord(float n){return String.valueOf(Math.round(n*10)/10f);}
+
+    /** Uses a fixed near-optimal window, independent of the displayed histogram. */
+    private void renderDifficulty(int minCycles, int minInstructions) {
+        int score = -1;
+        if (analyzer != null && minCycles >= 0) {
+            int last = Math.min(LMA.MAX_CYCLES, minCycles + 2);
+            if (analyzer.getCompletedDepth() >= last) {
+                double effective = 0;
+                BigInteger total = BigInteger.ZERO;
+                BigInteger qualifying = BigInteger.ZERO;
+                for (int d = minCycles; d <= last; d++) {
+                    TrialAnalyzer.Row row = analyzer.getRow(d);
+                    effective += row.total.doubleValue() * Math.pow(0.25, d - minCycles);
+                    total = total.add(row.total);
+                    qualifying = qualifying.add(row.atMost(data.targetCost));
+                }
+                if (total.signum() > 0) {
+                    double ratio = qualifying.doubleValue() / total.doubleValue();
+                    score = estimatedDifficulty(minCycles, minInstructions, effective, ratio);
+                }
+            }
+        }
+        String label = score < 0 ? "Difficulty: -- / 100" :
+            "Difficulty: " + score + " / 100";
+        Color color = score < 0 ? Constants.UI5 : score < 30 ? Constants.ACCEPT :
+            score < 70 ? Constants.RESONANCE : Constants.DANGER;
+        textRight(small, label, 1516, 231, 376, color);
+        rect(1660, 218, 232, 4, Constants.UI4);
+        if (score >= 0) rect(1660, 218, 232 * score / 100f, 4, color);
+        if (score < 0 && minCycles >= 0) {
+            textRight(context.getSmallLabelFont(), "Search through cycle " + Math.min(LMA.MAX_CYCLES, minCycles + 2), 1516, 251, 376, Constants.UI5);
+        }
+    }
+
+    private int estimatedDifficulty(
+        int minCycles,
+        int minInstructions,
+        double effectiveSolutions,
+        double costQualificationRatio
+    ) {
+        float depth = clamp((minCycles - 1) / 9f);
+        float complexity = clamp((minInstructions - 1) / 19f);
+
+        float scarcity = clamp((float) (
+            1 - Math.log10(Math.max(1, effectiveSolutions)) / 4
+        ));
+
+        float optimization = (float) Math.sqrt(
+            1 - clamp((float) costQualificationRatio)
+        );
+
+        float score =
+            depth        * 0.30f
+                + complexity   * 0.20f
+                + scarcity     * 0.35f
+                + optimization * 0.15f;
+
+        return 1 + Math.round(score * 99);
+    }
+
+    private float clamp(float v) {
+        return MathUtils.clamp(v, 0f, 1f);
+    }
 }

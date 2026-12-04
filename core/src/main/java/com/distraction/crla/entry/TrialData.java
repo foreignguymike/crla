@@ -21,6 +21,19 @@ public class TrialData {
     public ArmData[] arms;
     public NodeData[] nodes;
 
+    public Benchmarks benchmarks;
+
+    public static class Benchmarks {
+        public int searchedThrough;
+        public boolean includeIdle;
+        public Histogram cycles, instructions, cost;
+    }
+
+    public static class Histogram {
+        public int min;
+        public int[] counts;
+    }
+
     public static class ArmData {
         public ArmType type;
         public int deg;
