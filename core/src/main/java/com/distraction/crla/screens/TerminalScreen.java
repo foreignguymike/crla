@@ -33,6 +33,10 @@ public class TerminalScreen extends Screen {
     private LogEntryContentPane contentPane;
     private LogEntryContentPane newPane;
 
+    public TerminalScreen(Context context) {
+        this(context, context.currentChapter);
+    }
+
     public TerminalScreen(Context context, int chapter) {
         super(context);
 

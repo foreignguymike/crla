@@ -68,6 +68,7 @@ public class ChapterScreen extends Screen {
 
         if (t > 7 && !out.started()) {
             ignoreInput = true;
+            context.currentChapter = chapter;
             out.setCallback(() -> context.sm.replace(new TerminalScreen(context, chapter)));
             out.start();
         }

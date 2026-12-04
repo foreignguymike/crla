@@ -135,14 +135,16 @@ public class InstructionPane extends Pane {
     @Override
     public void update(float dt) {
         cursor = CURSOR_START + TOTAL_BAR_LENGTH * controller.getTime() / 10f;
-        for (int col = 0; col < buttons[0].length; col++) {
-            int instructionCount = 0;
-            for (int row = 0; row < armCount; row++) {
-                if (buttons[row][col].getInstruction() != Instruction.IDLE) instructionCount++;
-            }
-            for (int row = 0; row < armCount; row++) {
-                InstructionButton b = buttons[row][col];
-                b.setLocked(instructionCount == maxSimultaneous && b.getInstruction() == Instruction.IDLE);
+        if (maxSimultaneous != -1) {
+            for (int col = 0; col < buttons[0].length; col++) {
+                int instructionCount = 0;
+                for (int row = 0; row < armCount; row++) {
+                    if (buttons[row][col].getInstruction() != Instruction.IDLE) instructionCount++;
+                }
+                for (int row = 0; row < armCount; row++) {
+                    InstructionButton b = buttons[row][col];
+                    b.setLocked(instructionCount == maxSimultaneous && b.getInstruction() == Instruction.IDLE);
+                }
             }
         }
     }

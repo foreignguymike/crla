@@ -50,7 +50,7 @@ public class Constants {
     };
     public static final Color[] DEFAULT_FILL_COLORS = new Color[]{
         Constants.UI1,
-        Constants.UI4,
+        Constants.UI3,
         Constants.UI4,
         Constants.UI1
     };

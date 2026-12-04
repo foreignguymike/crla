@@ -1,10 +1,10 @@
 package com.distraction.crla.entity.pane;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
+import com.distraction.crla.entity.LMA;
 import com.distraction.crla.entity.NinePatch;
 import com.distraction.crla.utils.MouseCallback;
 
@@ -12,12 +12,14 @@ public class LMAPane extends Pane {
 
     private final BitmapFont headerFont;
     private final TextButton resetButton;
+    private final TextButton pathButton;
 
-    public LMAPane(Context context, MouseCallback callback, float x, float y, int w, int h) {
+    public LMAPane(Context context, LMA lma, MouseCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
         headerFont = context.getHeaderFont();
         patch.setFill(context.getImage("lmagradient"));
         resetButton = new TextButton(context, callback, Button.ColorData.DEFAULT, context.getLabelFont(), Constants.UI5, "Reset Camera", x + w - 100, y + 44, 152, 42);
+        pathButton = new TextButton(context, (left) -> lma.togglePath(), Button.ColorData.DEFAULT, context.getLabelFont(), Constants.UI5, "Toggle Path", x + 100, y + 44, 152, 42);
     }
 
     @Override
@@ -28,11 +30,12 @@ public class LMAPane extends Pane {
     @Override
     public void onMouseMoved(float mx, float my) {
         resetButton.onMouseMoved(mx, my);
+        pathButton.onMouseMoved(mx, my);
     }
 
     @Override
     public boolean onMousePressed(boolean pressed) {
-        return resetButton.onMousePressed(pressed);
+        return resetButton.onMousePressed(pressed) || pathButton.onMousePressed(pressed);
     }
 
     @Override
@@ -41,5 +44,6 @@ public class LMAPane extends Pane {
         headerFont.setColor(Constants.UI5);
         headerFont.draw(sb, "LMA-01 | CONTAINMENT FIELD", x + 24, y + h - 19);
         resetButton.render(sb);
+        pathButton.render(sb);
     }
 }

@@ -53,6 +53,7 @@ public class Context {
     private final TrialData[] trialData;
     private final ProgressionManager manager;
 
+    public int currentChapter;
     public LogEntry lastSelectedEntry = null;
 
     public Context() {
@@ -111,7 +112,8 @@ public class Context {
         audio = new AudioHandler();
 
         sb = new SpriteBatch();
-        sm = new ScreenManager(new TerminalScreen(this, 1));
+        currentChapter = 2;
+        sm = new ScreenManager(new TerminalScreen(this));
     }
 
     public TextureRegion getImage(String key) {

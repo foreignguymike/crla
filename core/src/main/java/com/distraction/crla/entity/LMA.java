@@ -40,7 +40,7 @@ public class LMA extends Entity {
     private final Crystal crystal;
 
     public float t;
-    private float speed = 2f;
+    private int speed = 1;
     private boolean playing;
     public boolean resetting;
     private float resetTime;
@@ -48,6 +48,8 @@ public class LMA extends Entity {
     private final float[] resetStartRads;
     private final float[] resetDeltaRads;
     private final TextureRegion dot;
+
+    private boolean renderPath = true;
 
     public LMA(Context context, List<Arm> arms, List<Node> nodes, TrialData trialData) {
         root = context.getImage("root");
@@ -136,6 +138,10 @@ public class LMA extends Entity {
         solver.calculate(queue);
     }
 
+    public void togglePath() {
+        renderPath = !renderPath;
+    }
+
     public void togglePlay() {
         playing = !playing;
         if (playing) t = 0;
@@ -201,7 +207,7 @@ public class LMA extends Entity {
         }
 
         if (playing) {
-            t += dt * speed;
+            t += dt * 1.5f * speed;
             float end = getEndTime();
             if (t >= end) {
                 t = end;
@@ -217,7 +223,7 @@ public class LMA extends Entity {
             MAX_SAMPLES - 1
         );
         renderNodes(sb, sample);
-        renderPath(sb, sample);
+        if (renderPath) renderPath(sb, sample);
         if (resetting) renderReset(sb);
         else renderArms(sb);
     }

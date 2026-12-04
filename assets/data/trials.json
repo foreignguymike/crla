@@ -151,5 +151,28 @@
       { "type": "RES1", "x": 100, "y": 200 },
       { "type": "NEGATIVE", "x": -500, "y": -200 }
     ]
+  },
+
+  {
+    "id": "ch2t1",
+    "title": "Trial 01 // Parallel Actuation",
+    "version": "V2",
+    "briefing": "With the upgraded LMA, you can now implement parallel instructions.\n\nUse this trial analyze how the new LMA can save on cost.",
+    "targetCycles": 2,
+    "targetInstructions": 4,
+    "targetCost": 10,
+    "minCharge": 1,
+    "maxCharge": 3,
+    "requiredResonance": 0,
+    "allowedInstructions": ["CW90", "CCW90"],
+    "initialDeg": 180,
+    "arms": [
+      { "type": "ARM400", "deg": 0 },
+      { "type": "ARM200", "deg": 0 }
+    ],
+    "nodes": [
+      { "type": "EXIT", "x": -600, "y": 0 },
+      { "type": "POSITIVE", "x": 200, "y": -400 }
+    ]
   }
 ]

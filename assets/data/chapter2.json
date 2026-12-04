@@ -3,16 +3,66 @@
   "date": "June 2054",
   "entries": [
     {
-      "id": "ch2",
+      "id": "ch2ori",
       "type": "NOTICE",
-      "title": "Placeholder",
+      "title": "Phase 02 Orientation",
       "requirements": [],
       "subtitle": "PERSONNEL NOTICE",
       "from": "Research Administration",
-      "to": "Alex - Apparatus Operator",
-      "date": "12 March 2054",
-      "message": "Welcome aboard, Alex. Your terminal access has been provisioned, and your personnel credentials have been registered with the research division.\n\nYou will be responsible for developing operational programs for our newly commissioned Lattice Manipulation Apparatus.\n\nYour initial diagnostic assignments are available in this terminal.",
+      "to": "All",
+      "date": "25 June 2054",
+      "message": "For the next phase, we have installed a new version of the Lattice Manipulation Apparatus. This should allow us to create more efficient programs for crystal processing.\n\nOperators should familiarize themselves with the upgraded capabilities of the LMA.",
       "footer": "Internal distribution only"
+    },
+    {
+      "id": "ch2corupgrade",
+      "type": "CORRESPONDENCE",
+      "title": "Apparatus Upgrade",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2ori" }
+      ],
+      "live": true,
+      "playerName": "Alex",
+      "date": "25 June 2054",
+      "messages": [
+        {
+          "speaker": "Sarah",
+          "text": "Looks like you have a shiny new toy to play with."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Just saw it. Definitely want to give it a try."
+        },
+        {
+          "speaker": "Marco",
+          "text": "Among other improvements, the new controller supports simultaneous actuation."
+        },
+        {
+          "speaker": "Alex",
+          "text": "So I can operate multiple arms in the same cycle?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "Correct. It should substantially reduce production costs."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "You'll want to pay close attention though. We've never dealt with these trajectories before."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Sounds like I've got some experimenting to do."
+        }
+      ]
+    },
+    {
+      "id": "ch2t1",
+      "type": "TRIAL",
+      "title": "Parallel Actuation",
+      "subtitle": "TRIAL 01",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corupgrade" }
+      ]
     }
   ]
 }
