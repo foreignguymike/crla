@@ -1,0 +1,178 @@
+[
+  {
+    "id": "ch2parallel",
+    "title": "Trial 01 // Parallel Actuation",
+    "version": "V2",
+    "briefing": "With the upgraded LMA, you can now implement parallel instructions.\n\nUse this trial analyze how the new LMA can save on cost.",
+    "targetCycles": 2,
+    "targetInstructions": 4,
+    "targetCost": 10,
+    "minCharge": 1,
+    "maxCharge": 3,
+    "requiredResonance": 0,
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM400",
+        "deg": 180
+      },
+      {
+        "type": "ARM200",
+        "deg": 0
+      }
+    ],
+    "nodes": [
+      {
+        "type": "EXIT",
+        "x": 600,
+        "y": 0
+      },
+      {
+        "type": "POSITIVE",
+        "x": -200,
+        "y": 400
+      }
+    ],
+    "benchmarks": {
+      "searchedThrough": 5,
+      "includeIdle": false,
+      "cycles": {
+        "min": 2,
+        "counts": [ 41, 92, 362, 1000 ]
+      },
+      "instructions": {
+        "min": 4,
+        "counts": [ 165, 0, 702, 0, 1000 ]
+      },
+      "cost": {
+        "min": 10,
+        "counts": [ 49, 0, 110, 0, 120, 0, 219, 0, 498, 0, 533, 0, 1000 ]
+      }
+    }
+  },
+  {
+    "id": "ch2loopy",
+    "title": "Trial 02 // Continuous Loop",
+    "version": "V2",
+    "briefing": "Use multiple simultaneous instructions to create new trajectories.",
+    "targetCycles": 5,
+    "targetInstructions": 8,
+    "targetCost": 21,
+    "minCharge": 2,
+    "maxCharge": 2,
+    "requiredResonance": 0,
+    "allowedInstructions": [
+      "IDLE",
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM300",
+        "deg": 0
+      },
+      {
+        "type": "ARM200",
+        "deg": 45
+      }
+    ],
+    "nodes": [
+      {
+        "type": "EXIT",
+        "x": -400,
+        "y": 0
+      },
+      {
+        "type": "POSITIVE",
+        "x": 0,
+        "y": -100
+      }
+    ],
+    "benchmarks": {
+      "searchedThrough": 7,
+      "includeIdle": false,
+      "cycles": {
+        "min": 4,
+        "counts": [ 15, 86, 304, 1000 ]
+      },
+      "instructions": {
+        "min": 7,
+        "counts": [ 116, 203, 565, 724, 1000, 794, 577, 246 ]
+      },
+      "cost": {
+        "min": 18,
+        "counts": [ 34, 47, 67, 106, 111, 171, 212, 347, 411, 598, 643, 842, 886, 1000, 817, 779, 533, 332 ]
+      }
+    }
+  },
+  {
+    "id": "ch2respath",
+    "title": "Trial 01 // Level 3 Resonance",
+    "version": "V2",
+    "briefing": "Stabilize the crystal with level 3 resonance before extraction.",
+    "targetCycles": 6,
+    "targetInstructions": 8,
+    "targetCost": 26,
+    "minCharge": -3,
+    "maxCharge": 3,
+    "requiredResonance": 3,
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM300",
+        "deg": 180
+      },
+      {
+        "type": "ARM200",
+        "deg": 45
+      }
+    ],
+    "nodes": [
+      {
+        "type": "EXIT",
+        "x": 400,
+        "y": 0
+      },
+      {
+        "type": "RES1",
+        "x": -350,
+        "y": 200
+      },
+      {
+        "type": "RES2",
+        "x": 0,
+        "y": 300
+      },
+      {
+        "type": "RES3",
+        "x": 0,
+        "y": -350
+      }
+    ],
+    "benchmarks": {
+      "searchedThrough": 8,
+      "includeIdle": false,
+      "cycles": {
+        "min": 5,
+        "counts": [ 15, 73, 284, 1000 ]
+      },
+      "instructions": {
+        "min": 8,
+        "counts": [ 49, 63, 396, 492, 1000, 897, 776, 409 ]
+      },
+      "cost": {
+        "min": 22,
+        "counts": [ 23, 23, 40, 56, 76, 83, 176, 232, 330, 397, 543, 684, 938, 1000, 940, 824, 650, 371 ]
+      }
+    }
+  }
+]

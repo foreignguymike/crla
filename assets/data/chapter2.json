@@ -72,6 +72,15 @@
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "ch2corupgrade" }
       ]
+    },
+    {
+      "id": "ch2respath",
+      "type": "TRIAL",
+      "title": "Triple Resonance",
+      "subtitle": "TRIAL 03",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corupgrade" }
+      ]
     }
   ]
 }

@@ -19,7 +19,10 @@ import com.distraction.crla.entry.TrialData;
 import com.distraction.crla.screens.ScreenManager;
 import com.distraction.crla.screens.TerminalScreen;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -33,7 +36,7 @@ public class Context {
     public static final String INTER_28 = "fonts/Inter28.fnt";
     public static final String INTER_38 = "fonts/Inter38.fnt";
 
-    public static final String TRIALS = "data/trials.json";
+    public static final int NUM_CHAPTERS = 2;
 
     public final AssetManager assets;
     public final AudioHandler audio;
@@ -52,6 +55,7 @@ public class Context {
     private final TrialData[] trialData;
     private final ProgressionManager manager;
 
+    public int unlockedChapter = 1;
     public int currentChapter;
     public LogEntry lastSelectedEntry = null;
 
@@ -96,10 +100,21 @@ public class Context {
         }
 
         Json json = new Json();
-        chapters = new Chapter[2];
+
+        chapters = new Chapter[NUM_CHAPTERS];
         for (int i = 0; i < chapters.length; i++) chapters[i] = json.fromJson(Chapter.class, Gdx.files.internal("data/chapter" + (i + 1) + ".json"));
-//        entries = json.fromJson(LogEntry[].class, Gdx.files.internal(ENTRIES));
-        trialData = json.fromJson(TrialData[].class, Gdx.files.internal(TRIALS));
+
+        List<TrialData> trialDataList = new ArrayList<>();
+        for (int i = 0; i < NUM_CHAPTERS; i++) {
+            TrialData[] chapter = json.fromJson(
+                TrialData[].class,
+                Gdx.files.internal("data/trials" + (i + 1) + ".json")
+            );
+            if (chapter != null) {
+                Collections.addAll(trialDataList, chapter);
+            }
+        }
+        trialData = trialDataList.toArray(new TrialData[0]);
 
         Map<String, TrialData> trialDataMap = new HashMap<>(trialData.length);
         for (TrialData item : trialData) {
@@ -111,7 +126,7 @@ public class Context {
         audio = new AudioHandler();
 
         sb = new SpriteBatch();
-        currentChapter = 2;
+        currentChapter = 1;
         sm = new ScreenManager(new TerminalScreen(this));
     }
 

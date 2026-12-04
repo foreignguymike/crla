@@ -69,6 +69,7 @@ public class ChapterScreen extends Screen {
         if (t > 7 && !out.started()) {
             ignoreInput = true;
             context.currentChapter = chapter;
+            context.unlockedChapter = chapter;
             out.setCallback(() -> context.sm.replace(new TerminalScreen(context, chapter)));
             out.start();
         }
@@ -99,7 +100,7 @@ public class ChapterScreen extends Screen {
 
         p = progress(t, 4f, 6f);
         Utils.setColorAlpha(headerFont, Constants.UI5, p);
-        headerFont.draw(sb, date, 0, y - 50, w, Align.center, false);
+        headerFont.draw(sb, date, 0, y - 55, w, Align.center, false);
 
         sb.setColor(Color.WHITE);
         in.render(sb);
