@@ -20,6 +20,7 @@ public class Button extends Entity {
         public static final ColorData PROGRAM_NULL = new ColorData(Constants.PROGRAM_NULL_BORDER_COLORS, Constants.PROGRAM_NULL_FILL_COLORS);
         public static final ColorData CHAPTER_UNLOCK = new ColorData(Constants.CHAPTER_UNLOCK_BORDER_COLORS, Constants.CHAPTER_UNLOCK_FILL_COLORS);
         public static final ColorData CHAPTER = new ColorData(Constants.CHAPTER_BORDER_COLORS, Constants.CHAPTER_FILL_COLORS);
+        public static final ColorData CHAPTER_CARD = new ColorData(Constants.CHAPTER_CARD_BORDER_COLORS, Constants.CHAPTER_CARD_FILL_COLORS);
 
         public Color[] borderColors;
         public Color[] fillColors;

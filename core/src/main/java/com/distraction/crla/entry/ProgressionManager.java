@@ -104,6 +104,7 @@ public class ProgressionManager {
 
     public void completeEntry(String id) {
         completedEntries.add(id);
+        save();
     }
 
     public void completeTrial(String id, int cycles, int instructions, int cost) {

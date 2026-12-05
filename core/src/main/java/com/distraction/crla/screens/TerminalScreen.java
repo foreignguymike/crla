@@ -30,7 +30,8 @@ public class TerminalScreen extends Screen {
 
     private final NinePatch patch;
     private final List<Pane> panes;
-    private final LogEntryPane logEntryPane;
+    private LogEntryPane logEntryPane;
+    private LogEntryPane newLogEntryPane;
     private LogEntryContentPane contentPane;
     private LogEntryContentPane newPane;
 
@@ -81,7 +82,14 @@ public class TerminalScreen extends Screen {
     }
 
     private void onChapter() {
-        newPane = new ChapterPane(context, () -> {});
+        newPane = new ChapterPane(
+            context,
+            (chapter) -> {
+                if (context.activeChapter == chapter) return;
+                context.activeChapter = chapter;
+                newLogEntryPane = new LogEntryPane(context, chapter, this::onChapter, uiCam, this::onEntrySelected, 288, 162, 400, 756);
+            }
+        );
         logEntryPane.setActiveEntry(null);
         context.lastSelectedEntry = null;
     }
@@ -108,6 +116,7 @@ public class TerminalScreen extends Screen {
     }
 
     private void onNewChapter(int chapter) {
+        if (context.unlockedChapter >= chapter) return;
         context.lastSelectedEntry = null;
         ignoreInput = true;
         out = new Transition(context, Transition.Type.FLASH_OUT, 1f);
@@ -144,6 +153,12 @@ public class TerminalScreen extends Screen {
         in.update(dt);
         out.update(dt);
 
+        if (newLogEntryPane != null) {
+            panes.remove(logEntryPane);
+            logEntryPane = newLogEntryPane;
+            panes.add(logEntryPane);
+            newLogEntryPane = null;
+        }
         if (newPane != null) {
             panes.remove(contentPane);
             contentPane = newPane;

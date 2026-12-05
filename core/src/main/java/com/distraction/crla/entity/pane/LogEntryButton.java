@@ -74,7 +74,10 @@ public class LogEntryButton extends Button {
                 icon = circleCheck;
                 color = Constants.ACCEPT;
             }
-            else {
+            else if (entry.type == EntryType.TRIAL) {
+                icon = circleCheck;
+                color = Constants.UI5;
+            } else {
                 icon = check;
                 color = Constants.UI5;
             }

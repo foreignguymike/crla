@@ -13,11 +13,13 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Json;
 import com.distraction.crla.audio.AudioHandler;
 import com.distraction.crla.entry.Chapter;
+import com.distraction.crla.entry.EntryType;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
 import com.distraction.crla.screens.ScreenManager;
 import com.distraction.crla.screens.TerminalScreen;
+import com.distraction.crla.utils.ChapterResult;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -219,6 +221,21 @@ public class Context {
 
     public LogEntry[] getEntries(int chapter) {
         return chapters[chapter - 1].entries;
+    }
+
+    public ChapterResult getChapterResult(int chapter) {
+        int numTrials = 0;
+        int numCompleted = 0;
+        int numCertified = 0;
+        LogEntry[] entries = getEntries(chapter);
+        for (LogEntry entry : entries) {
+            if (entry.type == EntryType.TRIAL) {
+                numTrials++;
+                if (manager.isCompleted(entry.id)) numCompleted++;
+                if (manager.isCertified(entry.id)) numCertified++;
+            }
+        }
+        return new ChapterResult(numTrials, numCompleted, numCertified);
     }
 
     public ProgressionManager getManager() {

@@ -20,16 +20,13 @@ import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
 import com.distraction.crla.entry.TrialResult;
+import com.distraction.crla.utils.IntCallback;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class TrialPane extends LogEntryContentPane {
-
-    public interface TrialCallback {
-        void callback(int programSlot);
-    }
 
     private final TextureRegion pixel;
     private final BitmapFont smallLabelFont;
@@ -47,7 +44,7 @@ public class TrialPane extends LogEntryContentPane {
     private final OrthographicCamera previewCam;
     private final Matrix4 previousProjection = new Matrix4();
 
-    public TrialPane(Context context, ProgressionManager manager, LogEntry entry, TrialCallback callback) {
+    public TrialPane(Context context, ProgressionManager manager, LogEntry entry, IntCallback callback) {
         super(context, manager, entry);
 
         pixel = context.getPixel();

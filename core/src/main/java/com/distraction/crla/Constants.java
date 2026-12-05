@@ -142,7 +142,7 @@ public class Constants {
     public static final Color[] CHAPTER_UNLOCK_BORDER_COLORS = new Color[]{
         Constants.UI4,
         Constants.UI5,
-        Constants.UI5,
+        Constants.UI6,
         Constants.UI5
     };
     public static final Color[] CHAPTER_UNLOCK_FILL_COLORS = new Color[]{
@@ -165,6 +165,18 @@ public class Constants {
         Constants.UI4
     };
 
+    public static final Color[] CHAPTER_CARD_BORDER_COLORS = new Color[]{
+        Constants.UI4,
+        Constants.UI5,
+        Constants.UI5,
+        Constants.UI5
+    };
+    public static final Color[] CHAPTER_CARD_FILL_COLORS = new Color[]{
+        Constants.UI3,
+        Constants.UI4,
+        Constants.UI4,
+        Constants.UI4
+    };
 
     public static final Color[] CHARGE_COLORS = {
         Color.valueOf("C18AF5"), // -3

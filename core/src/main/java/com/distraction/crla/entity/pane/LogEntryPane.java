@@ -14,6 +14,7 @@ import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.utils.LogEntryCallback;
 import com.distraction.crla.utils.SimpleCallback;
+import com.distraction.crla.utils.Utils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,7 +77,7 @@ public class LogEntryPane extends Pane {
             );
         }
 
-        windowHeight = h - 105;
+        windowHeight = h - (context.unlockedChapter > 1 ? 135 : 105);
         float entryHeights = buttons.size() * 70 + 30;
         scrollbar = new Scrollbar(
             pixel,
@@ -105,13 +106,13 @@ public class LogEntryPane extends Pane {
         for (int i = 0; i < buttons.size(); i++) {
             boolean active = Objects.equals(entries[i].id, id);
             buttons.get(i).setActive(active);
-            if (active) scrollToEntry(i);
+            if (id != null && active) scrollToEntry(i);
         }
     }
 
     private void scrollToEntry(int index) {
         float scroll = scrollbar.getScroll();
-        float center = y + h - 170 - index * 70 + scroll;
+        float center = y + h - (context.unlockedChapter > 1 ? 200 : 170) - index * 70 + scroll;
         float bottom = center - 31;
         float top = center + 31;
         float windowBottom = window.y;
@@ -159,7 +160,7 @@ public class LogEntryPane extends Pane {
         chapterButton.render(sb);
         if (chapterButton.enabled) {
             sb.setColor(Constants.UI6);
-            sb.draw(caret, x + w - 80, chapterButton.y - 10, 20, 20);
+            Utils.drawCentered(sb, caret, x + w - 70, chapterButton.y, 20, 20);
         }
         headerFont.setColor(Constants.UI5);
         headerFont.draw(sb, chapterSubtitle, x + (context.unlockedChapter > 1 ? 40 : 20), top -= context.unlockedChapter > 1 ? 35 : 20);
