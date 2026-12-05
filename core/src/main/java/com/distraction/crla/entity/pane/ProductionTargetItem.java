@@ -1,5 +1,6 @@
 package com.distraction.crla.entity.pane;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -52,7 +53,7 @@ public class ProductionTargetItem extends Entity {
         patch.renderBorder = false;
         smallLabelFont = context.getSmallLabelFont();
         valueFont = context.getUiValueFont();
-        layout = new GlyphLayout(valueFont, "" + best, (best > 0 && best <= target) ? Constants.ACCEPT : Constants.UI5, 100, Align.left, false);
+        layout = new GlyphLayout(valueFont, "" + best, (best > 0 && best <= target) ? Constants.ACCEPT : Constants.DANGER70, 100, Align.left, false);
         pixel = context.getPixel();
         this.x = x;
         this.y = y;
@@ -108,10 +109,19 @@ public class ProductionTargetItem extends Entity {
         }
     }
 
+    private Color getColorMarker(int index) {
+        if (best == min + index) {
+            if (best <= target) return Constants.ACCEPT;
+            else return Constants.DANGER70;
+        } else {
+            return index == hoveredIndex ? Constants.UI6 : Constants.UI5;
+        }
+    }
+
     private void renderHistogram(SpriteBatch sb) {
         for (int i = 0; i < histogram.length; i++) {
             if (histogram[i] == 0) continue;
-            sb.setColor(best == min + i ? Constants.ACCEPT : i == hoveredIndex ? Constants.UI6 : Constants.UI5);
+            sb.setColor(getColorMarker(i));
             float barHeight = Math.max(1f, h * 0.5f * histogram[i] / 1000f);
             sb.draw(pixel, barsStart + i * barWidth + BAR_GAP, y - 30, barWidth - BAR_GAP, barHeight);
 
@@ -121,7 +131,7 @@ public class ProductionTargetItem extends Entity {
                 sb.draw(pixel, x1, y - 36, 4, 4);
             }
             if (best == min + i) {
-                sb.setColor(Constants.ACCEPT);
+                sb.setColor(getColorMarker(i));
                 sb.draw(pixel, x1, y - 36, 4, 4);
             }
         }

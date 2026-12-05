@@ -1,9 +1,9 @@
 [
   {
     "id": "ch2parallel",
-    "title": "Trial 01 // Parallel Actuation",
+    "title": "Parallel Actuation",
     "version": "V2",
-    "briefing": "With the upgraded LMA, you can now implement parallel instructions.\n\nUse this trial analyze how the new LMA can save on cost.",
+    "briefing": "With the upgraded LMA, you can now implement parallel instructions.\n\nUse this trial to test more efficient programs.",
     "targetCycles": 2,
     "targetInstructions": 4,
     "targetCost": 10,
@@ -56,9 +56,9 @@
   },
   {
     "id": "ch2loopy",
-    "title": "Trial 02 // Continuous Loop",
+    "title": "Continuous Loop",
     "version": "V2",
-    "briefing": "Use multiple simultaneous instructions to create new trajectories.",
+    "briefing": "Explore the use of new trajectories.",
     "targetCycles": 5,
     "targetInstructions": 8,
     "targetCost": 21,
@@ -112,11 +112,11 @@
   },
   {
     "id": "ch2respath",
-    "title": "Trial 01 // Level 3 Resonance",
+    "title": "Level 3 Resonance",
     "version": "V2",
-    "briefing": "Stabilize the crystal with level 3 resonance before extraction.",
+    "briefing": "Stabilize the crystal with [RESONANCE]level 3 resonance[] before extraction.",
     "targetCycles": 6,
-    "targetInstructions": 8,
+    "targetInstructions": 9,
     "targetCost": 26,
     "minCharge": -3,
     "maxCharge": 3,
@@ -172,6 +172,138 @@
       "cost": {
         "min": 22,
         "counts": [ 23, 23, 40, 56, 76, 83, 176, 232, 330, 397, 543, 684, 938, 1000, 940, 824, 650, 371 ]
+      }
+    }
+  },
+  {
+    "id": "ch2wideswing",
+    "title": "The Wide Swing",
+    "version": "V2",
+    "briefing": "Watch out for the hazards.\n\nComplete the trial with a [NEGATIVE]negative[] charge.",
+    "targetCycles": 5,
+    "targetInstructions": 7,
+    "targetCost": 19,
+    "minCharge": -3,
+    "maxCharge": -1,
+    "requiredResonance": 0,
+    "allowedInstructions": [
+      "IDLE",
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM200",
+        "deg": 0
+      },
+      {
+        "type": "ARM400",
+        "deg": 405
+      }
+    ],
+    "nodes": [
+      {
+        "type": "EXIT",
+        "x": 0,
+        "y": -300
+      },
+      {
+        "type": "DANGER",
+        "x": -150,
+        "y": -300
+      },
+      {
+        "type": "DANGER",
+        "x": 150,
+        "y": -300
+      },
+      {
+        "type": "NEGATIVE",
+        "x": 0,
+        "y": 150
+      }
+    ],
+    "benchmarks": {
+      "searchedThrough": 7,
+      "includeIdle": false,
+      "cycles": {
+        "min": 4,
+        "counts": [ 33, 98, 346, 1000 ]
+      },
+      "instructions": {
+        "min": 6,
+        "counts": [ 129, 293, 615, 913, 1000, 781 ]
+      },
+      "cost": {
+        "min": 16,
+        "counts": [ 54, 0, 94, 133, 77, 211, 261, 172, 462, 557, 442, 763, 1000, 809 ]
+      }
+    }
+  },
+  {
+    "id": "ch2interference",
+    "title": "Induction Interference",
+    "version": "V2",
+    "briefing": "Requires a [POSITIVE]+2 charge[].",
+    "targetCycles": 5,
+    "targetInstructions": 5,
+    "targetCost": 17,
+    "minCharge": 2,
+    "maxCharge": 2,
+    "requiredResonance": 0,
+    "allowedInstructions": [
+      "IDLE",
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM300",
+        "deg": 0
+      },
+      {
+        "type": "ARM200",
+        "deg": 360
+      }
+    ],
+    "nodes": [
+      {
+        "type": "EXIT",
+        "x": -250,
+        "y": 300
+      },
+      {
+        "type": "POSITIVE",
+        "x": 250,
+        "y": 300
+      },
+      {
+        "type": "NEGATIVE",
+        "x": 0,
+        "y": 250
+      },
+      {
+        "type": "NEGATIVE",
+        "x": 0,
+        "y": 450
+      }
+    ],
+    "benchmarks": {
+      "searchedThrough": 7,
+      "includeIdle": false,
+      "cycles": {
+        "min": 4,
+        "counts": [ 43, 108, 328, 1000 ]
+      },
+      "instructions": {
+        "min": 5,
+        "counts": [ 54, 141, 274, 665, 650, 1000, 557, 506, 138, 116 ]
+      },
+      "cost": {
+        "min": 15,
+        "counts": [ 21, 0, 67, 0, 102, 0, 133, 0, 287, 0, 503, 52, 693, 124, 1000, 104, 769, 141, 498, 104, 121 ]
       }
     }
   }

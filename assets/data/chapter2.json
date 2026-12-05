@@ -59,27 +59,86 @@
       "id": "ch2parallel",
       "type": "TRIAL",
       "title": "Parallel Actuation",
-      "subtitle": "TRIAL 01",
+      "subtitle": "TRIAL",
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "ch2corupgrade" }
+      ]
+    },
+    {
+      "id": "ch2corbenchmarks",
+      "type": "CORRESPONDENCE",
+      "title": "Interface Upgrade",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "ch2parallel" }
+      ],
+      "live": true,
+      "playerName": "Alex",
+      "date": "25 June 2054",
+      "messages": [
+        {
+          "speaker": "Marco",
+          "text": "I've added computational benchmarks to the trial interface."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What are those?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "Statistical distributions of viable programs generated through simulations."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Basically, you can see how efficient your programs are compared to what the LMA is theoretically capable of."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Then couldn't you just give me the best program?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "Simulations are not a substitute for experimental validation."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "No breaks for you."
+        }
       ]
     },
     {
       "id": "ch2loopy",
       "type": "TRIAL",
       "title": "Finding Efficiency",
-      "subtitle": "TRIAL 02",
+      "subtitle": "TRIAL",
       "requirements": [
-        { "type": "ENTRY_COMPLETED", "id": "ch2corupgrade" }
+        { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
       ]
     },
     {
       "id": "ch2respath",
       "type": "TRIAL",
       "title": "Triple Resonance",
-      "subtitle": "TRIAL 03",
+      "subtitle": "TRIAL",
       "requirements": [
-        { "type": "ENTRY_COMPLETED", "id": "ch2corupgrade" }
+        { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
+      ]
+    },
+    {
+      "id": "ch2wideswing",
+      "type": "TRIAL",
+      "title": "Wide Swing",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
+      ]
+    },
+    {
+      "id": "ch2interference",
+      "type": "TRIAL",
+      "title": "Interference",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
       ]
     }
   ]

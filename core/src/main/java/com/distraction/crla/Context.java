@@ -86,6 +86,7 @@ public class Context {
 
         smallLabelFont = assets.get(INTER_14, BitmapFont.class);
         labelFont = assets.get(INTER_18, BitmapFont.class);
+        labelFont.getData().markupEnabled = true;
         uiFont = assets.get(INTER_22, BitmapFont.class);
         BitmapFont.BitmapFontData data = new BitmapFont.BitmapFontData(Gdx.files.internal(INTER_22), uiFont.getData().flipped);
         headerFont = new BitmapFont(data, uiFont.getRegion(), uiFont.usesIntegerPositions());

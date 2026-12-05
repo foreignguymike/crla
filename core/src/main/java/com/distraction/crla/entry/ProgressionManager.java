@@ -46,7 +46,6 @@ public class ProgressionManager {
         correspondenceHistories.putAll(data.correspondenceHistories);
         context.unlockedChapter = data.unlockedChapter;
         context.activeChapter = data.unlockedChapter;
-        System.out.println("loaded: " + context.unlockedChapter + "," + context.activeChapter);
     }
 
     public void save() {
@@ -59,7 +58,6 @@ public class ProgressionManager {
         data.activeChapter = context.activeChapter;
         prefs.putString("save", json.toJson(data));
         prefs.flush();
-        System.out.println("saved: " + (System.nanoTime() - t));
     }
 
     public TrialData getTrialData(String id) {
