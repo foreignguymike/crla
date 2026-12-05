@@ -27,11 +27,11 @@
       "messages": [
         {
           "speaker": "Sarah",
-          "text": "Looks like you have a shiny new toy to play with."
+          "text": "Looks like new LMA just finished getting set up."
         },
         {
           "speaker": "Alex",
-          "text": "Just saw it. Definitely want to give it a try."
+          "text": "Saw it. Definitely want to give it a try."
         },
         {
           "speaker": "Marco",
@@ -51,7 +51,7 @@
         },
         {
           "speaker": "Alex",
-          "text": "Sounds like I've got some experimenting to do."
+          "text": "I've got some experimenting to do."
         }
       ]
     },
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "id": "ch2loopy",
+      "id": "ch2loop",
       "type": "TRIAL",
       "title": "Finding Efficiency",
       "subtitle": "TRIAL",
@@ -135,10 +135,78 @@
     {
       "id": "ch2interference",
       "type": "TRIAL",
-      "title": "Interference",
+      "title": "Induction Interference",
       "subtitle": "TRIAL",
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
+      ]
+    },
+    {
+      "id": "ch2precisionthreading",
+      "type": "TRIAL",
+      "title": "Precision Threading",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
+      ]
+    },
+    {
+      "id": "ch2cortrains",
+      "type": "CORRESPONDENCE",
+      "title": "Late",
+      "requirements": [
+        {
+          "type": "AT_LEAST",
+          "count": 2,
+          "requirements": [
+            { "type": "TRIAL_PASSED", "id": "ch2loop" },
+            { "type": "TRIAL_PASSED", "id": "ch2respath" },
+            { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
+            { "type": "TRIAL_PASSED", "id": "ch2interference" },
+            { "type": "TRIAL_PASSED", "id": "ch2precisionthreading" }
+          ]
+        }
+      ],
+      "live": true,
+      "playerName": "Alex",
+      "date": "8 July 2054",
+      "messages": [
+        {
+          "speaker": "Alex",
+          "text": "Sorry I'm late. Another train service got cut this morning."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "The east line?"
+        },
+        {
+          "speaker": "Alex",
+          "text": "Yeah. They are only running during peak hours now."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "The same happened near my mom's place last month. She's been complaining about it nonstop."
+        },
+        {
+          "speaker": "Marco",
+          "text": "You can adjust your work hours if necessary."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Really?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "Better to spend your time here than at a train station."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Look at you being accommodating."
+        },
+        {
+          "speaker": "Marco",
+          "text": "Efficient."
+        }
       ]
     }
   ]

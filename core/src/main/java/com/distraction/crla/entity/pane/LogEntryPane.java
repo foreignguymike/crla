@@ -6,12 +6,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.utils.ScissorStack;
+import com.badlogic.gdx.utils.Align;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entity.NinePatch;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.utils.LogEntryCallback;
+import com.distraction.crla.utils.SimpleCallback;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +21,9 @@ import java.util.Objects;
 
 public class LogEntryPane extends Pane {
 
-    private final String chapterTitle;
+    private final Context context;
+
+    private final TextButton chapterButton;
     private final String chapterSubtitle;
     private final LogEntry[] entries;
     private final List<LogEntryButton> buttons;
@@ -27,7 +31,6 @@ public class LogEntryPane extends Pane {
 
     private final TextureRegion pixel;
     private final BitmapFont headerFont;
-    private final BitmapFont titleFont;
 
     private final Scrollbar scrollbar;
     private final float windowHeight;
@@ -39,14 +42,20 @@ public class LogEntryPane extends Pane {
     private final BitmapFont smallLabelFont;
     private final BitmapFont nameFont;
 
-    public LogEntryPane(Context context, int chapter, OrthographicCamera cam, LogEntryCallback callback, float x, float y, int w, int h) {
+    private final TextureRegion caret;
+
+    public LogEntryPane(Context context, int chapter, SimpleCallback chapterCallback, OrthographicCamera cam, LogEntryCallback callback, float x, float y, int w, int h) {
         super(context, x, y, w, h);
-        chapterTitle = context.getChapter(chapter).title;
+        this.context = context;
+        chapterButton = new TextButton(context, (left) -> chapterCallback.callback(), Button.ColorData.CHAPTER, context.getUiLargeValueFont(), Constants.UI6, context.getChapter(chapter).title, x + w / 2f - (context.unlockedChapter > 1 ? 10 : 30), y + h - (context.unlockedChapter > 1 ? 70 : 60), w - 60, 110);
+        chapterButton.align = Align.left;
+        chapterButton.yoffset = -15;
+        chapterButton.enabled = context.unlockedChapter > 1;
+        caret = context.getImage("caret");
         chapterSubtitle = "CHAPTER 0" + chapter;
         this.cam = cam;
         pixel = context.getPixel();
         headerFont = context.getHeaderFont();
-        titleFont = context.getUiLargeValueFont();
         manager = context.getManager();
         entries = context.getEntries(chapter);
         buttons = new ArrayList<>();
@@ -121,6 +130,7 @@ public class LogEntryPane extends Pane {
             Button button = buttons.get(i);
             if (manager.isUnlocked(entries[i])) button.onMouseMoved(mx, my);
         }
+        chapterButton.onMouseMoved(mx, my);
         m.set(mx, my);
     }
 
@@ -128,6 +138,7 @@ public class LogEntryPane extends Pane {
     public boolean onMousePressed(boolean pressed) {
         boolean handled = false;
         for (Button button : buttons) handled |= button.onMousePressed(pressed);
+        handled |= chapterButton.onMousePressed(pressed);
         handled |= scrollbar.input(m.x, m.y, pressed);
         return handled;
     }
@@ -145,12 +156,15 @@ public class LogEntryPane extends Pane {
         sb.draw(pixel, x + w, y - 6, 3, h + 12);
 
         float top = y + h;
+        chapterButton.render(sb);
+        if (chapterButton.enabled) {
+            sb.setColor(Constants.UI6);
+            sb.draw(caret, x + w - 80, chapterButton.y - 10, 20, 20);
+        }
         headerFont.setColor(Constants.UI5);
-        headerFont.draw(sb, chapterSubtitle, x + 20, top -= 20);
-        titleFont.setColor(Constants.UI6);
-        titleFont.draw(sb, chapterTitle, x + 20, top -= 40);
+        headerFont.draw(sb, chapterSubtitle, x + (context.unlockedChapter > 1 ? 40 : 20), top -= context.unlockedChapter > 1 ? 35 : 20);
         sb.setColor(Constants.UI4);
-        sb.draw(pixel, x + 20, top -= 60, w - 60, 3);
+        sb.draw(pixel, x + 20, top -= context.unlockedChapter > 1 ? 115 : 100, w - 60, 3);
         top += 20 + scrollbar.getScroll();
 
         sb.flush();

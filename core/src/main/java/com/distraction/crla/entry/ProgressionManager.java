@@ -153,6 +153,19 @@ public class ProgressionManager {
     }
 
     public boolean meetsRequirement(Requirement req) {
+        if (req.type == RequirementType.AND) {
+            for (Requirement r : req.requirements) if (!meetsRequirement(r)) return false;
+            return true;
+        }
+        if (req.type == RequirementType.OR) {
+            for (Requirement r : req.requirements) if (meetsRequirement(r)) return true;
+            return false;
+        }
+        if (req.type == RequirementType.AT_LEAST) {
+            int count = 0;
+            for (Requirement r : req.requirements) if (meetsRequirement(r)) count++;
+            return count >= req.count;
+        }
         if (req.type == RequirementType.ENTRY_COMPLETED) return completedEntries.contains(req.id);
         if (req.type == RequirementType.TRIAL_PASSED) return isTrialPassed(req.id, trialData.get(req.id));
         if (req.type == RequirementType.PRODUCTION_CYCLES) return meetsCycleTarget(req.id, trialData.get(req.id));

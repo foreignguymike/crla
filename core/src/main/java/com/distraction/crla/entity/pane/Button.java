@@ -19,6 +19,7 @@ public class Button extends Entity {
         public static final ColorData PROGRAM = new ColorData(Constants.PROGRAM_BORDER_COLORS, Constants.PROGRAM_FILL_COLORS);
         public static final ColorData PROGRAM_NULL = new ColorData(Constants.PROGRAM_NULL_BORDER_COLORS, Constants.PROGRAM_NULL_FILL_COLORS);
         public static final ColorData CHAPTER_UNLOCK = new ColorData(Constants.CHAPTER_UNLOCK_BORDER_COLORS, Constants.CHAPTER_UNLOCK_FILL_COLORS);
+        public static final ColorData CHAPTER = new ColorData(Constants.CHAPTER_BORDER_COLORS, Constants.CHAPTER_FILL_COLORS);
 
         public Color[] borderColors;
         public Color[] fillColors;
@@ -38,6 +39,8 @@ public class Button extends Entity {
     protected final NinePatch patch;
     protected ColorData colorData;
 
+    public boolean enabled = true;
+
     public boolean hovered;
     public boolean previousPressed;
     public boolean pressed;
@@ -56,6 +59,10 @@ public class Button extends Entity {
             x, y, w, h
         );
         updateColors();
+    }
+
+    public void setPatchSizes(int radius, int stroke) {
+        patch.setSizes(radius, stroke);
     }
 
     public void sety(float y) {
@@ -86,11 +93,13 @@ public class Button extends Entity {
     }
 
     public void onMouseMoved(float mx, float my) {
+        if (!enabled) return;
         hovered = contains(mx, my);
         updateColors();
     }
 
     public boolean onMousePressed(boolean pressed) {
+        if (!enabled) return false;
         boolean handled = false;
         if (hovered) {
             if (!this.previousPressed && pressed) {
@@ -115,6 +124,10 @@ public class Button extends Entity {
 
     public void render(SpriteBatch sb) {
         patch.render(sb);
+    }
+
+    public void render(SpriteBatch sb, float x, float y) {
+        patch.render(sb, x, y);
     }
 
 }

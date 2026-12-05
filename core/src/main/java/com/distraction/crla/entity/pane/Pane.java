@@ -25,7 +25,6 @@ public class Pane extends Entity {
         this.w = w;
         this.h = h;
         patch = getPatch(context, w, h);
-//        patch = new NinePatch(context, 16, 3, Constants.DIALOG_BORDER, Constants.DIALOG_FILL, x + w / 2f, y + h / 2f, w, h);
     }
 
     protected NinePatch getPatch(Context context, int w, int h) {

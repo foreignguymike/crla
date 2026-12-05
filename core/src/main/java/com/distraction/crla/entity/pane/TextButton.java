@@ -13,17 +13,26 @@ public class TextButton extends Button {
     private final Color textColor;
     private final String text;
 
+    public int align = Align.center;
+    public float yoffset;
+
     public TextButton(Context context, MouseCallback callback, ColorData colorData, BitmapFont font, Color textColor, String text, float x, float y, int w, int h) {
         super(context, callback, colorData, x, y, w, h);
         this.font = font;
         this.textColor = textColor;
         this.text = text;
+        setPatchSizes(12, 1);
     }
 
     @Override
     public void render(SpriteBatch sb) {
-        super.render(sb);
+        render(sb, x, y);
+    }
+
+    @Override
+    public void render(SpriteBatch sb, float x, float y) {
+        if (enabled) super.render(sb, x, y);
         font.setColor(textColor);
-        font.draw(sb, text, x - w / 2f, y + font.getCapHeight() / 2f, w, Align.center, false);
+        font.draw(sb, text, x - (w - 40) / 2f, y + font.getCapHeight() / 2f + yoffset, w - 40, align, false);
     }
 }

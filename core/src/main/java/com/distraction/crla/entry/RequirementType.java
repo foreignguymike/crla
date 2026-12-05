@@ -5,5 +5,8 @@ public enum RequirementType {
     TRIAL_PASSED,
     PRODUCTION_CYCLES,
     PRODUCTION_INSTRUCTIONS,
-    PRODUCTION_COST
+    PRODUCTION_COST,
+    AND,
+    OR,
+    AT_LEAST
 }

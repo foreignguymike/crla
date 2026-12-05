@@ -217,10 +217,6 @@ public class Context {
         return chapters[chapter - 1];
     }
 
-    public String getChapterTitle(int chapter) {
-        return chapters[chapter - 1].title;
-    }
-
     public LogEntry[] getEntries(int chapter) {
         return chapters[chapter - 1].entries;
     }

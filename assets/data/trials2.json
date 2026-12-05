@@ -55,8 +55,8 @@
     }
   },
   {
-    "id": "ch2loopy",
-    "title": "Continuous Loop",
+    "id": "ch2loop",
+    "title": "Finding Efficiency",
     "version": "V2",
     "briefing": "Explore the use of new trajectories.",
     "targetCycles": 5,
@@ -304,6 +304,82 @@
       "cost": {
         "min": 15,
         "counts": [ 21, 0, 67, 0, 102, 0, 133, 0, 287, 0, 503, 52, 693, 124, 1000, 104, 769, 141, 498, 104, 121 ]
+      }
+    }
+  },
+  {
+    "id": "ch2precisionthreading",
+    "title": "Precision Threading",
+    "version": "V2",
+    "briefing": "Navigate the hazard fields carefully.",
+    "targetCycles": 6,
+    "targetInstructions": 9,
+    "targetCost": 25,
+    "minCharge": 2,
+    "maxCharge": 3,
+    "requiredResonance": 0,
+    "allowedInstructions": [
+      "IDLE",
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM300",
+        "deg": -90
+      },
+      {
+        "type": "ARM200",
+        "deg": 360
+      }
+    ],
+    "nodes": [
+      {
+        "type": "EXIT",
+        "x": -300,
+        "y": 0
+      },
+      {
+        "type": "POSITIVE",
+        "x": 0,
+        "y": 150
+      },
+      {
+        "type": "DANGER",
+        "x": -200,
+        "y": 150
+      },
+      {
+        "type": "DANGER",
+        "x": -200,
+        "y": -150
+      },
+      {
+        "type": "DANGER",
+        "x": 200,
+        "y": 150
+      },
+      {
+        "type": "DANGER",
+        "x": 200,
+        "y": -150
+      }
+    ],
+    "benchmarks": {
+      "searchedThrough": 10,
+      "includeIdle": false,
+      "cycles": {
+        "min": 5,
+        "counts": [ 5, 12, 47, 121, 373, 1000 ]
+      },
+      "instructions": {
+        "min": 8,
+        "counts": [ 11, 11, 55, 60, 257, 245, 693, 436, 1000, 377, 690, 161, 161 ]
+      },
+      "cost": {
+        "min": 23,
+        "counts": [ 7, 0, 12, 0, 15, 7, 25, 12, 46, 18, 81, 30, 134, 50, 211, 94, 346, 165, 557, 248, 813, 375, 1000, 374, 767, 394, 188, 188 ]
       }
     }
   }

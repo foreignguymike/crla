@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.distraction.crla.Constants;
 import com.distraction.crla.Context;
 import com.distraction.crla.entity.NinePatch;
+import com.distraction.crla.entity.pane.ChapterPane;
 import com.distraction.crla.entity.pane.CorrespondencePane;
 import com.distraction.crla.entity.pane.LogEntryContentPane;
 import com.distraction.crla.entity.pane.LogEntryPane;
@@ -58,7 +59,7 @@ public class TerminalScreen extends Screen {
             (int) (Constants.HEIGHT * 0.7f) + 19
         );
 
-        logEntryPane = new LogEntryPane(context, chapter, uiCam, this::onEntrySelected, 288, 162, 400, 756);
+        logEntryPane = new LogEntryPane(context, chapter, this::onChapter, uiCam, this::onEntrySelected, 288, 162, 400, 756);
         contentPane = null;
 
         panes = new ArrayList<>();
@@ -79,8 +80,14 @@ public class TerminalScreen extends Screen {
         if (context.lastSelectedEntry != null) onEntrySelected(context.lastSelectedEntry);
     }
 
+    private void onChapter() {
+        newPane = new ChapterPane(context, () -> {});
+        logEntryPane.setActiveEntry(null);
+        context.lastSelectedEntry = null;
+    }
+
     private void onEntrySelected(LogEntry entry) {
-        if (contentPane != null && Objects.equals(contentPane.entry.id, entry.id)) return;
+        if (contentPane != null && contentPane.entry != null && Objects.equals(contentPane.entry.id, entry.id)) return;
         if (entry.type == EntryType.TRIAL) {
             newPane = new TrialPane(context, manager, entry, (slot) -> {
                 TrialData trialData = context.getTrialData(entry);

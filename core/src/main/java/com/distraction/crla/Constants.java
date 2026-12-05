@@ -17,6 +17,8 @@ public class Constants {
 
     public static final boolean FULLSCREEN = false;
 
+    public static final Color TRANSPARENT = Color.valueOf("00000000");
+
     public static final Color ARM_BLUE = Color.valueOf("64B5F6");
     public static final Color ARM_GREEN = Color.valueOf("56D6B0");
     public static final Color ARM_YELLOW = Color.valueOf("F2BC68");
@@ -149,6 +151,20 @@ public class Constants {
         Constants.UI5,
         Constants.UI5
     };
+
+    public static final Color[] CHAPTER_BORDER_COLORS = new Color[]{
+        Constants.UI4,
+        Constants.UI5,
+        Constants.UI5,
+        Constants.UI5
+    };
+    public static final Color[] CHAPTER_FILL_COLORS = new Color[]{
+        Constants.TRANSPARENT,
+        Constants.UI4,
+        Constants.UI4,
+        Constants.UI4
+    };
+
 
     public static final Color[] CHARGE_COLORS = {
         Color.valueOf("C18AF5"), // -3
