@@ -21,7 +21,7 @@ public class ChapterPane extends LogEntryContentPane {
 
         cards = new ChapterCard[Context.NUM_CHAPTERS];
         for (int i = 0; i < cards.length; i++) {
-            cards[i] = new ChapterCard(context, callback, context.getChapter(i + 1), 0, 0, (int) (w - 40), 170);
+            cards[i] = new ChapterCard(context, callback, context.getChapter(i + 1), 0, 0, (int) (w - 40), 114);
         }
     }
 

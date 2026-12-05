@@ -11,11 +11,14 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/** Exact, depth-layered enumeration of first-success programs, with merged prefixes.
+/** Exact, depth-layered enumeration of first-success programs without redundant
+ * immediate backtracks, with merged prefixes.
  * No threads, rendering, progression writes or approximate state quantization. */
 public final class TrialAnalyzer {
     public static final int MAX_TRANSITIONS = 1_000_000;
     public static final int MAX_STATES = 30_000;
+    // Bound the additional history storage independently of geometric states.
+    public static final int MAX_PREDECESSORS = 150_000;
     private static final BigInteger ZERO = BigInteger.ZERO;
     private static final BigInteger ONE = BigInteger.ONE;
 
@@ -85,7 +88,7 @@ public final class TrialAnalyzer {
         Path(Path previous, Action action) { this.previous = previous; this.action = action; }
     }
 
-    private static final class Bucket {
+    private static class Bucket {
         final BigInteger[] counts;
         final BigInteger[] instructionCounts;
         int minCost = Integer.MAX_VALUE, minInstructions = Integer.MAX_VALUE;
@@ -97,14 +100,24 @@ public final class TrialAnalyzer {
         }
     }
 
+    // Keep aggregate histograms and split them by the immediately preceding
+    // boundary state. A transition to that predecessor excludes only its bucket.
+    // This preserves one Solver simulation per current state/action, not per path.
+    private static final class FrontierBucket extends Bucket {
+        final Map<State, Bucket> incoming = new HashMap<>();
+        FrontierBucket(int maxCost, int maxInstructions) {
+            super(maxCost, maxInstructions);
+        }
+    }
+
     private final Solver solver;
     private final int armCount, depthLimit, costPerCycleMax;
     private final List<Action> actions = new ArrayList<>();
     private final Row[] rows;
-    private Map<State, Bucket> frontier = new HashMap<>(), next = new HashMap<>();
-    private Iterator<Map.Entry<State, Bucket>> iterator;
-    private Map.Entry<State, Bucket> current;
-    private int actionIndex;
+    private Map<State, FrontierBucket> frontier = new HashMap<>(), next = new HashMap<>();
+    private Iterator<Map.Entry<State, FrontierBucket>> iterator;
+    private Map.Entry<State, FrontierBucket> current;
+    private int actionIndex, nextPredecessors;
     private int depth = 1, completedDepth = 0, transitions;
     private boolean running = true;
     private String status = "Calculating";
@@ -133,7 +146,7 @@ public final class TrialAnalyzer {
         } else {
             int[] angles = new int[armCount];
             for (int i = 0; i < armCount; i++) angles[i] = arms.get(i).deg;
-            Bucket start = new Bucket(0, 0);
+            FrontierBucket start = new FrontierBucket(0, 0);
             start.counts[0] = ONE; start.instructionCounts[0] = ONE; start.minCost = start.minInstructions = 0;
             frontier.put(new State(angles, solver.charges[0], solver.resonances[0], solver.overlaps[0]), start);
             iterator = frontier.entrySet().iterator();
@@ -164,7 +177,7 @@ public final class TrialAnalyzer {
                         completedDepth = depthLimit;
                         stop("Complete"); return;
                     }
-                    frontier = next; next = new HashMap<>();
+                    frontier = next; next = new HashMap<>(); nextPredecessors = 0;
                     iterator = frontier.entrySet().iterator(); depth++;
                 }
                 current = iterator.next(); actionIndex = 0;
@@ -172,13 +185,16 @@ public final class TrialAnalyzer {
             if (transitions >= MAX_TRANSITIONS || next.size() >= MAX_STATES) {
                 stop("Safety limit reached; increase limits or reduce depth"); return;
             }
+            if (nextPredecessors >= MAX_PREDECESSORS) {
+                stop("Backtrack history limit reached; increase MAX_PREDECESSORS or reduce depth"); return;
+            }
             process(current.getKey(), current.getValue(), actions.get(actionIndex++));
             transitions++;
             if (actionIndex == actions.size()) current = null;
         } while (TimeUtils.nanoTime() - start < budgetNanos);
     }
 
-    private void process(State state, Bucket source, Action action) {
+    private void process(State state, FrontierBucket source, Action action) {
         solver.analyzeCycle(state.angles, state.charge, state.resonance, state.overlap, action.instructions);
         if (solver.outcome == TrialOutcome.FAILURE) return;
         int cost = source.minCost + action.cost;
@@ -204,17 +220,68 @@ public final class TrialAnalyzer {
             for (int i = 0; i < armCount; i++) angles[i] += action.delta[i];
             int end = LMA.SAMPLES_PER_CYCLE;
             State key = new State(angles, solver.charges[end], solver.resonances[end], solver.overlaps[end]);
-            Bucket target = next.get(key);
-            if (target == null) { target = new Bucket(depth * costPerCycleMax, depth * armCount); next.put(key, target); }
-            for (int c = source.minCost; c <= source.maxCost; c++) {
-                BigInteger count = source.counts[c];
-                if (count != null) target.counts[c + action.cost] = add(target.counts[c + action.cost], count);
+            // The simulation must finish first: inverse motion can change charge,
+            // resonance or overlap, or reach the exit before returning.
+            Bucket excluded = source.incoming.get(key);
+            if (excluded != null && source.incoming.size() == 1) return;
+
+            // Find a cheapest surviving prefix for example reconstruction.
+            // If the aggregate's cheapest path was excluded, choose another
+            // incoming bucket. The histograms themselves are subtracted exactly.
+            Bucket cheapest = source;
+            if (excluded != null && source.cheapest == excluded.cheapest) {
+                cheapest = null;
+                for (Bucket candidate : source.incoming.values()) {
+                    if (candidate == excluded) continue;
+                    if (cheapest == null || candidate.minCost < cheapest.minCost) cheapest = candidate;
+                }
             }
-            shiftInstructions(source.instructionCounts, target.instructionCounts, action.count);
-            target.maxCost = Math.max(target.maxCost, source.maxCost + action.cost);
-            if (cost < target.minCost) { target.minCost = cost; target.cheapest = new Path(source.cheapest, action); }
-            target.minInstructions = Math.min(target.minInstructions, instructions);
+            Path path = new Path(cheapest.cheapest, action);
+            int survivingCost = cheapest.minCost + action.cost;
+
+            FrontierBucket target = next.get(key);
+            if (target == null) {
+                target = new FrontierBucket(depth * costPerCycleMax, depth * armCount);
+                next.put(key, target);
+            }
+            Bucket incoming = target.incoming.get(state);
+            if (incoming == null) {
+                incoming = new Bucket(depth * costPerCycleMax, depth * armCount);
+                target.incoming.put(state, incoming);
+                nextPredecessors++;
+            }
+            mergeSurviving(source, excluded, target, incoming, action, path, survivingCost);
         }
+    }
+
+    private static BigInteger survivingCount(BigInteger count, BigInteger excluded) {
+        if (count == null) return ZERO;
+        return excluded == null ? count : count.subtract(excluded);
+    }
+
+    private static void mergeSurviving(Bucket source, Bucket excluded, Bucket target,
+                                       Bucket incoming, Action action, Path path, int cost) {
+        for (int c = source.minCost; c <= source.maxCost; c++) {
+            BigInteger count = survivingCount(source.counts[c], excluded == null ? null : excluded.counts[c]);
+            if (count.signum() == 0) continue;
+            int at = c + action.cost;
+            target.counts[at] = add(target.counts[at], count);
+            incoming.counts[at] = add(incoming.counts[at], count);
+            target.maxCost = Math.max(target.maxCost, at);
+            incoming.maxCost = Math.max(incoming.maxCost, at);
+        }
+        for (int i = source.minInstructions; i < source.instructionCounts.length; i++) {
+            BigInteger count = survivingCount(source.instructionCounts[i],
+                excluded == null ? null : excluded.instructionCounts[i]);
+            if (count.signum() == 0) continue;
+            int at = i + action.count;
+            target.instructionCounts[at] = add(target.instructionCounts[at], count);
+            incoming.instructionCounts[at] = add(incoming.instructionCounts[at], count);
+            target.minInstructions = Math.min(target.minInstructions, at);
+            incoming.minInstructions = Math.min(incoming.minInstructions, at);
+        }
+        if (cost < target.minCost) { target.minCost = cost; target.cheapest = path; }
+        if (cost < incoming.minCost) { incoming.minCost = cost; incoming.cheapest = path; }
     }
 
     private static void shiftInstructions(BigInteger[] source, BigInteger[] target, int shift) {

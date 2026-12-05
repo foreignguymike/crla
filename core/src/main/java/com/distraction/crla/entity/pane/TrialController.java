@@ -30,6 +30,7 @@ public class TrialController {
     private float saveTime = -1;
 
     private Mode mode = Mode.SIMULATION;
+    public boolean dirty;
 
     public TrialController(LMA lma, TrialData trialData, ProgressionManager manager, int programSlot) {
         this.lma = lma;
@@ -138,9 +139,9 @@ public class TrialController {
     }
 
     public void setInstruction(int arm, int cycle, Instruction instruction) {
-//        if (mode != Mode.SIMULATION) return;
         pause();
         if (queue[arm][cycle] == instruction) return;
+        dirty = true;
         queue[arm][cycle] = instruction;
         lma.onQueueChanged(queue, cycle);
     }
@@ -183,7 +184,15 @@ public class TrialController {
 
         saveTime -= dt;
         if (saveTime < 0 && saveTime + dt > 0) {
+            save();
+        }
+    }
+
+    private void save() {
+        if (dirty) {
+            dirty = false;
             manager.save();
+            saveTime = -1;
         }
     }
 
@@ -196,8 +205,7 @@ public class TrialController {
             ProgramAnalysis analysis = calculateProgramAnalysis();
             manager.completeTrial(trialData.id, analysis.cycles, analysis.instructions, analysis.cost);
             manager.completeProgram(trialData.id, programSlot);
-            manager.save();
-            saveTime = -1;
+            save();
         } else if (outcome == TrialOutcome.FAILURE) {
             mode = Mode.FAILURE;
             // animation failure here

@@ -73,29 +73,24 @@ public class ChapterCard extends Button {
         titleFont.draw(sb, titleText, x - w / 2f + PADDING, top -= 26);
         font.setColor(Constants.UI5);
         font.draw(sb, dateText, x - w / 2f + PADDING, top -= 34);
-        sb.setColor(Constants.UI6);
-        Utils.drawCentered(sb, caret, x + w / 2f - 40, top + 10, 20, 20);
 
-        sb.setColor(Constants.UI5);
-        sb.draw(pixel, x - w / 2f + PADDING, top -= 30, w - PADDING * 2, 1);
-
-        top -= 20;
+        top = y + h / 2f;
         smallLabelFont.setColor(Constants.UI5);
-        smallLabelFont.draw(sb, "TRIALS VALIDATED", x - w / 2f + PADDING, top);
+        smallLabelFont.draw(sb, "TRIALS VALIDATED", x - w / 2f + 300, top -= 20);
         smallLabelFont.setColor(Constants.UI6);
-        smallLabelFont.draw(sb, completedString, x - w / 2f + 180, top);
+        smallLabelFont.draw(sb, completedString, x - w / 2f + 470, top);
         if (completed) {
             sb.setColor(Constants.ACCEPT);
-            Utils.drawCentered(sb, check, x - w / 2f + 230, top - 5, 30, 30);
+            Utils.drawCentered(sb, check, x - w / 2f + 520, top - 5, 30, 30);
         }
 
         smallLabelFont.setColor(Constants.UI5);
-        smallLabelFont.draw(sb, "CERTIFIED", x - w / 2f + 320, top);
+        smallLabelFont.draw(sb, "CERTIFIED", x - w / 2f + 300, top -= 30);
         smallLabelFont.setColor(Constants.UI6);
-        smallLabelFont.draw(sb, certifiedString, x - w / 2f + 420, top);
+        smallLabelFont.draw(sb, certifiedString, x - w / 2f + 470, top);
         if (certified) {
             sb.setColor(Constants.RESONANCE);
-            Utils.drawCentered(sb, medal, x - w / 2f + 470, top - 5, 30, 30);
+            Utils.drawCentered(sb, medal, x - w / 2f + 520, top - 5, 30, 30);
         }
 
         if (context.activeChapter == chapter.number) {
@@ -104,6 +99,9 @@ public class ChapterCard extends Button {
             Utils.drawCentered(sb, dot,  x + w / 2f - 185, y + h / 2f - 26, 10, 10);
             smallLabelFont.setColor(Constants.UI55);
             smallLabelFont.draw(sb, "ACTIVE WORKSPACE", x - w / 2f - 30, y + h / 2f - 20, w, Align.right, false);
+        } else {
+            sb.setColor(Constants.UI6);
+            Utils.drawCentered(sb, caret, x + w / 2f - 40, y, 20, 20);
         }
     }
 }
