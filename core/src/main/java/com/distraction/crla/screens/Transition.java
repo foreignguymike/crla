@@ -28,7 +28,7 @@ public class Transition {
     private final OrthographicCamera cam;
     private final Vector2 camStart;
     private final Vector2 camEnd;
-    private Interpolation panInterpolation = Interpolation.linear;
+    public Interpolation panInterpolation = Interpolation.linear;
 
     private final TextureRegion pixel;
 

@@ -65,7 +65,11 @@ public class LogEntryPane extends Pane {
             buttons.add(
                 new LogEntryButton(
                     context,
-                    (left) -> callback.callback(entry),
+                    (left) -> {
+                        // debug
+                        if (!left) manager.uncomplete(entry.id);
+                        else callback.callback(entry);
+                    },
                     Button.ColorData.LOG_ENTRY,
                     entry,
                     manager,
@@ -141,6 +145,13 @@ public class LogEntryPane extends Pane {
         for (Button button : buttons) handled |= button.onMousePressed(pressed);
         handled |= chapterButton.onMousePressed(pressed);
         handled |= scrollbar.input(m.x, m.y, pressed);
+        return handled;
+    }
+
+    @Override
+    public boolean onMouseRightPressed(boolean pressed) {
+        boolean handled = false;
+        for (Button button : buttons) handled |= button.onMouseRightPressed(pressed);
         return handled;
     }
 

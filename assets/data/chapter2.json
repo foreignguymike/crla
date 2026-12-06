@@ -22,7 +22,6 @@
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "ch2ori" }
       ],
-      "live": true,
       "playerName": "Alex",
       "date": "25 June 2054",
       "messages": [
@@ -72,7 +71,6 @@
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "ch2parallel" }
       ],
-      "live": true,
       "playerName": "Alex",
       "date": "25 June 2054",
       "messages": [
@@ -178,7 +176,6 @@
           ]
         }
       ],
-      "live": true,
       "playerName": "Alex",
       "date": "8 July 2054",
       "messages": [
@@ -232,7 +229,6 @@
         { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
         { "type": "TRIAL_PASSED", "id": "ch2interference" }
       ],
-      "live": true,
       "playerName": "Alex",
       "messages": [
         {

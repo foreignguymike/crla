@@ -19,7 +19,7 @@ public class NinePatch extends Entity {
     private Color fillColor;
     private boolean customFill = false;
 
-    public boolean renderBorder = true;
+    public boolean renderStroke = true;
 
     public float scale = 1f;
 
@@ -103,7 +103,7 @@ public class NinePatch extends Entity {
             Utils.drawCentered(sb, fill, x, y, w - cw, h - ch);
         }
 
-        if (renderBorder) {
+        if (renderStroke) {
             sb.setColor(strokeColor);
             Utils.drawCenteredRotated(sb, corner, x - right + cw2, y + up - ch2, 0);
             Utils.drawCenteredRotated(sb, corner, x - right + cw2, y - up + ch2, 90);

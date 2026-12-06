@@ -18,7 +18,6 @@ public class InstructionButton extends Button {
     private Instruction instruction;
     private TextureRegion image;
 
-    private boolean rightPressed;
     public boolean enabled = true;
     private boolean locked = false;
 
@@ -71,23 +70,6 @@ public class InstructionButton extends Button {
     @Override
     public void onMouseMoved(float mx, float my) {
         if (enabled) super.onMouseMoved(mx, my);
-    }
-
-    @Override
-    public boolean onMouseRightPressed(boolean pressed) {
-        boolean isPressed = false;
-        if (pressed) {
-            if (hovered) {
-                if (!this.rightPressed) {
-                    isPressed = true;
-                    callback.callback(false);
-                }
-                this.rightPressed = true;
-            }
-        } else {
-            this.rightPressed = false;
-        }
-        return isPressed;
     }
 
     @Override

@@ -47,6 +47,8 @@ public class Button extends Entity {
     public boolean pressed;
     public boolean active;
 
+    protected boolean rightPressed;
+
     public Button(Context context, MouseCallback callback, ColorData colorData, float x, float y, int w, int h) {
         this.callback = callback;
         this.colorData = colorData;
@@ -115,7 +117,19 @@ public class Button extends Entity {
     }
 
     public boolean onMouseRightPressed(boolean pressed) {
-        return false;
+        boolean isPressed = false;
+        if (pressed) {
+            if (hovered) {
+                if (!this.rightPressed) {
+                    isPressed = true;
+                    callback.callback(false);
+                }
+                this.rightPressed = true;
+            }
+        } else {
+            this.rightPressed = false;
+        }
+        return isPressed;
     }
 
     @Override

@@ -6,9 +6,9 @@ import com.distraction.crla.Constants;
 import java.util.Objects;
 
 public enum GameCharacter {
-    ALEX("Alex", Constants.POSITIVE, Constants.UI4),
-    SARAH("Sarah", Constants.RESONANCE, Constants.UI3),
-    MARCO("Marco", Constants.DANGER, Constants.UI3)
+    ALEX("Alex", Constants.POSITIVE, Constants.UI5),
+    SARAH("Sarah", Constants.RESONANCE, Constants.UI4),
+    MARCO("Marco", Constants.DANGER, Constants.UI4)
     ;
     public final String name;
     public final Color nameColor;

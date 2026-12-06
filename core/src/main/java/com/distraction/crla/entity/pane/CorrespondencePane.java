@@ -11,6 +11,7 @@ import com.distraction.crla.Context;
 import com.distraction.crla.entry.CorrespondenceHistory;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
+import com.distraction.crla.utils.ChatMessage;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -22,27 +23,8 @@ public class CorrespondencePane extends LogEntryContentPane {
 
     private final static float PADDING = 30;
 
-    private static class CharMessage {
-        public String name;
-        public List<String> messages;
-
-        public CharMessage(String name, String message) {
-            this.name = name;
-            messages = new ArrayList<>();
-            messages.add(message);
-        }
-
-        public void addMessage(String message) {
-            messages.add(message);
-        }
-
-        public String getFlattenedMessage() {
-            return String.join("\n\n", messages);
-        }
-    }
-
     private final Context context;
-    private final List<ArchiveMessage> messages;
+    private final List<ArchiveMessageItem> messages;
     private final Set<String> names;
     private final String dateString;
 
@@ -71,7 +53,7 @@ public class CorrespondencePane extends LogEntryContentPane {
         dateString = entry.date + " - " + String.join(", ", names);
 
         float archiveHeight = 0;
-        for (ArchiveMessage message : messages) archiveHeight += message.h + 36;
+        for (ArchiveMessageItem message : messages) archiveHeight += message.h + 36;
         windowHeight = h - 190;
         pixel = context.getPixel();
         scrollbar = new Scrollbar(
@@ -105,18 +87,18 @@ public class CorrespondencePane extends LogEntryContentPane {
         }
     }
 
-    private List<ArchiveMessage> parseMessages() {
-        List<ArchiveMessage> list = new ArrayList<>();
-        List<CharMessage> charMessages = groupMessages();
-        for (CharMessage charMessage : charMessages) {
+    private List<ArchiveMessageItem> parseMessages() {
+        List<ArchiveMessageItem> list = new ArrayList<>();
+        List<ChatMessage> charMessages = groupMessages();
+        for (ChatMessage charMessage : charMessages) {
             names.add(charMessage.name);
-            list.add(new ArchiveMessage(context, GameCharacter.from(charMessage.name), charMessage.getFlattenedMessage(), x, w));
+            list.add(new ArchiveMessageItem(context, GameCharacter.from(charMessage.name), charMessage.getFlattenedMessage(), x, w));
         }
         return list;
     }
 
-    private List<CharMessage> groupMessages() {
-        List<CharMessage> charMessages = new ArrayList<>();
+    private List<ChatMessage> groupMessages() {
+        List<ChatMessage> charMessages = new ArrayList<>();
         CorrespondenceHistory history = manager.getCorrespondenceHistory(entry.id);
         List<Boolean> b = history.choices;
         int bindex = 0;
@@ -127,7 +109,7 @@ public class CorrespondencePane extends LogEntryContentPane {
                     for (LogEntry.Message inner : message.onTrue) {
                         if (!Objects.equals(previousSpeaker, inner.speaker)) {
                             previousSpeaker = inner.speaker;
-                            charMessages.add(new CharMessage(inner.speaker, inner.text));
+                            charMessages.add(new ChatMessage(inner.speaker, inner.text));
                         } else {
                             charMessages.get(charMessages.size() - 1).addMessage(inner.text);
                         }
@@ -136,7 +118,7 @@ public class CorrespondencePane extends LogEntryContentPane {
                     for (LogEntry.Message inner : message.onFalse) {
                         if (!Objects.equals(previousSpeaker, inner.speaker)) {
                             previousSpeaker = inner.speaker;
-                            charMessages.add(new CharMessage(inner.speaker, inner.text));
+                            charMessages.add(new ChatMessage(inner.speaker, inner.text));
                         } else {
                             charMessages.get(charMessages.size() - 1).addMessage(inner.text);
                         }
@@ -145,7 +127,7 @@ public class CorrespondencePane extends LogEntryContentPane {
             } else {
                 if (!Objects.equals(previousSpeaker, message.speaker)) {
                     previousSpeaker = message.speaker;
-                    charMessages.add(new CharMessage(message.speaker, message.text));
+                    charMessages.add(new ChatMessage(message.speaker, message.text));
                 } else {
                     charMessages.get(charMessages.size() - 1).addMessage(message.text);
                 }
@@ -172,7 +154,7 @@ public class CorrespondencePane extends LogEntryContentPane {
         sb.flush();
         ScissorStack.calculateScissors(cam, sb.getTransformMatrix(), window, scissors);
         if (ScissorStack.pushScissors(scissors)) {
-            for (ArchiveMessage message : messages) {
+            for (ArchiveMessageItem message : messages) {
                 message.render(sb, top -= message.h + 36);
             }
             sb.flush();

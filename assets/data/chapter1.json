@@ -22,7 +22,6 @@
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "intro" }
       ],
-      "live": true,
       "playerName": "Alex",
       "date": "12 March 2054",
       "messages": [
@@ -85,7 +84,6 @@
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial1" }
       ],
-      "live": true,
       "playerName": "Alex",
       "messages": [
         {
@@ -152,7 +150,6 @@
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial3" }
       ],
-      "live": true,
       "playerName": "Alex",
       "messages": [
         {
@@ -217,7 +214,6 @@
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial4" }
       ],
-      "live": true,
       "playerName": "Alex",
       "messages": [
         {
@@ -309,7 +305,6 @@
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial7" }
       ],
-      "live": true,
       "playerName": "Alex",
       "messages": [
         {

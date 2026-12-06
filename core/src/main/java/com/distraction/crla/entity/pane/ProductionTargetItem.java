@@ -50,7 +50,7 @@ public class ProductionTargetItem extends Entity {
         this.histogram = histogram;
 
         patch = new NinePatch(context, 8, 1, Constants.UI3, Constants.UI3, x, y, w, h);
-        patch.renderBorder = false;
+        patch.renderStroke = false;
         smallLabelFont = context.getSmallLabelFont();
         valueFont = context.getUiValueFont();
         layout = new GlyphLayout(valueFont, "" + best, (best > 0 && best <= target) ? Constants.ACCEPT : Constants.DANGER70, 100, Align.left, false);

@@ -44,7 +44,7 @@ public class LogEntryButton extends Button {
         else description = entry.type.name();
         font = context.getLabelFont();
         descriptionFont = context.getSmallLabelFont();
-        patch.renderBorder = true;
+        patch.renderStroke = true;
     }
 
     @Override

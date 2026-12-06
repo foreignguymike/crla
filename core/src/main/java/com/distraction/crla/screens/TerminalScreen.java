@@ -35,6 +35,8 @@ public class TerminalScreen extends Screen {
     private LogEntryContentPane contentPane;
     private LogEntryContentPane newPane;
 
+    private boolean goToLiveChat;
+
     public TerminalScreen(Context context) {
         this(context, context.activeChapter);
     }
@@ -106,6 +108,7 @@ public class TerminalScreen extends Screen {
         } else if (entry.type == EntryType.NOTICE) {
             newPane = new NoticePane(context, manager, entry, () -> onNewChapter(entry.chapterUnlock));
         } else if (entry.type == EntryType.CORRESPONDENCE) {
+            if (entry.live && !manager.isCompleted(entry.id)) goToLiveChat = true;
             addCorrespondence(entry);
             newPane = new CorrespondencePane(context, manager, entry, uiCam);
         } else if (entry.type == EntryType.NEWS) {
@@ -163,6 +166,12 @@ public class TerminalScreen extends Screen {
             panes.remove(contentPane);
             contentPane = newPane;
             panes.add(contentPane);
+            if (goToLiveChat && newPane.entry.type == EntryType.CORRESPONDENCE) {
+                goToLiveChat = false;
+                ChatScreen screen = new ChatScreen(context, context.lastSelectedEntry, manager);
+                screen.transparent = true;
+                context.sm.push(screen);
+            }
             newPane = null;
         }
         for (Pane pane : panes) pane.update(dt);

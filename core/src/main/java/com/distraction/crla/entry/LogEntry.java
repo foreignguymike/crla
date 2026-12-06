@@ -19,7 +19,7 @@ public class LogEntry {
     public int chapterUnlock;
 
     // correspondence
-    public boolean live;
+    public boolean live = true;
     public String playerName;
     public Message[] messages;
 
@@ -31,5 +31,8 @@ public class LogEntry {
         public Requirement condition;
         public Message[] onTrue;
         public Message[] onFalse;
+
+        // live
+        public float[] bubbleTimer = null;
     }
 }

@@ -9,7 +9,7 @@ import com.distraction.crla.Context;
 import com.distraction.crla.entity.Entity;
 import com.distraction.crla.entity.NinePatch;
 
-public class ArchiveMessage extends Entity {
+public class ArchiveMessageItem extends Entity {
 
     private static final float TEXT_HORIZONTAL_PADDING = 90f;
 
@@ -19,7 +19,7 @@ public class ArchiveMessage extends Entity {
     private final GlyphLayout layout;
     private final NinePatch patch;
 
-    public ArchiveMessage(Context context, GameCharacter character, String message, float x, float panew) {
+    public ArchiveMessageItem(Context context, GameCharacter character, String message, float x, float panew) {
         this.character = character;
         messageFont = context.getLabelFont();
 

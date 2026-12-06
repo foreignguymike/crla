@@ -36,7 +36,6 @@ public class ProgressionManager {
 
     public void load() {
         if (!prefs.contains("save")) return;
-        System.out.println(prefs.getString("save"));
         SaveData data = json.fromJson(SaveData.class, prefs.getString("save"));
         completedEntries.clear();
         completedEntries.addAll(data.completedEntries);
@@ -55,7 +54,7 @@ public class ProgressionManager {
         data.correspondenceHistories.putAll(correspondenceHistories);
         data.unlockedChapter = context.unlockedChapter;
         data.activeChapter = context.activeChapter;
-        System.out.println(json.toJson(data));
+//        System.out.println("SAVING: " + json.toJson(data));
         prefs.putString("save", json.toJson(data));
         prefs.flush();
     }
@@ -102,9 +101,17 @@ public class ProgressionManager {
         return completedEntries.contains(id) || isTrialPassed(id, trialData.get(id));
     }
 
-    public void completeEntry(String id) {
-        completedEntries.add(id);
+    public void uncomplete(String id) {
+        System.out.println("uncomplete: " + id);
+        completedEntries.remove(id);
         save();
+    }
+
+    public void completeEntry(String id) {
+        if (!completedEntries.contains(id)) {
+            completedEntries.add(id);
+            save();
+        }
     }
 
     public void completeTrial(String id, int cycles, int instructions, int cost) {
