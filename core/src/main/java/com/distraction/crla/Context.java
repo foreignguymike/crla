@@ -223,6 +223,15 @@ public class Context {
         return chapters[chapter - 1].entries;
     }
 
+    public LogEntry getEntry(String id) {
+        for (Chapter chapter : chapters) {
+            for (LogEntry entry : chapter.entries) {
+                if (Objects.equals(entry.id, id)) return entry;
+            }
+        }
+        return null;
+    }
+
     public ChapterResult getChapterResult(int chapter) {
         int numTrials = 0;
         int numCompleted = 0;

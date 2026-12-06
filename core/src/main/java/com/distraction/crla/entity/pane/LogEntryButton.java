@@ -9,7 +9,7 @@ import com.distraction.crla.Context;
 import com.distraction.crla.entry.EntryType;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
-import com.distraction.crla.entry.TrialResult;
+import com.distraction.crla.entry.TrialType;
 import com.distraction.crla.utils.MouseCallback;
 import com.distraction.crla.utils.Utils;
 
@@ -55,12 +55,19 @@ public class LogEntryButton extends Button {
     }
 
     private void renderEntry(SpriteBatch sb) {
-        if (entry.type == EntryType.TRIAL) sb.setColor(Constants.POSITIVE);
-        else sb.setColor(Constants.UI5);
+        if (entry.type == EntryType.TRIAL) {
+            if (entry.trialType == TrialType.EXPERIMENTAL) {
+                sb.setColor(Constants.RESONANCE);
+            } else {
+                sb.setColor(Constants.POSITIVE);
+            }
+        } else {
+            sb.setColor(Constants.UI5);
+        }
         Utils.drawCentered(sb, icon, x - w / 2f + ICONX, y, 30, 30);
-        descriptionFont.setColor(Constants.UI5);
+        descriptionFont.setColor(entry.trialType == TrialType.EXPERIMENTAL ? Constants.RESONANCE60 : Constants.UI5);
         descriptionFont.draw(sb, description, x - w / 2f + TITLEX, y + 18);
-        font.setColor(Constants.UI55);
+        font.setColor(entry.trialType == TrialType.EXPERIMENTAL ? Constants.RESONANCE80 : Constants.UI55);
         font.draw(sb, text, x - w / 2f + TITLEX, y - 5);
 
         if (manager.isCompleted(entry.id)) {

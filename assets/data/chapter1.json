@@ -267,7 +267,7 @@
     {
       "id": "tutorial5",
       "type": "TRIAL",
-      "title": "Hazards",
+      "title": "Hazard Avoidance",
       "subtitle": "TRIAL - Diagnostics 05",
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "hazardwarning" }

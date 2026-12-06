@@ -34,6 +34,9 @@ public class Constants {
     public static final Color ACCEPT = Color.valueOf("72D99B");
     public static final Color DANGER = Color.valueOf("E66B70");
 
+    public static final Color RESONANCE60 = RESONANCE.cpy().mul(0.6f, 0.6f, 0.6f, 1f);
+    public static final Color RESONANCE80 = RESONANCE.cpy().mul(0.8f, 0.8f, 0.8f, 1f);
+
     public static final Color UI1 = Color.valueOf("0C121C");
     public static final Color UI2 = Color.valueOf("131E2B");
     public static final Color UI3 = Color.valueOf("1D2C3C");

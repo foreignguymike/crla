@@ -209,6 +209,77 @@
           "text": "Efficient."
         }
       ]
+    },
+    {
+      "id": "ch2cortrialnames",
+      "type": "CORRESPONDENCE",
+      "title": "Trial Names",
+      "date": "15 July 2054",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "ch2loop" },
+        { "type": "TRIAL_PASSED", "id": "ch2respath" },
+        { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
+        { "type": "TRIAL_PASSED", "id": "ch2interference" },
+        { "type": "TRIAL_PASSED", "id": "ch2precisionthreading" }
+      ],
+      "live": true,
+      "playerName": "Alex",
+      "messages": [
+        {
+          "speaker": "Alex",
+          "text": "Random question. Who names these trials?"
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Me!"
+        },
+        {
+          "speaker": "Marco",
+          "text": "I assign trial identifiers. Sarah insists on giving them names."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "No one wants to spend 4 days working on LMA-02-c3r3."
+        },
+        {
+          "speaker": "Marco",
+          "text": "It's a perfectly adequate identifier."
+        },
+        {
+          "speaker": "Alex",
+          "text": "So what's a Double Triple?"
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Three charges, three resonances. It's good, right?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "Combined Induction and Resonance is more descriptive."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "See what I have to deal with?"
+        },
+        {
+          "speaker": "Alex",
+          "text": "I like Double Triple."
+        },
+        {
+          "speaker": "Marco",
+          "text": "As long as you complete it."
+        }
+      ]
+    },
+    {
+      "id": "EXdoubletriple",
+      "type": "TRIAL",
+      "title": "Double Triple",
+      "subtitle": "EXPERIMENTAL TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2cortrialnames" }
+      ],
+      "trialType": "EXPERIMENTAL"
     }
   ]
 }

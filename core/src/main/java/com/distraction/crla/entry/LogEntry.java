@@ -7,6 +7,9 @@ public class LogEntry {
     public String subtitle;
     public Requirement[] requirements;
 
+    // trial
+    public TrialType trialType = TrialType.STANDARD;
+
     // notice
     public String from;
     public String to;

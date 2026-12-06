@@ -49,13 +49,13 @@ public class ProgressionManager {
     }
 
     public void save() {
-        long t = System.nanoTime();
         SaveData data = new SaveData();
         data.completedEntries.addAll(completedEntries);
         data.trialResults.putAll(trialResults);
         data.correspondenceHistories.putAll(correspondenceHistories);
         data.unlockedChapter = context.unlockedChapter;
         data.activeChapter = context.activeChapter;
+        System.out.println(json.toJson(data));
         prefs.putString("save", json.toJson(data));
         prefs.flush();
     }

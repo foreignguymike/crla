@@ -21,6 +21,7 @@ import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 /** Developer-only trial editor. Open with context.sm.push(new TrialEditorScreen(context));
  * All editing is on a private draft; never writes campaign progress. */
@@ -33,6 +34,7 @@ public final class TrialEditorScreen extends Screen {
         Constants.RESONANCE, Constants.RESONANCE, Constants.RESONANCE, Constants.DANGER, Constants.ACCEPT};
     private final BitmapFont font, small, heading;
     private final Json json = new Json();
+    private final Random random = new Random();
     private final Rectangle scissors = new Rectangle();
     private final InputProcessor previousProcessor;
     private final List<Hit> hits = new ArrayList<>();
@@ -83,7 +85,7 @@ public final class TrialEditorScreen extends Screen {
 
     private void newDraft() {
         TrialData d = new TrialData();
-        d.id = "new_trial"; d.title = "New Trial"; d.briefing = ""; d.version = LMAType.V2;
+        d.id = "new_trial"; d.briefing = ""; d.version = LMAType.V2;
         d.minCharge = -3; d.maxCharge = 3; d.requiredResonance = 0;
         d.allowedInstructions = Instruction.values();
         d.targetCycles = 3; d.targetInstructions = 3; d.targetCost = 10;
@@ -225,6 +227,142 @@ public final class TrialEditorScreen extends Screen {
     @Override public void update(float dt) {
         lma.update(dt);
         if (analyzer!=null && analyzer.isRunning()) analyzer.advance(5_000_000L);
+    }
+
+    /** Generate a private draft layout, without running the solver. */
+    private void randomize(boolean randomMix) {
+        List<NodeType> types = new ArrayList<>();
+        int minCharge = data.minCharge, maxCharge = data.maxCharge;
+        int resonance = data.requiredResonance;
+        int armCount = data.arms.length;
+        if (randomMix) {
+            // Keep the apparatus size/version, but generate a new puzzle recipe.
+            minCharge = -3; maxCharge = 3;
+            int chargeMode = random.nextInt(4);
+            if (chargeMode == 1 || chargeMode == 3) {
+                minCharge = 1 + random.nextInt(2);
+                for (int i = 0, n = 1 + random.nextInt(2); i < n; i++) types.add(NodeType.POSITIVE);
+                if (chargeMode == 3) types.add(NodeType.NEGATIVE);
+            } else if (chargeMode == 2) {
+                maxCharge = -1 - random.nextInt(2);
+                for (int i = 0, n = 1 + random.nextInt(2); i < n; i++) types.add(NodeType.NEGATIVE);
+                if (random.nextBoolean()) types.add(NodeType.POSITIVE);
+            }
+            // Occasionally require an exact charge rather than a range.
+            if (chargeMode != 0 && random.nextInt(3) == 0) {
+                if (minCharge > 0) maxCharge = minCharge;
+                else minCharge = maxCharge;
+            }
+            resonance = random.nextInt(Math.min(3, armCount) + 1);
+            NodeType[] resTypes = {NodeType.RES1, NodeType.RES2, NodeType.RES3};
+            for (int i = 0; i < resonance; i++) types.add(resTypes[i]);
+            for (int i = 0, n = random.nextInt(armCount == 1 ? 2 : 3); i < n; i++) types.add(NodeType.DANGER);
+            // Avoid a completely empty objective in Random Mix.
+            if (types.isEmpty()) { types.add(NodeType.POSITIVE); minCharge = 1; }
+            types.add(NodeType.EXIT);
+        } else {
+            boolean hasExit = false;
+            for (TrialData.NodeData node : data.nodes) {
+                types.add(node.type);
+                hasExit |= node.type == NodeType.EXIT;
+            }
+            if (!hasExit) {
+                if (types.size() >= MAX_NODES) { message = "Randomize needs room for an EXIT."; return; }
+                types.add(NodeType.EXIT);
+            }
+        }
+
+        float[] radii = new float[types.size()];
+        for (int i = 0; i < radii.length; i++)
+            radii[i] = new Node(context, types.get(i), 0, 0).w / 2f;
+        float crystalRadius = new Crystal(context).w / 2f;
+        int maxActive = data.version.simul < 0 ? armCount : Math.min(armCount, data.version.simul);
+        ArmType[] armTypes = ArmType.values();
+
+        // Bounded retries: dense templates may not fit. Never partially replace a draft.
+        for (int attempt = 0; attempt < 12; attempt++) {
+            TrialData.ArmData[] newArms = new TrialData.ArmData[armCount];
+            float[] lengths = new float[armCount];
+            for (int i = 0; i < armCount; i++) {
+                ArmType type = armTypes[random.nextInt(armTypes.length)];
+                int deg = 45 * random.nextInt(8);
+                newArms[i] = armData(type, deg);
+                lengths[i] = new Arm(context, type, Constants.ARM_COLORS[i], deg).getReach();
+            }
+            TrialData.NodeData[] newNodes = randomNodes(newArms, lengths, types, radii,
+                crystalRadius, maxActive, snap, random);
+            if (newNodes == null) continue;
+
+            data.arms = newArms;
+            data.nodes = newNodes;
+            data.minCharge = minCharge;
+            data.maxCharge = maxCharge;
+            data.requiredResonance = resonance;
+            selectedNode = -1; placeType = null;
+            dragNode = dragChanged = pan = scrub = false;
+            changed(true); // Cancels analysis, clears benchmarks and resets preview queue.
+            fit();
+            message = (randomMix ? "Random mix" : "Random layout") +
+                " generated. Calculate to check solvability and update targets.";
+            return;
+        }
+        message = "Could not fit all nodes. Try fewer nodes, more arms or Snap off. Draft unchanged.";
+    }
+
+    /** Sample plausible crystal positions, not successful programs. The current
+     * apparatus uses +/-90 degree instructions and synchronized linear rotation. */
+    private static TrialData.NodeData[] randomNodes(TrialData.ArmData[] arms, float[] lengths,
+            List<NodeType> types, float[] radii, float crystalRadius, int maxActive,
+            boolean snap, Random random) {
+        float startX = 0, startY = 0, deg = 0;
+        for (int i = 0; i < arms.length; i++) {
+            deg += arms[i].deg;
+            startX += MathUtils.cosDeg(deg) * lengths[i];
+            startY += MathUtils.sinDeg(deg) * lengths[i];
+        }
+        TrialData.NodeData[] result = new TrialData.NodeData[types.size()];
+        for (int i = 0; i < result.length; i++) {
+            for (int attempt = 0; attempt < 400; attempt++) {
+                // A random boundary configuration followed by one legal cycle.
+                // Ignore all nodes when sampling; the layout need not be solvable.
+                int mask;
+                do { mask = random.nextInt(1 << arms.length); }
+                while (Integer.bitCount(mask) > maxActive);
+                float t = (float)random.nextInt(LMA.SAMPLES_PER_CYCLE + 1) / LMA.SAMPLES_PER_CYCLE;
+                float x = 0, y = 0;
+                deg = 0;
+                for (int a = 0; a < arms.length; a++) {
+                    int angle = arms[a].deg + 90 * random.nextInt(4);
+                    int delta = (mask & (1 << a)) == 0 ? 0 : (random.nextBoolean() ? 90 : -90);
+                    deg += angle + delta * t;
+                    x += MathUtils.cosDeg(deg) * lengths[a];
+                    y += MathUtils.sinDeg(deg) * lengths[a];
+                }
+                if (snap) { x = Math.round(x / GRID) * GRID; y = Math.round(y / GRID) * GRID; }
+
+                // Keep nodes away from the initial crystal, base, and each other.
+                if (tooClose(x, y, startX, startY, radii[i] + crystalRadius + 20f)) continue;
+                if (tooClose(x, y, 0, 0, radii[i] + 55f)) continue;
+                boolean crowded = false;
+                for (int j = 0; j < i; j++) {
+                    if (tooClose(x, y, result[j].x, result[j].y, radii[i] + radii[j] + 20f)) {
+                        crowded = true; break;
+                    }
+                }
+                if (crowded) continue;
+                TrialData.NodeData node = new TrialData.NodeData();
+                node.type = types.get(i); node.x = x; node.y = y;
+                result[i] = node;
+                break;
+            }
+            if (result[i] == null) return null;
+        }
+        return result;
+    }
+
+    private static boolean tooClose(float x, float y, float ox, float oy, float distance) {
+        float dx = x - ox, dy = y - oy;
+        return dx * dx + dy * dy < distance * distance;
     }
 
     private void addNode(NodeType type,float x,float y) {
@@ -399,7 +537,8 @@ public final class TrialEditorScreen extends Screen {
         button(1165,1018,145,40,"Save JSON",()->saveFile());
         button(1320,1018,150,40,"Open draft",()->openFile());
         button(1780,1018,112,40,"Exit",()->close());
-        text(small,"DEVELOPMENT ONLY",1510,1048,Constants.UI5);
+        button(1480,1018,140,40,"Randomize",()->randomize(false));
+        button(1630,1018,140,40,"Random Mix",()->randomize(true));
         panel(12,62,382,932);panel(1232,62,676,932);
         renderSettings();renderField();renderQueue();renderAnalysis();
         rect(12,12,1896,38,Constants.UI2);text(small,shorten(message,170),24,39,Constants.UI55);
@@ -408,8 +547,6 @@ public final class TrialEditorScreen extends Screen {
     private void renderSettings() {
         text(heading,"Trial configuration",26,977,Constants.UI6);
         button(26,918,170,36,"ID: "+shorten(data.id,13),()->prompt("Trial ID",data.id,s->data.id=s));
-        button(204,918,174,36,"Edit title",()->prompt("Title",data.title,s->data.title=s));
-        text(small,shorten(data.title,35),28,909,Constants.UI55);
         button(26,850,170,36,data.version==LMAType.V1?"LMA-01 / single":"LMA-02 / parallel",()->{data.version=data.version==LMAType.V1?LMAType.V2:LMAType.V1;changed(true);});
         button(204,850,174,36,"Edit briefing",()->prompt("Briefing",data.briefing,s->data.briefing=s));
         text(font,"Arms",26,838,Constants.UI6);
