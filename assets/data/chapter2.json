@@ -107,6 +107,25 @@
       ]
     },
     {
+      "id": "newsenergytransit",
+      "type": "NEWS",
+      "title": "Transit Schedules",
+      "date": "4 April 2054",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
+      ],
+      "message": "placeholder article about more government energy restrictions, specifically public transit"
+    },
+    {
+      "id": "ch2parallel2",
+      "type": "TRIAL",
+      "title": "Parallel Actuation 2",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
+      ]
+    },
+    {
       "id": "ch2loop",
       "type": "TRIAL",
       "title": "Finding Efficiency",
@@ -116,9 +135,9 @@
       ]
     },
     {
-      "id": "ch2respath",
+      "id": "ch2frontback",
       "type": "TRIAL",
-      "title": "Triple Resonance",
+      "title": "Front Back",
       "subtitle": "TRIAL",
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
@@ -143,15 +162,6 @@
       ]
     },
     {
-      "id": "ch2precisionthreading",
-      "type": "TRIAL",
-      "title": "Precision Threading",
-      "subtitle": "TRIAL",
-      "requirements": [
-        { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
-      ]
-    },
-    {
       "id": "ch2cortrains",
       "type": "CORRESPONDENCE",
       "title": "Late",
@@ -160,11 +170,11 @@
           "type": "AT_LEAST",
           "count": 2,
           "requirements": [
+            { "type": "TRIAL_PASSED", "id": "ch2parallel2" },
             { "type": "TRIAL_PASSED", "id": "ch2loop" },
-            { "type": "TRIAL_PASSED", "id": "ch2respath" },
+            { "type": "TRIAL_PASSED", "id": "ch2frontback" },
             { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
-            { "type": "TRIAL_PASSED", "id": "ch2interference" },
-            { "type": "TRIAL_PASSED", "id": "ch2precisionthreading" }
+            { "type": "TRIAL_PASSED", "id": "ch2interference" }
           ]
         }
       ],
@@ -216,11 +226,11 @@
       "title": "Trial Names",
       "date": "15 July 2054",
       "requirements": [
+        { "type": "TRIAL_PASSED", "id": "ch2parallel2" },
         { "type": "TRIAL_PASSED", "id": "ch2loop" },
-        { "type": "TRIAL_PASSED", "id": "ch2respath" },
+        { "type": "TRIAL_PASSED", "id": "ch2frontback" },
         { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
-        { "type": "TRIAL_PASSED", "id": "ch2interference" },
-        { "type": "TRIAL_PASSED", "id": "ch2precisionthreading" }
+        { "type": "TRIAL_PASSED", "id": "ch2interference" }
       ],
       "live": true,
       "playerName": "Alex",
@@ -280,6 +290,76 @@
         { "type": "ENTRY_COMPLETED", "id": "ch2cortrialnames" }
       ],
       "trialType": "EXPERIMENTAL"
+    },
+    {
+      "id": "newsenergyresidential",
+      "type": "NEWS",
+      "title": "Household Electricity",
+      "date": "4 April 2054",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "ch2parallel2" },
+        { "type": "TRIAL_PASSED", "id": "ch2loop" },
+        { "type": "TRIAL_PASSED", "id": "ch2frontback" },
+        { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
+        { "type": "TRIAL_PASSED", "id": "ch2interference" }
+      ],
+      "message": "placeholder article about government restricting energy consumption: public transportation, residential quotas"
+    },
+    {
+      "id": "ch2notice",
+      "type": "NOTICE",
+      "title": "Something",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "ch2parallel2" },
+        { "type": "TRIAL_PASSED", "id": "ch2loop" },
+        { "type": "TRIAL_PASSED", "id": "ch2frontback" },
+        { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
+        { "type": "TRIAL_PASSED", "id": "ch2interference" }
+      ],
+      "subtitle": "PERSONNEL NOTICE",
+      "from": "Research Administration",
+      "to": "All",
+      "date": "12 March 2054",
+      "message": "Something",
+      "footer": "Internal distribution only"
+    },
+    {
+      "id": "ch2respath",
+      "type": "TRIAL",
+      "title": "Triple Resonance",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2notice" }
+      ]
+    },
+    {
+      "id": "ch2precisionthreading",
+      "type": "TRIAL",
+      "title": "Precision Threading",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2notice" }
+      ]
+    },
+
+
+
+
+
+
+
+
+
+
+    {
+      "id": "newspublicsentiment",
+      "type": "NEWS",
+      "title": "Public Sentiment",
+      "date": "4 April 2054",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2notice" }
+      ],
+      "message": "placeholder article about government restricting energy consumption: public transportation, residential quotas"
     }
   ]
 }

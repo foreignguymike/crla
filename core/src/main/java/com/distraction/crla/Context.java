@@ -17,6 +17,7 @@ import com.distraction.crla.entry.EntryType;
 import com.distraction.crla.entry.LogEntry;
 import com.distraction.crla.entry.ProgressionManager;
 import com.distraction.crla.entry.TrialData;
+import com.distraction.crla.entry.TrialType;
 import com.distraction.crla.screens.ScreenManager;
 import com.distraction.crla.screens.TerminalScreen;
 import com.distraction.crla.utils.ChapterResult;
@@ -239,6 +240,7 @@ public class Context {
         LogEntry[] entries = getEntries(chapter);
         for (LogEntry entry : entries) {
             if (entry.type == EntryType.TRIAL) {
+                if (entry.trialType == TrialType.EXPERIMENTAL) continue;
                 numTrials++;
                 if (manager.isCompleted(entry.id)) numCompleted++;
                 if (manager.isCertified(entry.id)) numCertified++;

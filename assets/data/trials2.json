@@ -54,6 +54,66 @@
     }
   },
   {
+    "id": "ch2parallel2",
+    "version": "V2",
+    "briefing": "Requires a [POSITIVE]positive charge[] and [RESONANCE]1 resonance[].",
+    "targetCycles": 3,
+    "targetInstructions": 5,
+    "targetCost": 14,
+    "minCharge": 1,
+    "maxCharge": 3,
+    "requiredResonance": 1,
+    "allowedInstructions": [
+      "IDLE",
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM200",
+        "deg": 45
+      },
+      {
+        "type": "ARM200",
+        "deg": 45
+      }
+    ],
+    "nodes": [
+      {
+        "type": "POSITIVE",
+        "x": -150,
+        "y": -350
+      },
+      {
+        "type": "RES1",
+        "x": -150,
+        "y": -50
+      },
+      {
+        "type": "EXIT",
+        "x": 200,
+        "y": -350
+      }
+    ],
+    "benchmarks": {
+      "searchedThrough": 6,
+      "includeIdle": false,
+      "cycles": {
+        "min": 3,
+        "counts": [ 40, 108, 358, 1000 ]
+      },
+      "instructions": {
+        "min": 5,
+        "counts": [ 69, 246, 319, 774, 613, 1000, 294 ]
+      },
+      "cost": {
+        "min": 14,
+        "counts": [ 24, 53, 47, 138, 71, 170, 149, 265, 239, 516, 309, 587, 571, 1000, 302, 138 ]
+      }
+    }
+  },
+  {
     "id": "ch2loop",
     "version": "V2",
     "briefing": "Explore the use of new trajectories.",
@@ -109,66 +169,57 @@
     }
   },
   {
-    "id": "ch2respath",
+    "id": "ch2frontback",
     "version": "V2",
-    "briefing": "Stabilize the crystal with [RESONANCE]level 3 resonance[] before extraction.",
-    "targetCycles": 6,
-    "targetInstructions": 9,
-    "targetCost": 26,
-    "minCharge": -3,
-    "maxCharge": 3,
-    "requiredResonance": 3,
+    "briefing": "Explore more efficient trajectories.\n\nRequires [POSITIVE]+2 charge[].",
+    "targetCycles": 5,
+    "targetInstructions": 6,
+    "targetCost": 20,
+    "minCharge": 2,
+    "maxCharge": 2,
+    "requiredResonance": 0,
     "allowedInstructions": [
+      "IDLE",
       "CW90",
       "CCW90"
     ],
     "initialDeg": 0,
     "arms": [
       {
-        "type": "ARM300",
-        "deg": 180
+        "type": "ARM400",
+        "deg": 45
       },
       {
-        "type": "ARM200",
+        "type": "ARM300",
         "deg": 45
       }
     ],
     "nodes": [
       {
+        "type": "POSITIVE",
+        "x": -150,
+        "y": -250
+      },
+      {
         "type": "EXIT",
-        "x": 400,
+        "x": 200,
         "y": 0
-      },
-      {
-        "type": "RES1",
-        "x": -350,
-        "y": 200
-      },
-      {
-        "type": "RES2",
-        "x": 0,
-        "y": 300
-      },
-      {
-        "type": "RES3",
-        "x": 0,
-        "y": -350
       }
     ],
     "benchmarks": {
-      "searchedThrough": 8,
+      "searchedThrough": 7,
       "includeIdle": false,
       "cycles": {
-        "min": 5,
-        "counts": [ 17, 82, 305, 1000 ]
+        "min": 4,
+        "counts": [ 26, 97, 313, 1000 ]
       },
       "instructions": {
-        "min": 8,
-        "counts": [ 55, 70, 375, 489, 1000, 920, 756, 368 ]
+        "min": 6,
+        "counts": [ 134, 157, 537, 344, 1000, 123, 294 ]
       },
       "cost": {
-        "min": 22,
-        "counts": [ 25, 25, 43, 61, 82, 89, 177, 242, 327, 382, 507, 657, 930, 1000, 917, 788, 608, 339 ]
+        "min": 18,
+        "counts": [ 46, 103, 80, 130, 65, 159, 225, 457, 356, 526, 490, 977, 1000, 585, 0, 438 ]
       }
     }
   },
@@ -299,6 +350,70 @@
       "cost": {
         "min": 15,
         "counts": [ 24, 0, 76, 0, 115, 0, 140, 0, 265, 0, 469, 59, 673, 140, 1000, 118, 779, 159, 422, 118, 136 ]
+      }
+    }
+  },
+  {
+    "id": "ch2respath",
+    "version": "V2",
+    "briefing": "Stabilize the crystal with [RESONANCE]level 3 resonance[] before extraction.",
+    "targetCycles": 6,
+    "targetInstructions": 9,
+    "targetCost": 26,
+    "minCharge": -3,
+    "maxCharge": 3,
+    "requiredResonance": 3,
+    "allowedInstructions": [
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM300",
+        "deg": 180
+      },
+      {
+        "type": "ARM200",
+        "deg": 45
+      }
+    ],
+    "nodes": [
+      {
+        "type": "EXIT",
+        "x": 400,
+        "y": 0
+      },
+      {
+        "type": "RES1",
+        "x": -350,
+        "y": 200
+      },
+      {
+        "type": "RES2",
+        "x": 0,
+        "y": 300
+      },
+      {
+        "type": "RES3",
+        "x": 0,
+        "y": -350
+      }
+    ],
+    "benchmarks": {
+      "searchedThrough": 8,
+      "includeIdle": false,
+      "cycles": {
+        "min": 5,
+        "counts": [ 17, 82, 305, 1000 ]
+      },
+      "instructions": {
+        "min": 8,
+        "counts": [ 55, 70, 375, 489, 1000, 920, 756, 368 ]
+      },
+      "cost": {
+        "min": 22,
+        "counts": [ 25, 25, 43, 61, 82, 89, 177, 242, 327, 382, 507, 657, 930, 1000, 917, 788, 608, 339 ]
       }
     }
   },

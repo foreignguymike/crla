@@ -283,14 +283,14 @@
       ]
     },
     {
-      "id": "newsenergyallocation",
+      "id": "newsenergyplan",
       "type": "NEWS",
-      "title": "Revised Energy Restrictions",
+      "title": "Energy planning",
       "date": "4 April 2054",
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "tutorial6" }
       ],
-      "message": "placeholder article about government restricting energy consumption: public transportation, residential quotas"
+      "message": "placeholder article about government plans of restricting energy in the upcoming months and years"
     },
     {
       "id": "tutorial7",
