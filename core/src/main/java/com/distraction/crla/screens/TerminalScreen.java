@@ -109,8 +109,7 @@ public class TerminalScreen extends Screen {
             newPane = new NoticePane(context, manager, entry, () -> onNewChapter(entry.chapterUnlock));
         } else if (entry.type == EntryType.CORRESPONDENCE) {
             if (entry.live && !manager.isCompleted(entry.id)) goToLiveChat = true;
-            addCorrespondence(entry);
-            newPane = new CorrespondencePane(context, manager, entry, uiCam);
+            else newPane = new CorrespondencePane(context, manager, entry, uiCam);
         } else if (entry.type == EntryType.NEWS) {
             newPane = new NewsPane(context, manager, entry);
         }
@@ -125,16 +124,6 @@ public class TerminalScreen extends Screen {
         out = new Transition(context, Transition.Type.FLASH_OUT, 1f);
         out.setCallback(() -> context.sm.replace(new ChapterScreen(context, chapter)));
         out.start();
-    }
-
-    private void addCorrespondence(LogEntry entry) {
-        List<Boolean> b = new ArrayList<>();
-        for (LogEntry.Message message : entry.messages) {
-            if (message.condition != null) {
-                b.add(manager.meetsRequirement(message.condition));
-            }
-        }
-        manager.addCorrespondenceHistory(entry.id, b);
     }
 
     @Override
@@ -156,6 +145,14 @@ public class TerminalScreen extends Screen {
         in.update(dt);
         out.update(dt);
 
+        if (goToLiveChat) {
+            goToLiveChat = false;
+            ChatScreen screen = new ChatScreen(context, context.lastSelectedEntry, manager, () -> onEntrySelected(context.lastSelectedEntry));
+            screen.transparent = true;
+            context.sm.push(screen);
+            return;
+        }
+
         if (newLogEntryPane != null) {
             panes.remove(logEntryPane);
             logEntryPane = newLogEntryPane;
@@ -166,12 +163,12 @@ public class TerminalScreen extends Screen {
             panes.remove(contentPane);
             contentPane = newPane;
             panes.add(contentPane);
-            if (goToLiveChat && newPane.entry.type == EntryType.CORRESPONDENCE) {
-                goToLiveChat = false;
-                ChatScreen screen = new ChatScreen(context, context.lastSelectedEntry, manager);
-                screen.transparent = true;
-                context.sm.push(screen);
-            }
+//            if (goToLiveChat && newPane.entry.type == EntryType.CORRESPONDENCE) {
+//                goToLiveChat = false;
+//                ChatScreen screen = new ChatScreen(context, context.lastSelectedEntry, manager);
+//                screen.transparent = true;
+//                context.sm.push(screen);
+//            }
             newPane = null;
         }
         for (Pane pane : panes) pane.update(dt);

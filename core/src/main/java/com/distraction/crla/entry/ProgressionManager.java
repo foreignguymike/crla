@@ -102,7 +102,6 @@ public class ProgressionManager {
     }
 
     public void uncomplete(String id) {
-        System.out.println("uncomplete: " + id);
         completedEntries.remove(id);
         save();
     }

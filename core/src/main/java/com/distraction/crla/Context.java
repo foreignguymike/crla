@@ -21,6 +21,7 @@ import com.distraction.crla.entry.TrialType;
 import com.distraction.crla.screens.ScreenManager;
 import com.distraction.crla.screens.TerminalScreen;
 import com.distraction.crla.utils.ChapterResult;
+import com.distraction.crla.utils.ContentValidator;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -125,6 +126,9 @@ public class Context {
             initialize(item);
             trialDataMap.put(item.id, item);
         }
+
+        ContentValidator.validate(chapters, trialData);
+
         manager = new ProgressionManager(this, trialDataMap);
         manager.load();
 
