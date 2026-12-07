@@ -1,0 +1,77 @@
+[
+  {
+    "id": "EXdoubletriple",
+    "version": "V2",
+    "briefing": "[POSITIVE]+3 Charge[] with [RESONANCE]3 Resonance[].",
+    "targetCycles": 6,
+    "targetInstructions": 10,
+    "targetCost": 28,
+    "minCharge": 3,
+    "maxCharge": 3,
+    "requiredResonance": 3,
+    "allowedInstructions": [
+      "IDLE",
+      "CW90",
+      "CCW90"
+    ],
+    "initialDeg": 0,
+    "arms": [
+      {
+        "type": "ARM200",
+        "deg": 0
+      },
+      {
+        "type": "ARM400",
+        "deg": 225
+      }
+    ],
+    "nodes": [
+      {
+        "type": "POSITIVE",
+        "x": 250,
+        "y": -150
+      },
+      {
+        "type": "POSITIVE",
+        "x": -450,
+        "y": 300
+      },
+      {
+        "type": "RES1",
+        "x": -300,
+        "y": -500
+      },
+      {
+        "type": "EXIT",
+        "x": 150,
+        "y": 250
+      },
+      {
+        "type": "RES2",
+        "x": -100,
+        "y": 300
+      },
+      {
+        "type": "RES3",
+        "x": -200,
+        "y": -50
+      }
+    ],
+    "benchmarks": {
+      "searchedThrough": 10,
+      "includeIdle": false,
+      "cycles": {
+        "min": 6,
+        "counts": [ 2, 11, 61, 263, 1000 ]
+      },
+      "instructions": {
+        "min": 10,
+        "counts": [ 34, 18, 304, 107, 860, 181, 1000, 107, 445, 3, 11 ]
+      },
+      "cost": {
+        "min": 28,
+        "counts": [ 5, 3, 15, 8, 35, 24, 90, 68, 188, 145, 351, 293, 669, 524, 815, 613, 1000, 613, 541, 381, 351, 3, 15 ]
+      }
+    }
+  }
+]

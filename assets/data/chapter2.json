@@ -142,23 +142,16 @@
       ]
     },
     {
-      "id": "ch2wideswing",
+      "id": "ch2minefield",
       "type": "TRIAL",
-      "title": "Wide Swing",
+      "title": "Minefield",
       "subtitle": "TRIAL",
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
       ]
     },
-    {
-      "id": "ch2interference",
-      "type": "TRIAL",
-      "title": "Induction Interference",
-      "subtitle": "TRIAL",
-      "requirements": [
-        { "type": "ENTRY_COMPLETED", "id": "ch2corbenchmarks" }
-      ]
-    },
+
+
     {
       "id": "ch2cortrains",
       "type": "CORRESPONDENCE",
@@ -171,8 +164,7 @@
             { "type": "TRIAL_PASSED", "id": "ch2parallel2" },
             { "type": "TRIAL_PASSED", "id": "ch2loop" },
             { "type": "TRIAL_PASSED", "id": "ch2frontback" },
-            { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
-            { "type": "TRIAL_PASSED", "id": "ch2interference" }
+            { "type": "TRIAL_PASSED", "id": "ch2minefield" }
           ]
         }
       ],
@@ -221,13 +213,12 @@
       "id": "newsenergyresidential",
       "type": "NEWS",
       "title": "Household Electricity",
-      "date": "15 July 2054",
+      "date": "16 July 2054",
       "requirements": [
         { "type": "TRIAL_PASSED", "id": "ch2parallel2" },
         { "type": "TRIAL_PASSED", "id": "ch2loop" },
         { "type": "TRIAL_PASSED", "id": "ch2frontback" },
-        { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
-        { "type": "TRIAL_PASSED", "id": "ch2interference" }
+        { "type": "TRIAL_PASSED", "id": "ch2minefield" }
       ],
       "message": "placeholder article about government restricting energy consumption: public transportation, residential quotas"
     },
@@ -239,8 +230,7 @@
         { "type": "TRIAL_PASSED", "id": "ch2parallel2" },
         { "type": "TRIAL_PASSED", "id": "ch2loop" },
         { "type": "TRIAL_PASSED", "id": "ch2frontback" },
-        { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
-        { "type": "TRIAL_PASSED", "id": "ch2interference" }
+        { "type": "TRIAL_PASSED", "id": "ch2minefield" }
       ],
       "subtitle": "PERSONNEL NOTICE",
       "from": "Research Administration",
@@ -332,27 +322,32 @@
       "trialType": "EXPERIMENTAL"
     },
     {
-      "id": "ch2respath",
+      "id": "ch2pendulum",
       "type": "TRIAL",
-      "title": "Triple Resonance",
+      "title": "Pendulum",
       "subtitle": "TRIAL",
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "ch2cortrialnames" }
       ]
     },
     {
-      "id": "ch2precisionthreading",
+      "id": "ch2interference",
       "type": "TRIAL",
-      "title": "Precision Threading",
+      "title": "Induction Interference",
       "subtitle": "TRIAL",
       "requirements": [
         { "type": "ENTRY_COMPLETED", "id": "ch2cortrialnames" }
       ]
     },
-
-
-
-
+    {
+      "id": "ch2minefield2",
+      "type": "TRIAL",
+      "title": "Minefield 2",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2cortrialnames" }
+      ]
+    },
 
 
 
@@ -363,18 +358,240 @@
       "id": "newspublicsentiment",
       "type": "NEWS",
       "title": "Public Sentiment",
-      "date": "1 August 2054",
+      "date": "5 August 2054",
       "requirements": [
         {
           "type": "AT_LEAST",
           "count": 2,
           "requirements": [
+            { "type": "TRIAL_PASSED", "id": "ch2pendulum" },
+            { "type": "TRIAL_PASSED", "id": "ch2interference" },
+            { "type": "TRIAL_PASSED", "id": "ch2minefield2" }
+          ]
+        }
+      ],
+      "message": "placeholder article about public reaction to poor energy conditions"
+    },
+    {
+      "id": "ch2corduties",
+      "type": "CORRESPONDENCE",
+      "title": "Covering Duties",
+      "date": "11 August 2054",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "ch2pendulum" },
+        { "type": "TRIAL_PASSED", "id": "ch2interference" },
+        { "type": "TRIAL_PASSED", "id": "ch2minefield2" }
+      ],
+      "playerName": "Alex",
+      "messages": [
+        {
+          "speaker": "Marco",
+          "text": "I've prepared the next set of trial configurations. Let me know if you encounter any issues."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Isn't Sarah usually the one who prepares these?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "She's taking a few days off."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Everything alright?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "Personal matters."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Oh. Hope she's okay."
+        },
+        {
+          "speaker": "Marco",
+          "text": "I'll let her know."
+        }
+      ]
+    },
+
+
+
+
+
+
+
+    {
+      "id": "ch2wideswing",
+      "type": "TRIAL",
+      "title": "Trial C-1D",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corduties" }
+      ]
+    },
+    {
+      "id": "ch2respath",
+      "type": "TRIAL",
+      "title": "Trial R3",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corduties" }
+      ]
+    },
+    {
+      "id": "ch2precisionthreading",
+      "type": "TRIAL",
+      "title": "Trial C1D",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corduties" }
+      ]
+    },
+    {
+      "id": "ch2corback",
+      "type": "CORRESPONDENCE",
+      "title": "Back to Work",
+      "date": "24 August 2054",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
+        { "type": "TRIAL_PASSED", "id": "ch2respath" },
+        { "type": "TRIAL_PASSED", "id": "ch2precisionthreading" }
+      ],
+      "playerName": "Alex",
+      "messages": [
+        {
+          "speaker": "Sarah",
+          "text": "Hey. Sorry I've been away for a while."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Welcome back! Everything okay?"
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Getting there."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "How have the new configurations been going?"
+        },
+        {
+          "speaker": "Alex",
+          "text": "Pretty well, actually. Marco's been helping me out."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Good. That's really good."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "How close are we to finishing this phase?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "One more validation trial."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "Let's get it done."
+        }
+      ]
+    },
+
+
+
+    {
+      "id": "newscriticalinfra",
+      "type": "NEWS",
+      "title": "Critical Infrastructure",
+      "date": "24 August 2054",
+      "requirements": [
+        {
+          "type": "AT_LEAST",
+          "count": 2,
+          "requirements": [
+            { "type": "TRIAL_PASSED", "id": "ch2wideswing" },
             { "type": "TRIAL_PASSED", "id": "ch2respath" },
             { "type": "TRIAL_PASSED", "id": "ch2precisionthreading" }
           ]
         }
       ],
-      "message": "placeholder article about public reaction to poor energy conditions"
+      "message": "placeholder article about how energy allotment for critical infrastructure is decreasing"
+    },
+
+
+
+
+    {
+      "id": "ch2final",
+      "type": "TRIAL",
+      "title": "CH2 Final",
+      "subtitle": "TRIAL",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corback" }
+      ]
+    },
+    {
+      "id": "newsresearchpriority",
+      "type": "NEWS",
+      "title": "Research Priority",
+      "date": "2 September 2054",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "ch2final" }
+      ],
+      "message": "placeholder article about how research labs are getting priority"
+    },
+    {
+      "id": "ch2corenergy",
+      "type": "CORRESPONDENCE",
+      "title": "Energy Priority",
+      "date": "2 September 2054",
+      "requirements": [
+        { "type": "TRIAL_PASSED", "id": "ch2final" }
+      ],
+      "playerName": "Alex",
+      "messages": [
+        {
+          "speaker": "Alex",
+          "text": "So we get priority electricity now?"
+        },
+        {
+          "speaker": "Marco",
+          "text": "According to the revised allocation policy, yes."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Even with everything that's going on outside?"
+        },
+        {
+          "speaker": "Sarah",
+          "text": "That's why we need to make it count."
+        },
+        {
+          "speaker": "Marco",
+          "text": "We still have considerable work ahead of us."
+        },
+        {
+          "speaker": "Sarah",
+          "text": "I know."
+        }
+      ]
+    },
+
+    {
+      "id": "ch2noticefinal",
+      "type": "NOTICE",
+      "title": "Phase 02 End",
+      "requirements": [
+        { "type": "ENTRY_COMPLETED", "id": "ch2corenergy" }
+      ],
+      "subtitle": "PERSONNEL NOTICE",
+      "from": "Research Administration",
+      "to": "All",
+      "date": "3 September 2054",
+      "message": "Placeholder",
+      "footer": "Internal distribution only"
     }
   ]
 }

@@ -52,8 +52,7 @@ public final class ContentValidator {
 
         static ParsedDate from(String dateStr) {
             String[] parts = dateStr.trim().split("\\s+");
-            if (parts.length != 3)
-                throw new IllegalArgumentException("Invalid date format: " + dateStr);
+            if (parts.length != 3) throw new IllegalArgumentException("Invalid date format: " + dateStr);
             int day = Integer.parseInt(parts[0]);
             Month month = MONTHS.get(parts[1]);
             if (month == null) throw new IllegalArgumentException("Unknown month: " + parts[1]);
@@ -75,23 +74,30 @@ public final class ContentValidator {
     }
 
     public static void validate(Chapter[] chapters, TrialData[] trialData) {
-        validateIds(chapters);
+        validateUnique(chapters);
         validateDates(chapters);
+        validateReachability(chapters);
     }
 
-    private static void validateIds(Chapter[] chapters) {
+    private static void validateUnique(Chapter[] chapters) {
         boolean error = false;
         Set<String> ids = new HashSet<>();
+        Set<String> titles = new HashSet<>();
         for (Chapter chapter : chapters) {
             for (LogEntry entry : chapter.entries) {
                 if (ids.contains(entry.id)) {
                     error = true;
                     System.out.println("ERROR: Duplicate entry [" + entry.id + "]");
                 }
+                if (titles.contains(entry.title)) {
+                    error = true;
+                    System.out.println("ERROR: Duplicate title [" + entry.title + "]");
+                }
                 ids.add(entry.id);
+                titles.add(entry.title);
             }
         }
-        if (!error) System.out.println("Unique ids: PASSED");
+        if (!error) System.out.println("Unique: PASSED");
     }
 
     private static void validateDates(Chapter[] chapters) {
@@ -119,6 +125,14 @@ public final class ContentValidator {
             }
         }
         if (!error) System.out.println("Dates: PASSED");
+    }
+
+    private static void validateReachability(Chapter[] chapters) {
+        for (Chapter chapter : chapters) {
+            for (int i = chapter.entries.length - 1; i >= 0; i--) {
+
+            }
+        }
     }
 
 }

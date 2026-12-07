@@ -119,6 +119,7 @@ public class Context {
                 Collections.addAll(trialDataList, chapter);
             }
         }
+        Collections.addAll(trialDataList, json.fromJson(TrialData[].class, Gdx.files.internal("data/extrials.json")));
         trialData = trialDataList.toArray(new TrialData[0]);
 
         Map<String, TrialData> trialDataMap = new HashMap<>(trialData.length);
